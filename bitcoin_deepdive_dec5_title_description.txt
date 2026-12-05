@@ -1,13 +1,13 @@
 TITLE:
-Bitcoin RSI 12 🚨 2nd Most Oversold EVER — Bounce or Breakdown Monday?
+Bitcoin RSI Hit 11 😱 Last Time, It Dropped 28% MORE — Monday: 2 Scenarios
 
 DESCRIPTION:
-Bitcoin just printed its 2nd most oversold day since 2014. Here's the chart, the proof from history, and 2 scenarios for Monday 👇
+The last time Bitcoin was this oversold, it fell another 28% before the bottom. Is it different this time? The chart, the proof, and 2 scenarios for Monday 👇
 
 ⚡ THE TRIGGER (Dec 2–4, 2026)
 • NSA encryption warning (Dec 2) → flash crash
 • $3.6B in liquidations in 24h (CoinGlass) — mostly longs
-• Low $41,666 · now −65% from the $126K top
+• Low $41,666 · now $42,528, −66% from the $126K top · −29% this week
 
 🏦 WHO SOLD? THE FUNDS
 • Spot Bitcoin ETFs: −$716M (Dec 3) · −$536M (Dec 4) — The Block / SoSoValue
@@ -15,9 +15,9 @@ Bitcoin just printed its 2nd most oversold day since 2014. Here's the chart, the
 • Metaplanet: new policy allows phased sales of ~15% of its BTC (no sale decided yet)
 
 📊 THE PROOF
-• Daily RSI 12.2 — only Nov 2018 (9.9) was lower. Back then BTC fell another 28% before the bottom.
-• Price is 35% below the 200-week MA ($68,458) — the deepest in our data (since 2014)
-• Weekly RSI 25.5 — under 30 for only the 5th time. In the last 3 full cases BTC was higher a year later, but first dropped up to 24% more.
+• Daily RSI 11.4 — only Nov 2018 (9.9) was lower. Back then BTC fell another 28% before the bottom.
+• Price is 38% below the 200-week MA ($68,448) — the deepest in our data (since 2014)
+• Weekly RSI 24.7 — under 30 for only the 5th time. In the last 3 full cases BTC was higher a year later, but first dropped up to 24% more.
 
 📅 MONDAY — 2 SCENARIOS
 🟢 Bounce: hold $42K → squeeze into $49K–$51K (old floor = new resistance)
@@ -34,7 +34,7 @@ Bounce or breakdown? Comment below 👇
 ⚠️ Not financial advice. For education only. Past performance ≠ future results.
 
 Sources: The Block · SoSoValue · CoinGlass · CME FedWatch · BLS · Yahoo Finance
-Data: Yahoo Finance (BTC daily/weekly since 2014), RSI computed by us · Dec 5, 2026
+Data: Yahoo Finance (BTC daily/weekly since 2014), RSI computed by us · prices as of Dec 5, 2026, 10:40 UTC
 Charts: TradingView
 Sound effects: soundza.com
 
