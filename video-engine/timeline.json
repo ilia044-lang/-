@@ -1,0 +1,214 @@
+{
+ "lines": [
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/fed/vo/line0.wav",
+   "dur": 2.965333333333333,
+   "text": "The Fed just raised rates again. Twelve to zero.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 2.0189503546099288,
+     "cap": "THE FED JUST | {HIKED} AGAIN"
+    },
+    {
+     "a": 2.0189503546099288,
+     "b": 2.965333333333333,
+     "cap": "VOTE: {12\u20130}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/fed/vo/line1.wav",
+   "dur": 4.437333333333333,
+   "text": "The new range: four to four and a quarter percent. The second hike this year.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 2.9192982456140353,
+     "cap": "NEW RANGE | {4%\u20134.25%}"
+    },
+    {
+     "a": 2.9192982456140353,
+     "b": 4.437333333333333,
+     "cap": "{2ND} HIKE | OF 2026"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/fed/vo/line2.wav",
+   "dur": 5.717333333333333,
+   "text": "And the statement is blunt. Inflation remains elevated. The Committee will deliver price stability.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 1.5914226804123712,
+     "cap": "THE STATEMENT | IS {BLUNT}"
+    },
+    {
+     "a": 1.5914226804123712,
+     "b": 3.1828453608247425,
+     "cap": "\"INFLATION REMAINS | {ELEVATED}\""
+    },
+    {
+     "a": 3.1828453608247425,
+     "b": 5.717333333333333,
+     "cap": "\"WILL DELIVER | PRICE {STABILITY}\""
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/fed/vo/line3.wav",
+   "dur": 2.24,
+   "text": "But today's hike is not the real story.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 2.24,
+     "cap": "BUT TODAY'S HIKE | IS {NOT} THE STORY"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/fed/vo/line4.wav",
+   "dur": 9.386666666666667,
+   "text": "This is. In September, Fed officials saw rates at four point one percent by the end of twenty twenty-seven. Today: four point six. That's two more hikes.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 0.5006222222222223,
+     "cap": "{THIS} IS."
+    },
+    {
+     "a": 0.5006222222222223,
+     "b": 6.633244444444444,
+     "cap": "SEPTEMBER: | 2027 RATE {4.1%}"
+    },
+    {
+     "a": 6.633244444444444,
+     "b": 8.009955555555557,
+     "cap": "TODAY: | {4.6%}"
+    },
+    {
+     "a": 8.009955555555557,
+     "b": 9.386666666666667,
+     "cap": "= {TWO} MORE | HIKES"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/fed/vo/line5.wav",
+   "dur": 5.930666666666666,
+   "text": "Why? Growth was revised up to two point nine percent, and inflation is still running at three point seven.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 2.993574603174603,
+     "cap": "GROWTH | UP TO {2.9%}"
+    },
+    {
+     "a": 2.993574603174603,
+     "b": 5.930666666666666,
+     "cap": "INFLATION | STILL {3.7%}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/fed/vo/line6.wav",
+   "dur": 11.157333333333334,
+   "text": "Wall Street got the message in minutes. The S and P fell zero point eight percent. Bitcoin dropped two point two percent. The ten-year yield is right at five percent. And the dollar jumped.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 2.339440860215054,
+     "cap": "WALL STREET | GOT IT IN {MINUTES}"
+    },
+    {
+     "a": 2.339440860215054,
+     "b": 4.8588387096774195,
+     "cap": "S&P 500 | {\u22120.8%}"
+    },
+    {
+     "a": 4.8588387096774195,
+     "b": 7.138293906810036,
+     "cap": "BITCOIN | {\u22122.2%}"
+    },
+    {
+     "a": 7.138293906810036,
+     "b": 11.157333333333334,
+     "cap": "10-YEAR | AT {4.99%}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/fed/vo/line7.wav",
+   "dur": 10.133333333333333,
+   "text": "So what does this mean for us? Three things. One: expensive tech stocks feel high rates first. Two: crypto loses easy money. Three: cash finally pays you to wait.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 2.8041928721174,
+     "cap": "WHAT IT MEANS | FOR {US}"
+    },
+    {
+     "a": 2.8041928721174,
+     "b": 5.927044025157232,
+     "cap": "1. {TECH} FEELS IT | FIRST"
+    },
+    {
+     "a": 5.927044025157232,
+     "b": 7.775262054507338,
+     "cap": "2. {CRYPTO} LOSES | EASY MONEY"
+    },
+    {
+     "a": 7.775262054507338,
+     "b": 10.133333333333333,
+     "cap": "3. {CASH} PAYS | ~4.25%"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/fed/vo/line8.wav",
+   "dur": 9.962666666666667,
+   "text": "From here, two paths. If the next inflation reports cool down, those hikes may never happen, and stocks can rally. If they don't, five percent yields keep the pressure on.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 1.23796449704142,
+     "cap": "{TWO} PATHS"
+    },
+    {
+     "a": 1.23796449704142,
+     "b": 6.661428007889547,
+     "cap": "INFLATION COOLS | \u2192 {RALLY}"
+    },
+    {
+     "a": 6.661428007889547,
+     "b": 9.962666666666667,
+     "cap": "IT STICKS | \u2192 {PRESSURE}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/fed/vo/line9.wav",
+   "dur": 7.8933333333333335,
+   "text": "My plan: smaller size, tighter stops, and eyes on the next CPI. This is not financial advice. Follow for the next move.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 4.25025641025641,
+     "cap": "MY PLAN: | {SMALLER} SIZE"
+    },
+    {
+     "a": 4.25025641025641,
+     "b": 6.206723646723646,
+     "cap": "NOT FINANCIAL | {ADVICE}"
+    },
+    {
+     "a": 6.206723646723646,
+     "b": 7.8933333333333335,
+     "cap": "{FOLLOW} | FOR THE NEXT MOVE"
+    }
+   ]
+  }
+ ]
+}
