@@ -72,7 +72,7 @@ def paper():
     if "paper" not in _cache:
         import fitz
         doc = fitz.open(os.path.join(SRC, "stmt.pdf")); pg = doc[0]
-        Z = 2.0; clip = fitz.Rect(54, 108, 546, 466)
+        Z = 2.0; clip = fitz.Rect(54, 117.8, 546, 466)
         pix = pg.get_pixmap(matrix=fitz.Matrix(Z, Z), clip=clip)
         im = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
         _cache["paper"] = (im, Z, clip)
@@ -139,23 +139,46 @@ def m3():
     if M3 is None: M3 = MPL3D(1080, 940)
     return M3
 
+def warsh_cut():
+    if "wc" not in _cache:
+        im = Image.open(os.path.join(SRC, "warsh_cut.png")).convert("RGBA")
+        im = im.crop(im.getbbox())
+        s = 1230 / im.height; im = im.resize((int(im.width * s), 1230), Image.LANCZOS)
+        im = ImageEnhance.Contrast(im).enhance(1.08)
+        _cache["wc"] = im
+    return _cache["wc"]
+
 def sc_cover(g):
-    t = g
-    base = photo_bg(1.0, 1.0, push=(1.0, 1.0), dark=0.35)
-    legibility(base, 700, 1500)
-    alpha_paste(base, grad_mask(0, 760, 0.0, 0.75, top=True), (0, 0))
-    head3d(base, "THE FED JUST", W / 2, 230, -1, 1, size=112, top=(255, 255, 255), bot=(200, 210, 230), side=(40, 50, 80), depth=10)
-    head3d(base, "SIGNALED", W / 2, 380, -1, 1, size=150, top=(255, 120, 100), bot=(230, 40, 30), side=(90, 10, 5), depth=14)
-    head3d(base, "2 MORE HIKES", W / 2, 570, -1, 1, size=150, top=(255, 230, 120), bot=(255, 160, 20), side=(110, 55, 0), depth=14)
-    # big honey block 4.6% with label
-    counter(base, W / 2, 900, 10, 0, 4.6, 4.6, dec=1, size=210, suffix="%", block=HONEY, ha="center")
-    pill(base, "FED'S 2027 RATE FORECAST", W / 2, 1180, -1, 1, bg=INK, fg=HONEY, size=40, ha="center", pop=False)
-    pill(base, "WHAT IT MEANS FOR YOUR MONEY", W / 2, 1290, -1, 1, bg=RED, fg=WHITE, size=44, ha="center", pop=False)
-    # red up arrow
-    d = ImageDraw.Draw(base)
-    ax_, ay = 985, 860
-    d.polygon([(ax_, ay), (ax_ + 70, ay + 90), (ax_ + 30, ay + 90), (ax_ + 30, ay + 200), (ax_ - 30, ay + 200), (ax_ - 30, ay + 90), (ax_ - 70, ay + 90)], fill=RED)
-    pill(base, "DEC 9 · 2026", 60, 1430, -1, 1, bg=IVORY, fg=INK, size=34, pop=False)
+    base = photo_bg(1.0, 1.0, push=(1.08, 1.08), blur=6, dark=0.62)
+    # hot glow behind the subject + speed rays
+    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(glow)
+    for k in range(26):
+        a = math.radians(k * 360 / 26); r = 1500
+        cx, cy = W / 2, 980
+        d.polygon([(cx, cy), (cx + r * math.cos(a), cy + r * math.sin(a)), (cx + r * math.cos(a + 0.09), cy + r * math.sin(a + 0.09))], fill=(255, 90, 40, 26))
+    d.ellipse([W / 2 - 520, 560, W / 2 + 520, 1500], fill=(255, 70, 40, 150))
+    glow = glow.filter(ImageFilter.GaussianBlur(70))
+    alpha_paste(base, glow, (0, 0))
+    # subject with honey rim light
+    wc = warsh_cut(); x0, y0 = int(W / 2 - wc.width / 2) + 10, 610
+    a = wc.getchannel("A")
+    rim = Image.new("RGBA", wc.size, HONEY + (0,)); rim.putalpha(a.filter(ImageFilter.MaxFilter(15)).filter(ImageFilter.GaussianBlur(9)))
+    alpha_paste(base, rim, (x0, y0)); alpha_paste(base, wc, (x0, y0))
+    # bottom fade so the lower UI area stays clean
+    alpha_paste(base, grad_mask(1350, 1920, 0.0, 0.95), (0, 0))
+    alpha_paste(base, grad_mask(0, 620, 0.0, 0.9, top=True), (0, 0))
+    # headline
+    pill(base, "BREAKING · DEC 9", W / 2, 120, -1, 1, bg=RED, fg=WHITE, size=40, ha="center", pop=False)
+    head3d(base, "THE FED JUST SIGNALED", W / 2, 205, -1, 1, size=96, top=(255, 255, 255), bot=(205, 215, 235), side=(40, 50, 80), depth=10)
+    head3d(base, "2 MORE HIKES", W / 2, 325, -1, 1, size=178, top=(255, 232, 120), bot=(255, 150, 10), side=(120, 50, 0), depth=18)
+    # rate block + arrow (left), market chip (right)
+    counter(base, 50, 1240, 10, 0, 4.25, 4.25, dec=2, size=120, suffix="%", block=HONEY)
+    dd = ImageDraw.Draw(base); ax_, ay = 545, 1236
+    dd.polygon([(ax_, ay), (ax_ + 50, ay + 66), (ax_ + 20, ay + 66), (ax_ + 20, ay + 150), (ax_ - 20, ay + 150), (ax_ - 20, ay + 66), (ax_ - 50, ay + 66)], fill=RED)
+    pill(base, "STOCKS ▼  BITCOIN ▼", W - 50, 1146, -1, 1, bg=INK, fg=RED, size=44, ha="right", pop=False)
+    pill(base, "FED CHAIR KEVIN WARSH", 50, 1158, -1, 1, bg=IVORY, fg=INK, size=30, pop=False)
+    pill(base, "WHAT IT MEANS FOR YOUR MONEY", W / 2, 1420, -1, 1, bg=RED, fg=WHITE, size=50, ha="center", pop=False)
+    credit(base, "Photos: Federal Reserve · Public domain", y=1500)
     return base
 
 def sc0(g, i=0):  # hook: photo + rolling 4.25 on frame 4 + 12-0

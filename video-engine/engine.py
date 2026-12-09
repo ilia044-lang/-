@@ -159,11 +159,11 @@ def source_tag(base, t, t0, label):
     x = lerp(-im.width, 48, p)
     alpha_paste(base, im, (x, 198))
 
-def credit(base, text):
+def credit(base, text, y=140):
     f = font("semi", 19); w, h, b = text_size(text, f)
     im = rrect(w + 24, h + 16, 6, (0, 0, 0, 128))
     ImageDraw.Draw(im).text((12 - b[0], 8 - b[1]), text, font=f, fill=(230, 230, 230))
-    alpha_paste(base, im, (W - im.width - 40, 140))
+    alpha_paste(base, im, (W - im.width - 40, y))
 
 # ---- rolling number with fixed-width digit cells ----
 def num_img(s, size, color, fname="black"):
