@@ -428,7 +428,15 @@ def render_scene(k):
         im = sc_cover(0)
         for f in range(f0, f1): wr.add(im)
     else:
-        for f in range(f0, f1): wr.add(SCENES[k](f / FPS))
+        # soft dissolve from the previous scene (the turn keeps its hard cut + white flash)
+        dz = 0.0 if k == 5 else (0.2 if k == 1 else 0.35)
+        for f in range(f0, f1):
+            g = f / FPS; cur = SCENES[k](g)
+            p = (g - CUTS[k]) / dz if dz else 1
+            if p < 1:
+                prev = SCENES[k - 1](g if k > 1 else 0)
+                cur = Image.blend(prev.convert("RGB"), cur.convert("RGB"), eio(p))
+            wr.add(cur)
     wr.close(); return out
 
 if __name__ == "__main__":

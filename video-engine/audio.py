@@ -30,14 +30,14 @@ def pluck(m, d=0.25): t = tt(d); f = note(m); return (np.sin(2 * np.pi * f * t) 
 def pad(ms, d): t = tt(d); x = sum(np.sin(2 * np.pi * note(m) * t + np.sin(2 * np.pi * 0.3 * t)) for m in ms) / len(ms); e = np.minimum(1, t / 0.3) * np.minimum(1, (d - t) / 0.4); return x * e * 0.12
 
 # ---------- foley ----------
-def whoosh(d=0.35):
+def whoosh(d=0.45):
     x = rng.standard_normal(int(d * SR)); t = tt(d)
-    y = x - lp(x, 0.05); y = lp(y, 0.35)
-    return y * np.sin(np.pi * t / d) ** 2 * 0.35
-def slam(): t = tt(0.25); return (np.sin(2 * np.pi * (60 + 120 * np.exp(-t * 40)) * t) * np.exp(-t * 16) * 0.8 + rng.standard_normal(len(t)) * np.exp(-t * 120) * 0.3)
+    y = lp(x, 0.06); y = lp(y, 0.06)          # soft, airy (no hiss)
+    return y * np.sin(np.pi * t / d) ** 2 * 0.9
+def slam(): t = tt(0.25); return np.sin(2 * np.pi * (60 + 100 * np.exp(-t * 40)) * t) * np.exp(-t * 16) * 0.45
 def click(): t = tt(0.03); return rng.standard_normal(len(t)) * np.exp(-t * 300) * 0.25
-def tick(): t = tt(0.02); return np.sin(2 * np.pi * 2400 * t) * np.exp(-t * 300) * 0.18
-def pop(): t = tt(0.12); return np.sin(2 * np.pi * (500 + 900 * np.exp(-t * 40)) * t) * np.exp(-t * 30) * 0.35
+def tick(): t = tt(0.02); return np.sin(2 * np.pi * 1600 * t) * np.exp(-t * 300) * 0.08
+def pop(): t = tt(0.12); return np.sin(2 * np.pi * (420 + 500 * np.exp(-t * 40)) * t) * np.exp(-t * 30) * 0.2
 def squeak(d=0.45): t = tt(d); x = rng.standard_normal(len(t)); y = x - lp(x, 0.4); return y * 0.06 * np.minimum(1, t / 0.05) * np.minimum(1, (d - t) / 0.1)
 def boom(): t = tt(1.6); return (np.sin(2 * np.pi * (38 + 40 * np.exp(-t * 6)) * t) * np.exp(-t * 2.2) * 1.0)
 def cymbal(d=2.0): x = rng.standard_normal(int(d * SR)); y = x - lp(x, 0.5); t = tt(d); return y * np.exp(-t * 1.6) * 0.18
@@ -54,12 +54,11 @@ def main():
         bar = int(t / 2.0); root, chord = prog[bar % 4]
         half = t >= CUTS[5] and t < CUTS[6]   # half-time feel right after the turn
         if not in_sil:
-            if (b % 4 == 0) or (not half and b % 2 == 0): put(music, kick(), t, 0.8)
-            put(music, hat(), t + 0.25, 0.6)
-            if b % 4 == 2 and t > CUTS[1]: put(music, snare(), t, 0.35)
-            put(music, bass(root - 12, 0.24), t, 0.7); put(music, bass(root - 12, 0.2), t + 0.25, 0.5)
-            if t >= CUTS[1]:
-                for k, m in enumerate([0, 7, 12, 7]): put(music, pluck(root + 12 + m, 0.2), t + k * 0.125, 0.5)
+            # soft bed only: gentle kick on the bar, warm bass, quiet pluck, pad (no hats / snare)
+            if b % 4 == 0 and t > CUTS[1]: put(music, kick(), t, 0.35)
+            put(music, bass(root - 12, 0.45), t, 0.35)
+            if t >= CUTS[1] and b % 2 == 0:
+                for k, m in enumerate([0, 7]): put(music, pluck(root + 12 + m, 0.3), t + k * 0.25, 0.25)
             if b % 4 == 0: put(music, pad([m + 12 for m in chord], 2.0), t, 1.0)
         b += 1; t += beat
     # ---------- foley events ----------
@@ -73,7 +72,7 @@ def main():
     for i, L in enumerate(TL["lines"]):
         for k, c in enumerate(L["caps"]):
             a = STARTS[i] + c["a"] - 0.05
-            for j in range(len(c["cap"].split("|"))): E.append((a + j * 0.12, click(), 0.6))
+            for j in range(len(c["cap"].split("|"))): E.append((a + j * 0.12, click(), 0.12))
     # document highlighter
     E += [(CUTS[3] + 0.1, squeak(), 1), (cap_abs(2, 1)[0], squeak(), 1), (cap_abs(2, 2)[0], squeak(), 1)]
     # the turn
@@ -106,7 +105,7 @@ def main():
     music *= duck
     # cover: music only softly, fades in
     music[: int(CUTS[1] * SR)] *= np.linspace(0.3, 1, int(CUTS[1] * SR))
-    out = vo / (np.abs(vo).max() + 1e-9) * 0.9 + music * 0.18 / (np.abs(music).max() + 1e-9) * 2.2 + fx * 0.35
+    out = vo / (np.abs(vo).max() + 1e-9) * 0.9 + music * 0.07 / (np.abs(music).max() + 1e-9) + fx * 0.22
     fade = int(1.2 * SR); out[-fade:] *= np.linspace(1, 0, fade)
     out = out[: int(END * SR)]
     out = np.tanh(out * 1.1) * 0.89
