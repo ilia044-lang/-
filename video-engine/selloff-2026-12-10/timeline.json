@@ -1,0 +1,251 @@
+{
+ "lines": [
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/vix/vo/line0.wav",
+   "dur": 8.554666666666666,
+   "text": "The Dow is down over 1,400 points. The fear index jumped 23 percent. So is a crash coming, or is this a setup?",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 2.693135802469136,
+     "cap": "DOW | {\u22121,433} POINTS"
+    },
+    {
+     "a": 2.693135802469136,
+     "b": 5.307061728395061,
+     "cap": "FEAR INDEX | {+23%}"
+    },
+    {
+     "a": 5.307061728395061,
+     "b": 8.554666666666666,
+     "cap": "CRASH | OR {SETUP}?"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/vix/vo/line1.wav",
+   "dur": 1.664,
+   "text": "Three hits landed at once.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 1.664,
+     "cap": "{THREE} HITS | AT ONCE"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/vix/vo/line2.wav",
+   "dur": 14.634666666666666,
+   "text": "One: inflation. November prices came in exactly as expected. Three point seven percent a year. And that's the problem. It gives the Fed no reason to stop. Traders now price about an eighty percent chance of another hike in January.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 0.9628070175438596,
+     "cap": "1. {INFLATION}"
+    },
+    {
+     "a": 0.9628070175438596,
+     "b": 5.969403508771929,
+     "cap": "CPI {3.7%} | AS EXPECTED"
+    },
+    {
+     "a": 5.969403508771929,
+     "b": 9.756444444444444,
+     "cap": "NO REASON | TO {STOP}"
+    },
+    {
+     "a": 9.756444444444444,
+     "b": 14.634666666666666,
+     "cap": "JANUARY HIKE | {~80%} ODDS"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/vix/vo/line3.wav",
+   "dur": 11.072,
+   "text": "Two: AI. A forty-five billion dollar data center for Anthropic was just put on pause, while the builder hunts for financing. Nvidia is down five point three percent today.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 0.5241183431952662,
+     "cap": "2. {AI}"
+    },
+    {
+     "a": 0.5241183431952662,
+     "b": 8.05831952662722,
+     "cap": "$45B DATA CENTER | {PAUSED}"
+    },
+    {
+     "a": 8.05831952662722,
+     "b": 11.072,
+     "cap": "NVIDIA | {\u22125.3%}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/vix/vo/line4.wav",
+   "dur": 8.277333333333333,
+   "text": "Three: don't expect the Fed to save stocks. Yesterday Warsh said, quote: I wouldn't describe myself as terribly focused on the equity markets.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 2.5242931442080376,
+     "cap": "3. NO FED | {RESCUE}"
+    },
+    {
+     "a": 2.5242931442080376,
+     "b": 8.277333333333333,
+     "cap": "WARSH ON | THE {STOCK MARKET}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/vix/vo/line5.wav",
+   "dur": 12.522666666666666,
+   "text": "Now, the VIX. At 25 point five, options are pricing moves of about one point six percent a day. And the nine-day VIX is above the three-month. Traders are paying the most for protection right now.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 0.839147766323024,
+     "cap": "THE {VIX}"
+    },
+    {
+     "a": 0.839147766323024,
+     "b": 6.067683848797251,
+     "cap": "\u00b1{1.6%} | A DAY"
+    },
+    {
+     "a": 6.067683848797251,
+     "b": 12.522666666666666,
+     "cap": "SHORT-TERM FEAR | {ABOVE} 3-MONTH"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/vix/vo/line6.wav",
+   "dur": 10.944,
+   "text": "The S and P is nine point six percent below its October record. A correction starts at seven thousand thirty-seven. Below that, the November low near six thousand nine hundred.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 3.96248275862069,
+     "cap": "S&P {\u22129.6%} | FROM RECORD"
+    },
+    {
+     "a": 3.96248275862069,
+     "b": 7.170206896551725,
+     "cap": "CORRECTION LINE | {7,037}"
+    },
+    {
+     "a": 7.170206896551725,
+     "b": 10.944,
+     "cap": "NOV LOW | {6,910}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/vix/vo/line7.wav",
+   "dur": 17.664,
+   "text": "So, is a crash coming? History says: it's a coin flip. Since 1990, the VIX had thirty-seven fresh spikes above twenty-five. One month later, stocks were up only half the time. Six months later, sixty-four percent. But in nearly half of them, the market first fell another ten percent.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 3.394505338078292,
+     "cap": "CRASH? | A {COIN FLIP}"
+    },
+    {
+     "a": 3.394505338078292,
+     "b": 10.937850533807831,
+     "cap": "1 MONTH LATER | {51%} UP"
+    },
+    {
+     "a": 10.937850533807831,
+     "b": 13.263715302491105,
+     "cap": "6 MONTHS LATER | {64%} UP"
+    },
+    {
+     "a": 13.263715302491105,
+     "b": 17.664,
+     "cap": "44% FELL | {10%} MORE FIRST"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/vix/vo/line8.wav",
+   "dur": 8.341333333333333,
+   "text": "The alarm to watch is credit. Today junk bonds slipped only zero point three percent. If they start breaking, a scare becomes a crisis.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 1.8187869674185462,
+     "cap": "WATCH {CREDIT}"
+    },
+    {
+     "a": 1.8187869674185462,
+     "b": 5.268210526315789,
+     "cap": "JUNK BONDS | {\u22120.3%}"
+    },
+    {
+     "a": 5.268210526315789,
+     "b": 8.341333333333333,
+     "cap": "SCARE \u2192 | {CRISIS}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/vix/vo/line9.wav",
+   "dur": 19.072,
+   "text": "What could surprise us? December seventeenth: Micron earnings, the next big AI test. Broadcom already beat today. December eighteenth: a huge options expiration. Then the Santa window. Since 1950, it was up seventy-six percent of the time. And January twenty-seventh: the next Fed decision.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 1.5337622377622377,
+     "cap": "WHAT COULD | {SURPRISE} US?"
+    },
+    {
+     "a": 1.5337622377622377,
+     "b": 7.468755244755244,
+     "cap": "DEC 17 | {MICRON}"
+    },
+    {
+     "a": 7.468755244755244,
+     "b": 10.602965034965035,
+     "cap": "DEC 18 | OPTIONS {EXPIRY}"
+    },
+    {
+     "a": 10.602965034965035,
+     "b": 15.737734265734266,
+     "cap": "SANTA WINDOW | {76%} UP"
+    },
+    {
+     "a": 15.737734265734266,
+     "b": 19.072,
+     "cap": "JAN 27 | {FED}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/vix/vo/line10.wav",
+   "dur": 11.52,
+   "text": "My plan: smaller size, and two lines on my screen. Seven thousand thirty-seven on the S and P, and the VIX back under twenty. Not financial advice. Follow for the next move.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 3.3684210526315788,
+     "cap": "MY PLAN | {SMALLER} SIZE"
+    },
+    {
+     "a": 3.3684210526315788,
+     "b": 8.353684210526316,
+     "cap": "S&P {7,037} | VIX < 20"
+    },
+    {
+     "a": 8.353684210526316,
+     "b": 11.52,
+     "cap": "NOT ADVICE | {FOLLOW}"
+    }
+   ]
+  }
+ ]
+}

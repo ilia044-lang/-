@@ -1,0 +1,34 @@
+TITLE (YouTube, 59 chars):
+Dow −1,400+, VIX +23% 🚨 Crash Coming… or Setup? (History Says)
+
+DESCRIPTION:
+Stocks are getting hit hard today and the fear index (VIX) jumped more than 20%. What's behind it, what the VIX is pricing, and what history says comes next.
+
+In this Short:
+• Three hits at once: inflation (CPI 3.7%, as expected = no reason for the Fed to stop), the $45B Anthropic data center paused (AI financing fears), and Fed Chair Warsh: "I wouldn't describe myself as terribly focused on the equity markets."
+• VIX ~25: options price moves of about ±1.6% a day, and short-term fear is above 3-month fear
+• Key S&P 500 levels: ~9.6% below the October record, correction line 7,037, November low ~6,910
+• History since 1990: 37 fresh VIX spikes above 25. Stocks were up 1 month later 51% of the time, 6 months later 64%. But in 44% of cases the market first fell another 10%+.
+• The alarm to watch: credit (junk bonds)
+• What could surprise us: Micron earnings Dec 17, options expiration Dec 18, the "Santa window", Fed decision Jan 27
+• My plan
+
+Market data: Yahoo Finance, intraday, as of 1:34 PM ET, Dec 10, 2026 (the market was still open).
+History stats: our own calculation from Yahoo Finance daily S&P 500 and VIX data. Spike = VIX close ≥25 after closing <20 within the previous 20 days, events at least 60 trading days apart. Santa window = last 5 trading days of December + first 2 of January, S&P 500, 1950–2025.
+
+Sources:
+• Fed Chair press conference transcript, Dec 9, 2026: https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf
+• FOMC calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+• CPI, November 2026 (BLS): https://www.bls.gov/news.release/cpi.nr0.htm
+• Nscale pauses Anthropic data center (Bloomberg): https://www.bloomberg.com/news/articles/2026-12-09/nscale-pauses-construction-of-a-major-data-center-for-anthropic
+• CoinDesk: https://www.coindesk.com/markets/2026/12/09/uk-s-nscale-pauses-construction-on-usd45-billion-anthropic-data-center-sending-risk-markets-lower
+• Micron Q1 FY2027 results date: https://finviz.com/news/425476/micron-technology-to-report-fiscal-first-quarter-results-on-december-17-2026
+• Rate-hike odds (CME FedWatch, via CNBC): https://www.cnbc.com/2026/12/10/stock-market-today-live-updates.html
+
+Photos: Federal Reserve Board (public domain): Chairman Kevin Warsh official portrait (June 16, 2026, federalreserve.gov photo gallery). Transcript excerpt: federalreserve.gov.
+Music and sound effects: original, made for this video.
+Voice: AI narration.
+
+⚠️ Not financial advice. For education only. Do your own research.
+
+#StockMarket #VIX #SP500 #Dow #KevinWarsh #Fed #Nvidia #Shorts
