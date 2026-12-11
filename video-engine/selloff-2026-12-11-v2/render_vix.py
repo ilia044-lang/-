@@ -162,31 +162,39 @@ def candles3d(ax, closes, n_show, t, red_glow=True):
     ax.set_xlim(0, n); ax.set_ylim(-2, 3); ax.set_zlim(-0.2, 3.3)
 
 # ---------------- scenes ----------------
+def dario(h):
+    k = ("d", h)
+    if k not in _c:
+        im = Image.open(os.path.join(SRC, "dario_cut.png")).convert("RGBA"); im = im.crop(im.getbbox())
+        im = im.resize((int(im.width * h / im.height), h), Image.LANCZOS)
+        a = np.asarray(im.getchannel("A"), np.float32); fade = np.clip((h - np.arange(h)) / 260.0, 0, 1)[:, None]
+        im.putalpha(Image.fromarray((a * fade).astype(np.uint8))); _c[k] = im
+    return _c[k]
+
 def sc_cover(g):
-    base = photo_bg("nyse", 0, 0, 1, dark=0.62, fy=0.35, tint=(40, 6, 6))
-    ax = m3().clear(); cl = [b for a, b in D["SPX"]["daily"]][-28:]
-    candles3d(ax, cl, 99, 1); ax.view_init(elev=18, azim=-62)
-    ax.set_box_aspect((3.4, 1.0, 1.7), zoom=1.45)
-    ch = m3().image(); ch = ImageEnhance.Brightness(ch).enhance(0.9)
-    alpha_paste(base, ch, (0, 560), 0.85)
-    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(glow).ellipse([-200, 700, W + 200, 1500], fill=(255, 40, 30, 110))
-    alpha_paste(base, glow.filter(ImageFilter.GaussianBlur(120)), (0, 0))
-    wc = warsh(760); rim_paste(base, wc, (W - wc.width + 120, 1500 - wc.height), col=RED)
-    alpha_paste(base, grad_mask(1380, 1920, 0.0, 0.95), (0, 0))
-    pill(base, f"DOW −{abs(D['DJI']['chg']):,.0f} · DEC 10", W / 2, 110, -1, 1, bg=RED, fg=WHITE, size=40, ha="center", pop=False)
-    head3d(base, "WHY STOCKS", W / 2, 190, -1, 1, size=150, top=(255, 255, 255), bot=(200, 210, 230), side=(40, 50, 80), depth=14)
-    head3d(base, "ARE FALLING", W / 2, 360, -1, 1, size=150, top=(255, 130, 110), bot=(230, 40, 30), side=(90, 10, 5), depth=14)
-    counter(base, 50, 610, 10, 0, D["VIX"]["pct"], D["VIX"]["pct"], dec=0, size=150, suffix="%", sign=True, block=HONEY)
-    pill(base, "FEAR INDEX (VIX)", 56, 805, -1, 1, bg=INK, fg=HONEY, size=40, pop=False)
-    # Warsh exact words bubble
-    q = "“...not terribly focused\non the equity markets”"
-    f = font("black", 38); lines = q.split("\n"); wq = max(text_size(x, f)[0] for x in lines) + 50
-    bub = rrect(wq, 60 * len(lines) + 70, 22, (250, 250, 248, 255)); d = ImageDraw.Draw(bub)
-    for k, x in enumerate(lines): d.text((25, 18 + k * 50), x, font=f, fill=INK)
-    d.text((25, 18 + len(lines) * 50 + 6), "— FED CHAIR WARSH, DEC 9", font=font("semi", 24), fill=(90, 90, 90))
-    paste_with_shadow(base, bub, (40, 930))
-    pill(base, "CRASH OR SETUP?", W / 2, 1420, -1, 1, bg=HONEY, fg=INK, size=64, ha="center", pop=False)
-    credit(base, "Photos: Federal Reserve (PD) · NYSE: J. Zeldman, CC BY 2.0", y=1530)
+    base = photo_bg("dc", 0, 0, 1, dark=0.6, fy=0.5, tint=(45, 4, 4))
+    ax = m3().clear(); cl = [b for a, b in D["COMP"]["daily"]][-24:]
+    candles3d(ax, cl, 99, 1); ax.view_init(elev=16, azim=-60)
+    ax.set_box_aspect((3.4, 1.0, 1.7), zoom=1.4)
+    ch = ImageEnhance.Brightness(m3().image()).enhance(0.8)
+    alpha_paste(base, ch, (-60, 700), 0.75)
+    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(glow).ellipse([-200, 600, W + 200, 1600], fill=(255, 30, 20, 120))
+    alpha_paste(base, glow.filter(ImageFilter.GaussianBlur(140)), (0, 0))
+    dc = dario(1000); rim_paste(base, dc, (W - dc.width + 230, 1720 - dc.height), col=RED)
+    alpha_paste(base, grad_mask(1300, 1920, 0.0, 0.97), (0, 0))
+    alpha_paste(base, grad_mask(0, 560, 0.0, 0.75, top=True), (0, 0))
+    pill(base, "THURSDAY · DEC 10 · WALL STREET", W / 2, 96, -1, 1, bg=RED, fg=WHITE, size=38, ha="center", pop=False)
+    head3d(base, f"NASDAQ {D['COMP']['pct']:.0f}%".replace("-", "−"), W / 2, 170, -1, 1, size=150, top=(255, 130, 110), bot=(230, 40, 30), side=(90, 10, 5), depth=14)
+    head3d(base, f"S&P 500 {D['SPX']['pct']:.1f}%".replace("-", "−"), W / 2, 345, -1, 1, size=118, top=(255, 255, 255), bot=(200, 210, 230), side=(40, 50, 80), depth=12)
+    card = news_card("Bloomberg", "Dec 9, 2026", "Nscale Pauses Work on Anthropic Data Hub After Cash Crunch", accent=RED, kind="NEWS", w=760)
+    card = card.rotate(3, expand=True, resample=Image.BICUBIC); paste_with_shadow(base, card, (24, 560), blur=26, off=(0, 20), op=0.7)
+    f = font("black", 74)
+    for k, (txt, bg, fg) in enumerate([("WHY? A $45B", HONEY, INK), ("AI DATA CENTER", HONEY, INK), ("JUST GOT PAUSED", RED, WHITE)]):
+        im = pill_img(txt, bg, fg, size=70).rotate(-3, expand=True, resample=Image.BICUBIC)
+        paste_with_shadow(base, im, (40, 935 + k * 118))
+    pill(base, "ANTHROPIC CEO DARIO AMODEI", W - 40, 1290, -1, 1, bg=INK, fg=IVORY, size=26, ha="right", pop=False)
+    pill(base, "CRASH OR SETUP?", W / 2, 1400, -1, 1, bg=HONEY, fg=INK, size=70, ha="center", pop=False)
+    credit(base, "Photos: TechCrunch, CC BY 2.0 · Utah Data Center: Swilsonmc, CC BY-SA 3.0", y=1530)
     return base
 
 def sc0(g, i=0):  # hook
