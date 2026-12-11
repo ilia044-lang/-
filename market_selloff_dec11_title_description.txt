@@ -1,0 +1,51 @@
+TITLE (YouTube, 57 chars):
+Dow −1,587, VIX +27% 🚨 Crash Coming… or Setup? (History Says)
+
+DESCRIPTION:
+Thursday's sell-off left the S&P 500 less than 10 points from a correction, and the fear index (VIX) jumped 27%. What hit the market, what the VIX is pricing, what history says comes next, and the surprise that showed up Friday morning.
+
+In this Short:
+• Thursday close (Dec 10): Dow −1,587 (−3.1%), S&P 500 −2.9% to 7,047, Nasdaq 100 −3.3%
+• Three hits at once: inflation (CPI 3.7%, as expected = no reason for the Fed to stop), AI financing fears (the $45B Anthropic data center paused; Nvidia −5.5%, now ~48% below its October high; Caterpillar −7.8%), and Fed Chair Warsh: "I wouldn't describe myself as terribly focused on the equity markets."
+• VIX closed at 26.2: options price moves of about ±1.7% a day, and short-term fear is above 3-month fear
+• Key S&P 500 levels: 9.9% below the October record, correction line 7,037, November low ~6,910
+• History since 1990: 37 fresh VIX spikes above 25. Stocks were up 1 month later 51% of the time, 6 months later 64%. But in 44% of cases the market first fell another 10%+.
+• The alarm to watch: credit (junk bonds −0.5%)
+• Friday morning surprise: Brent oil down more than 7%, to its lowest since August, on hopes of de-escalation in the Iran war. Cheaper oil cools inflation.
+• What's next: Micron earnings Dec 17, options expiration Dec 18, the "Santa window", Fed decision Jan 27
+• My plan
+
+Market data: Yahoo Finance. Stocks, VIX and bonds = Thursday Dec 10, 2026 close. Oil and S&P futures = Friday Dec 11, 6:16 AM ET (before the US open).
+History stats: our own calculation from Yahoo Finance daily S&P 500 and VIX data. Spike = VIX close ≥25 after closing <20 within the previous 20 days, events at least 60 trading days apart. Santa window = last 5 trading days of December + first 2 of January, S&P 500, 1950–2025.
+
+Sources:
+• AP market close, Dec 10: https://spectrumlocalnews.com/us/snplus/business/2026/12/10/the-s-p-500-sinks-2-9--as-inflation-stays-high
+• Motley Fool (Caterpillar / Nscale), Dec 10: https://www.fool.com/investing/2026/12/10/dow-plunges-nearly-1-600-points-and-one-strategist-says-the-market-looks-a-lot-like-2018-here-s-what-investors-should-do-now/
+• Fed Chair press conference transcript, Dec 9, 2026: https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf
+• CPI, November 2026 (BLS): https://www.bls.gov/news.release/cpi.nr0.htm
+• Nscale pauses Anthropic data center (Bloomberg): https://www.bloomberg.com/news/articles/2026-12-09/nscale-pauses-construction-of-a-major-data-center-for-anthropic
+• Oil, Dec 11 (Brit Brief): https://britbrief.co.uk/business/markets/oil-prices-drop-to-lowest-since-august-on-iran-hopes.html
+• Oil, Dec 11 (The National): https://www.thenationalnews.com/business/energy/2026/12/11/oil-prices-slide-4-after-netanyahu-departs-as-israeli-pm/
+• Micron Q1 FY2027 results date: https://finviz.com/news/425476/micron-technology-to-report-fiscal-first-quarter-results-on-december-17-2026
+• FOMC calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+• Rate-hike odds (CME FedWatch, via CNBC, Dec 10): https://www.cnbc.com/2026/12/10/stock-market-today-live-updates.html
+
+Photos (Wikimedia Commons):
+• New York Stock Exchange: Jeffrey Zeldman, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
+• Wall Street: Ajay Suresh, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+• Supermarket: NYC Guru, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+• Utah Data Center: Swilsonmc, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/)
+• Nvidia headquarters: Coolcaesar, CC BY-SA 4.0
+• Caterpillar headquarters: Ethajek (Wikivoyage), public domain
+• Supertanker: public domain
+• Strait of Hormuz satellite image: NASA GSFC MODIS, public domain
+• Micron, San Jose: Malaysia Skyline, CC BY 4.0
+• Rockefeller Center Christmas tree: Praneeth Thalla, CC BY-SA 4.0
+• Federal Reserve Eccles Building and Chairman Kevin Warsh portrait: Federal Reserve, public domain
+Headlines shown are quoted from the named outlets for news commentary. Transcript excerpt: federalreserve.gov.
+Music and sound effects: original, made for this video.
+Voice: AI narration.
+
+⚠️ Not financial advice. For education only. Do your own research.
+
+#StockMarket #VIX #SP500 #Dow #Oil #KevinWarsh #Nvidia #Shorts

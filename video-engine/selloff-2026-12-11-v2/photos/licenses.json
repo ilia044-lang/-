@@ -1,0 +1,124 @@
+{
+ "nyse": {
+  "file": "New_York_Stock_Exchange_Facade_2015.jpg",
+  "lic": [
+   "CC BY 2.0 "
+  ],
+  "author": "Jeffrey Zeldman from Manhattan, USA",
+  "pd_mention": false,
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/78/New_York_Stock_Exchange_Facade_2015.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+  "len": 3223
+ },
+ "wallst": {
+  "file": "Wall_Street_(55314253740).jpg",
+  "lic": [
+   "CC BY 4.0 "
+  ],
+  "author": "Ajay Suresh",
+  "pd_mention": false,
+  "url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Wall_Street_%2855314253740%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+  "len": 130532
+ },
+ "times": {
+  "file": "New_york_times_square-terabass.jpg",
+  "lic": [
+   "CC BY-SA 3.0 ",
+   "GFDL"
+  ],
+  "author": "Terabass",
+  "pd_mention": false,
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/47/New_york_times_square-terabass.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+  "len": 146426
+ },
+ "market": {
+  "file": "Stop&Shop.jpg",
+  "lic": [
+   "CC BY-SA 4.0 "
+  ],
+  "author": "NYC Guru",
+  "pd_mention": false,
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Stop%26Shop.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+  "len": 95151
+ },
+ "dc": {
+  "file": "Utah_Data_Center_Panorama_(cropped).jpg",
+  "lic": [
+   "CC BY-SA 3.0 "
+  ],
+  "author": "Swilsonmc",
+  "pd_mention": false,
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Utah_Data_Center_Panorama_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+  "len": 106421
+ },
+ "nvda": {
+  "file": "2788-2888_San_Tomas_Expwy.jpg",
+  "lic": [
+   "CC BY-SA 4.0 "
+  ],
+  "author": "Coolcaesar",
+  "pd_mention": false,
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/75/2788-2888_San_Tomas_Expwy.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+  "len": 124759
+ },
+ "cat": {
+  "file": "Caterpillarhq.JPG",
+  "lic": [
+   "Public domain"
+  ],
+  "author": "User: (WT-shared) Ethajek at wts wikivoyage",
+  "pd_mention": true,
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Caterpillarhq.JPG?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+  "len": 118648
+ },
+ "rig": {
+  "file": "Oil_Platform_in_mist,_Cromarty_Firth_near_Rosskeen_-_geograph.org.uk_-_851812.jpg",
+  "lic": [
+   "CC BY-SA 2.0 "
+  ],
+  "author": "Peter Bond",
+  "pd_mention": false,
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Oil_Platform_in_mist%2C_Cromarty_Firth_near_Rosskeen_-_geograph.org.uk_-_851812.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+  "len": 130995
+ },
+ "tanker": {
+  "file": "Supertanker_AbQaiq.jpg",
+  "lic": [
+   "PDM",
+   "Public domain"
+  ],
+  "author": "",
+  "pd_mention": true,
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/75/Supertanker_AbQaiq.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+  "len": 98274
+ },
+ "hormuz": {
+  "file": "Strait_of_Hormuz_and_Musandam_Peninsula_(MODIS_2018-12-10).jpg",
+  "lic": [
+   "Public domain"
+  ],
+  "author": "MODIS Land Rapid Response Team, NASA GSFC",
+  "pd_mention": false,
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Strait_of_Hormuz_and_Musandam_Peninsula_%28MODIS_2018-12-10%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+  "len": 135820
+ },
+ "micron": {
+  "file": "MicronSanJose.png",
+  "lic": [
+   "CC BY 4.0 "
+  ],
+  "author": "Malaysia Skyline",
+  "pd_mention": false,
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/MicronSanJose.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+  "len": 83872
+ },
+ "tree": {
+  "file": "Rockefeller_Christmas_Tree.jpg",
+  "lic": [
+   "CC BY-SA 4.0 "
+  ],
+  "author": "Praneeth Thalla",
+  "pd_mention": false,
+  "url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Rockefeller_Christmas_Tree.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+  "len": 82451
+ }
+}
