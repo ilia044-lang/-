@@ -1,0 +1,44 @@
+=== TITLE ===
+Nvidia Is Down 47%. Why Is the S&P 500 Only Down 10%?
+
+=== DESCRIPTION ===
+Is the AI bubble bursting? Nvidia is down 47% from its October peak, Oracle 70%, CoreWeave 78%, but the S&P 500 is only down about 10%. Here's the hidden AI crash, the money behind it, and whether this is 2000 or 1998.
+
+In 30 days, Nvidia's CEO quit and came back, Anthropic had the biggest IPO ever, and a $45B AI data center stalled. I pulled the prices, the spending, the debt and the biggest bubbles of the last 40 years to answer three questions: Is it already popping? Is the money real? And is this 2000 all over again, or 1998?
+
+Chapters
+0:00 Nvidia's CEO quit and came back in 11 days
+0:44 The hidden AI crash
+2:09 Thirty days that shook AI
+4:22 Follow the money: $720B capex, $680B debt
+6:09 The bull case
+7:30 2000 or 1998?
+8:36 3 signals to watch
+9:26 My take
+
+What's covered
+- Drawdowns from peak: CoreWeave, Oracle, Nvidia, Alphabet, Microsoft, Meta, Amazon, Micron, Broadcom, SMH vs the S&P 500
+- Jensen Huang's resignation (Nov 12) and reinstatement (Nov 23), and what Nvidia's stock did next
+- Anthropic's IPO (Nov 19) and the Nscale data center pause in West Virginia (Dec 9)
+- Big Tech capital spending, free cash flow, AI debt (Fed Financial Stability Report), Michael Burry's depreciation argument
+- The bull case: Nvidia and Broadcom AI revenue, Anthropic revenue, Nasdaq 100 valuation vs 1999, Shiller CAPE
+- History: Nasdaq 2000 (−78%), Cisco (26 years to recover), Japan 1989 (−82%, 34 years), and the 1998 fake-out (−29.5%, then +256%)
+- What to watch: Oracle earnings (Dec 14), Micron earnings (Dec 17), Nasdaq 100 changes (Dec 21)
+
+Data as of the Dec 11, 2026 close. Prices: Yahoo Finance daily closes. Other sources: Nvidia SEC filings (8-K), Federal Reserve Financial Stability Report (Nov 2026), company earnings reports, Nscale statement via Bloomberg/ITV, NPR, Fox Business, CNBC, Axios, Motley Fool / Stock Analysis, Morningstar. Estimates are labelled on screen.
+
+Disclosure: this video was produced with help from Claude, made by Anthropic, which is discussed in this video. Narration is an AI voice.
+
+This is not financial advice. Educational content only. Do your own research.
+
+Photo credits (Wikimedia Commons)
+Jensen Huang: Anderseidesvik, CC BY-SA 4.0 · Jensen Huang (2016): NVIDIA Taiwan, CC BY 2.0 · Colette Kress: SiliconANGLE theCUBE, CC BY 4.0 · Hock Tan: Greg Bezat, CC BY-SA 4.0 · Larry Ellison: Oracle Corporate Communications, CC BY 2.0 · John Chambers: Michael Wuertenberg / World Economic Forum, CC BY-SA 2.0 · Nvidia campus: Dicklyon, CC BY-SA 4.0 · Point Pleasant, WV: Brian M. Powell, CC BY-SA 3.0 · Nasdaq Tower: Nielsoncaetanosalmeron, CC BY 4.0 · Utah Data Center: Swilsonmc, CC BY-SA 3.0 · Oracle HQ: Håkan Dahlström, CC BY 2.0 · Tokyo Stock Exchange: Kakidai, CC BY-SA 4.0 · Wall Street: Ajay Suresh, CC BY 4.0 · NYSE: Jeffrey Zeldman, CC BY 2.0 · Micron: Malaysia Skyline, CC BY 4.0 · Federal Reserve: public domain.
+Licenses: creativecommons.org/licenses/by/4.0 · creativecommons.org/licenses/by-sa/4.0 · creativecommons.org/licenses/by-sa/3.0 · creativecommons.org/licenses/by/2.0 · creativecommons.org/licenses/by-sa/2.0
+
+#AIbubble #Nvidia #StockMarket
+
+=== TAGS (paste into the tags field) ===
+AI bubble, is the AI bubble bursting, Nvidia stock, NVDA, S&P 500, stock market crash, dot com bubble, 2000 vs 1998, Anthropic IPO, Jensen Huang, CoreWeave, Oracle stock, Nasdaq 100, AI stocks, Michael Burry
+
+=== PINNED COMMENT ===
+1998 or 2000? 👇 Vote below. The 3 signals I'm watching: (1) do AI data centers like Nscale's get financed in Q1, (2) does Big Tech spending keep outrunning cash flow in January earnings, (3) Oracle Dec 14 and Micron Dec 17. I'll track all three in the weekly brief. Not financial advice.

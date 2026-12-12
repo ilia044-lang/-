@@ -14,16 +14,17 @@ LOGOS = os.path.join(HERE, "..", "week", "logos"); IMG = os.path.join(HERE, ".."
 
 # ---------------- timeline ----------------
 LEAD = 0.15; TURN = 5
+LEADX = {13: 1.9, 25: 1.9, 33: 1.9, 52: 1.9, 6: 0.6, 39: 0.6, 46: 0.6}
 TIGHT = {1, 2, 3}                      # hook montage: tighter cut timing
 HARD = set()                           # no hard cuts / white flashes (Ilia: jumps between screens are annoying)
 def build_cuts():
     cuts = [0.0]; starts = []
     for i, ln in enumerate(TL["lines"]):
-        s = cuts[-1] + (0.3 if i == 0 else LEAD); starts.append(s); e = s + ln["dur"]
+        s = cuts[-1] + (0.3 if i == 0 else LEADX.get(i, LEAD)); starts.append(s); e = s + ln["dur"]
         pad = 1.1 if i == TURN - 1 else (0.12 if i + 1 in TIGHT else 0.3)
         grid = 0.25 if i + 1 in TIGHT else 0.5
         cuts.append(math.ceil((e + pad) / grid) * grid)
-    cuts[-1] += 1.0
+    cuts[-1] += 2.0
     return cuts, starts
 CUTS, STARTS = build_cuts(); END = CUTS[-1]
 def cap(i, k): c = TL["lines"][i]["caps"][k]; return STARTS[i] + c["a"], STARTS[i] + c["b"]
@@ -126,8 +127,17 @@ def slam(base, im, cx, cy, g, t0, rot=-5, dur=0.22):
     paste_with_shadow(base, im2, (cx - im2.width / 2 + sh, cy - im2.height / 2), alpha=min(1, p * 2.5), blur=20, off=(0, 14), op=0.6)
 
 # ---------------- overlays ----------------
+def tracker(base, i):
+    from lines import CHAPTERS
+    c = max(k for k in CHAPTERS if k <= i); n = {6: 1, 13: 2, 25: 3, 33: 4, 39: 5, 46: 6, 52: 7}[c]
+    f1 = font("black", 26); f2 = font("xbold", 24); a = f"{n}/7"; b = CHAPTERS[c]
+    wa = text_size(a, f1)[0]; wb = text_size(b, f2)[0]
+    im = rrect(wa + wb + 64, 48, 8, (8, 12, 22, 210)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, wa + 28, 47], 8, fill=HONEY); d.text((14, 9), a, font=f1, fill=INK); d.text((wa + 44, 11), b, font=f2, fill=IVORY)
+    alpha_paste(base, im, (W - im.width - 40, 44))
 def overlays(base, g, i, src=None, src_t=None, cred=None, caps=True, cap_y=800, cap_w=1000, bugon=True):
     if bugon: bug(base, g, topic="AI BUBBLE?", sub="DATA AS OF DEC 11, 2026")
+    if bugon and i >= 6: tracker(base, i)
     if src: source_tag(base, g, src_t if src_t is not None else S0(i) + 0.1, src)
     if cred: credit(base, cred, y=H - 52)
     if caps:
@@ -340,11 +350,15 @@ def sc5(g):
     overlays(base, g, i, cap_y=850, cap_w=1300)
     return base
 
-SCENES = [sc0, sc1, sc2, sc3, sc4, sc5]
+exec(open(os.path.join(HERE, "body.py")).read())
+SCENES = [sc0, sc1, sc2, sc3, sc4, sc5] + BODY
+assert len(SCENES) == len(TL["lines"]), (len(SCENES), len(TL["lines"]))
 
 def frame(g):
     for k in range(len(SCENES)):
-        if CUTS[k] <= g < CUTS[k + 1] or k == len(SCENES) - 1: return SCENES[k](g)
+        if CUTS[k] <= g < CUTS[k + 1] or k == len(SCENES) - 1:
+            im = SCENES[k](g)
+            return chap_mix(k, g, im) if k in CHAPCARD else im
 
 def render_scene(k):
     os.makedirs(os.path.join(HERE, "scenes"), exist_ok=True)
@@ -354,7 +368,11 @@ def render_scene(k):
     for f in range(f0, f1):
         g = f / FPS; cur = SCENES[k](g)
         p = (g - CUTS[k]) / dz if dz else 1
-        if p < 1: cur = Image.blend(SCENES[k - 1](g).convert("RGB"), cur.convert("RGB"), eio(p))
+        if p < 1:
+            prev = SCENES[k - 1](g)
+            if k - 1 in CHAPCARD: prev = chap_mix(k - 1, g, prev)
+            cur = Image.blend(prev.convert("RGB"), cur.convert("RGB"), eio(p))
+        if k in CHAPCARD: cur = chap_mix(k, g, cur)
         if k == 0 and g < 0.25: cur = Image.blend(Image.new("RGB", (W, H), (0, 0, 0)), cur.convert("RGB"), g / 0.25)
         wr.add(cur)
     wr.close(); return out
@@ -370,6 +388,9 @@ def cues():
     for k in range(3): E.append((S0(4) + 3.1 + k * 0.9, "pop", 0.8))
     for k in range(4): E.append((STARTS[5] + [0.0, 0.9, 1.7, 2.6][k], "pop", 0.7))
     E.append((cap(5, 4)[0] + 0.1, "pop", 0.9))
+    for i in range(6, len(TL["lines"])):
+        for k, c in enumerate(TL["lines"][i]["caps"]):
+            if c["cap"].strip(): E.append((STARTS[i] + c["a"], "pop", 0.45))
     return E
 
 if __name__ == "__main__":

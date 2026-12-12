@@ -47,11 +47,16 @@ def reverb(x, secs=2.2, wet=0.32):
     return x * (1 - wet) + y * wet * 0.9
 
 PROG = [(57, [57, 60, 64, 67]), (53, [53, 57, 60, 64]), (48, [48, 52, 55, 59]), (55, [55, 59, 62, 65])]   # Am7 Fmaj7 Cmaj7 G7
-def chord_at(t): return PROG[int(t / 2.0) % 4]
+from lines import CHAPTERS
+SHIFT = {0: 0, 6: -2, 13: 0, 25: -3, 33: 2, 39: -5, 46: -2, 52: 0}
+def shift_at(t):
+    k = max([c for c in CHAPTERS if CUTS[c] <= t] or [0]); return SHIFT[k]
+def chord_at(t):
+    r, ch = PROG[int(t / 2.0) % 4]; sh = shift_at(t); return r + sh, [m + sh for m in ch]
 
 def main():
     music = np.zeros(N); chime = np.zeros(N); fx = np.zeros(N); vo = np.zeros(N)
-    TC = CUTS[TURN + 1]
+    TC = CUTS[TURN]; TC_IDX = TURN
     sil = (STARTS[TURN - 1] + TL["lines"][TURN - 1]["dur"] + 0.05, TC)
     # --- bed: e-piano chords (broken, gentle), pad, sub, sparse melody
     MEL = [[76, 74, 72], [72, 69], [76, 79, 76], [74, 71]]
@@ -71,7 +76,9 @@ def main():
     # --- transitions: quiet ascending 3-note chime from the current chord + soft air
     for c in CUTS[1:-1]:
         root, ch = chord_at(c)
-        if CUTS.index(c) in HARD: continue
+        ci = CUTS.index(c)
+        if ci not in CHAPTERS and ci != TC_IDX:
+            put(chime, bell(ch[2] + 24, 1.4, 0.45), c - 0.1); put(chime, air(0.7), c - 0.45, 0.25); continue
         if c == TC:   # the turn: low warm chord after the silence, then a bright chime
             for m in (root - 12, root - 5, root): put(chime, epiano(m + 12, 2.6, 0.7), c)
             for k, m in enumerate([ch[0] + 24, ch[2] + 24, ch[0] + 36]): put(chime, bell(m, 2.0, 0.9), c + 0.12 + k * 0.11)
