@@ -187,6 +187,27 @@ class Scene:
         self.js.append(f'tl.fromTo("#{cid}",{{rotationY:{tilt[0]},rotationX:1.5,scale:0.985,transformPerspective:1500}},{{rotationY:{tilt[1]},rotationX:-1,scale:1.045,duration:{r2(d)},ease:"sine.inOut"}},{r2(t0)});')
         return sid
 
+    def vid(self, t0, t1, src, media_start=0.0, rate=1.0, mode="full", era=None, extra="", credit=None, grade=True, push=(1.0, 1.08)):
+        """Archival footage (muted b-roll). mode 'full' = full frame with a slow push-in; 'card' = tilted 3D print like plate()."""
+        era = era or self.era
+        vid_id = self.uid("v")
+        tint = {"a": "rgba(230,169,78,.10)", "c": "rgba(86,200,245,.08)", "n": "rgba(0,0,0,0)"}[era]
+        cr = f'<div class="cred" data-layout-ignore>{esc(credit)}</div>' if credit else ""
+        filt = "filter:contrast(1.06) saturate(.85);" if grade else ""
+        common = (f'class="clip" src="assets/vid/{src}" muted playsinline data-start="{r2(t0)}" data-duration="{r2(t1 - t0 + 0.3)}" '
+                  f'data-media-start="{media_start:.2f}" data-playback-rate="{rate}" data-track-index="{self.z + 100}"')
+        if mode == "full":
+            inner = (f'<video id="{vid_id}" {common} style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover;{filt}"></video>'
+                     f'<div class="flood" style="background:{tint}"></div><div class="shade" style="opacity:.7"></div>{cr}{extra}')
+            sid = self.clip(t0, t1, inner)
+            self.js.append(f'tl.fromTo("#{vid_id}",{{scale:{push[0]}}},{{scale:{push[1]},duration:{r2(t1 - t0 + 0.3)},ease:"none"}},{r2(t0)});')
+        else:
+            inner = (f'<div class="fill"></div><div class="pcard" id="{vid_id}-c" style="left:260px;top:150px;width:1400px;height:788px">'
+                     f'<video id="{vid_id}" {common} style="position:absolute;left:0;top:0;width:1400px;height:788px;object-fit:cover;{filt}"></video></div>{cr}{extra}')
+            sid = self.clip(t0, t1, inner)
+            self.tilt(f"{vid_id}-c", t0, t1 + 0.3, rot=(-6, 4), sc=(0.96, 1.03), rx=(2, -1))
+        return sid
+
     def three(self, t0, t1, kind, cam, opts="{}", extra="", hold=0.3):
         cid = self.uid("c")
         d = t1 - t0 + hold
