@@ -27,6 +27,20 @@
 | הבן | גל מאיר איזנקוט, 25, נפל 7.12.2023, מטען בפיר מנהרה בג'באליה | [JTA](https://www.jta.org/2023/12/07/israel/former-idf-chiefs-son-killed-in-gaza-fighting-as-israel-presses-forward-with-costly-counteroffensive), [ynet](https://www.ynetnews.com/article/rkffqvjlp), ToI | מאומת |
 | האחיין | מאור כהן איזנקוט נפל ימים ספורים אחר כך | [JPost](https://www.jpost.com/israel-news/article-777364) | מאומת (מקור אחד חזק + Yahoo) |
 
+### מה קורה מאז ההשבעה (10–12.12.2026) — חדשות, לבדוק שוב ביום ההקלטה
+
+| עובדה | ערך | מקור | סטטוס |
+|---|---|---|---|
+| הרכב | 5 מפלגות, כולל יהדות התורה (חתמה על הסכם קואליציוני) | [Al Jazeera 10.12](https://www.aljazeera.com/news/2026/12/10/gadi-eisenkots-incoming-israeli-cabinet-who-might-be-in-it), [Khaleej Times](https://www.khaleejtimes.com/world/mena/israel-eisenkot-announces-new-government) | מאומת |
+| תמיכה מבחוץ | נשענת על תמיכה מבחוץ של מפלגה ערבית (רע"ם) | [Scripps/AP](https://www.scrippsnews.com/world/eisenkot-wins-vote-to-become-israels-prime-minister-unseating-netanyahu), Al Jazeera | מאומת |
+| נתניהו | עבר לאופוזיציה; "I will lead you in a daily struggle against this evil, leftist and dangerous government to topple it" | [Times of Israel](https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/), Scripps/AP | מאומת |
+| טראמפ | "I think he'll be excellent"; איזנקוט: יעבוד "hand in hand" עם טראמפ | Scripps/AP; [i24](https://www.i24news.tv/en/news/israel-election-s-2026/artc-we-aim-to-bring-israel-to-the-place-it-deserves-eisenkot-opens-first-cabinet-meeting-following-call-with-trump) (שיחה לפני ישיבת הממשלה הראשונה) | מאומת (ציטוט: מקור סוכנות אחד שהופץ רחב) |
+| ועדת חקירה | ביום הראשון הכנסת אישרה בקריאה טרומית הצעת חוק לוועדת חקירה ממלכתית; החלטת ממשלה צפויה תוך שבוע או שבועיים (מקורות חלוקים) | [Al Jazeera 10.12](https://www.aljazeera.com/news/2026/12/10/eisenkots-government-takes-its-first-swing-at-netanyahus-judicial-legacy), [Israel Hayom 10.12](https://israelhayom.com/2026/12/10/here-is-what-the-eisenkot-government-plans-to-accomplish) | הקריאה הטרומית: מקור אחד. **בסקריפט: "initial approval"**; לא לציין לוח זמנים |
+| ישיבת ממשלה ראשונה | אישרה הרכב קבינט ביטחוני מצומצם | [i24](https://i24news.tv/en/news/israel/politics/artc-eisenkot-unveils-smaller-security-cabinet-for-israel-s-38th-government) | מקור יחיד (i24) — לא בסקריפט |
+| איראן | ההחלטות הקשות צפויות תוך ימים או שבועות (ניתוח); כ"ץ האשים שהממשלה הוקמה כדי למנוע תקיפה משותפת באיראן | Israel Hayom 7.12; Daily Maverick | ניתוח / טענה פוליטית — **לא בסקריפט** |
+| שר ביטחון | ליברמן "צפוי" | Al Jazeera 7.12 | **לא מאומת. לא להשתמש** |
+| שרת אוצר ראשונה | דיווח על מינוי אפשרי | 24tv | **לא מאומת. לא להשתמש** |
+
 ### Rabin — 1974–1977, 1992–1995
 
 | עובדה | ערך מדויק | מקור | סטטוס |

@@ -1,6 +1,6 @@
 # Script: Israel Just Elected Its Third General. Here's What Happened to the First Two
 
-Era Mirror · narration in English · ~990 words · about 6.5 to 7 minutes at 150 wpm (SHORT OF THE 10 MINUTE TARGET, see the end)
+Era Mirror · narration in English · ~1107 words · about 7 to 7.5 minutes at 150 wpm (SHORT OF THE 10 MINUTE TARGET, see the end)
 All facts from `../research/dossier.md`. No long dashes anywhere (captions, narration, on-screen text).
 
 ## Hooks (scored with hookscore.py, 10 options in hooks.txt and hooks2.txt)
@@ -34,6 +34,17 @@ All facts from `../research/dossier.md`. No long dashes anywhere (captions, narr
 5. That means one lost vote in the Knesset can bring it down.
 6. In his first speech he promised a state commission of inquiry into October 7.
 7. And that promise is where this story really starts. Because it has happened before.
+
+## S02b · The first 48 hours (NEWS, re-check on recording day)
+
+`[ON SCREEN: News-desk style 3D wall of cards, each flips in on its line: "5 PARTIES", "OUTSIDE SUPPORT: RA'AM", quote card Netanyahu (text only, no photo needed), quote card Trump "I think he'll be excellent.", card "STATE COMMISSION OF INQUIRY: BILL PASSES FIRST VOTE". Date stamp 10 to 12 DEC 2026.]`
+
+1. Look at what he walked into in his first two days.
+2. His government is five parties, from secular to ultra-Orthodox. And it survives only because an Arab-led party, Ra'am, agreed to back it from outside.
+3. Benjamin Netanyahu, now leader of the opposition, promised a daily fight to topple what he called an "evil, leftist and dangerous government."
+4. In Washington, President Trump said of the new prime minister: "I think he'll be excellent."
+5. And on its first day, the new Knesset gave initial approval to a bill for a state commission of inquiry into October 7.
+6. Two days in, a former army chief is already fighting on three fronts: his coalition, the opposition, and the past.
 
 ## S03 · 1974, the mirror (1:40 to 3:00)
 
@@ -132,7 +143,7 @@ All facts from `../research/dossier.md`. No long dashes anywhere (captions, narr
 
 ---
 
-**Runtime:** ~990 words, about 6.5 minutes at 150 wpm, around 7 minutes with pauses. The timecodes above were planned for 11 minutes and will be recalculated after the narration is recorded.
+**Runtime:** ~1107 words, about 7 minutes at 150 wpm, around 7.5 with pauses. The timecodes above were planned for 11 minutes and will be recalculated after the narration is recorded.
 
 **To reach 10+ minutes (needs research first, nothing invented):** (a) Barak before politics: the 1972 Sabena hijacking rescue. (b) Rabin in 1967 as the face of victory. (c) Sharon, the general who was never chief of staff, and Gaza 2005, as the exception that tests the pattern.
 
