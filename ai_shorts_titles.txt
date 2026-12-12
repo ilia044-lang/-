@@ -1,0 +1,44 @@
+HOW TO LINK EACH SHORT TO THE LONG VIDEO
+Upload the long video first. Then, for each Short: YouTube Studio > Content > Shorts > the Short > Details > "Related video" > pick "Nvidia Is Down 47%. Why Is the S&P 500 Only Down 10%?". That makes the "linked below" in the narration a real tap.
+
+=====================================================
+SHORT 1 — ai_short1_ceo_came_back.mp4
+=====================================================
+TITLE
+Nvidia's CEO Came Back. The Stock Fell Anyway.
+
+DESCRIPTION
+Jensen Huang resigned Nov 12, was reinstated Nov 23, Nvidia jumped 31% in a day, then slid right back to where it was. Full breakdown of the AI bubble in the related video.
+
+Data as of the Dec 11, 2026 close (Yahoo Finance, Nvidia SEC 8-K filings). Produced with help from Claude (Anthropic); narration is an AI voice. Music: soundza.com (AI-generated). Not financial advice.
+Photos: Jensen Huang by Anderseidesvik, CC BY-SA 4.0 · Jensen Huang (2016) by NVIDIA Taiwan, CC BY 2.0 · Nvidia campus by Dicklyon, CC BY-SA 4.0
+
+#Nvidia #AIbubble #StockMarket #shorts
+
+=====================================================
+SHORT 2 — ai_short2_hidden_crash.mp4
+=====================================================
+TITLE
+Your S&P 500 Is Hiding a 78% Crash
+
+DESCRIPTION
+CoreWeave -78%, Oracle -70%, Nvidia -47% from their peaks, while the S&P 500 is down less than 10%. How both can be true, and whether this is 2000 or 1998: full video in the related link.
+
+Data as of the Dec 11, 2026 close (Yahoo Finance). Produced with help from Claude (Anthropic); narration is an AI voice. Music: soundza.com (AI-generated). Not financial advice.
+Photos: Jensen Huang by Anderseidesvik, CC BY-SA 4.0 · Nvidia campus by Dicklyon, CC BY-SA 4.0
+
+#AIbubble #SP500 #Nvidia #shorts
+
+=====================================================
+SHORT 3 — ai_short3_the_1998_trap.mp4
+=====================================================
+TITLE
+Everyone Called the Top in 1998. They Were Wrong.
+
+DESCRIPTION
+Nasdaq 2000: -78%, 15 years to recover. Cisco: 26 years. Japan: 34 years. But in 1998 the Nasdaq fell almost 30%, then climbed another 256%. The 3 signals I'm watching are in the related video.
+
+Data: Yahoo Finance (Nasdaq Composite, Cisco, Nikkei 225), as of Dec 11, 2026. Produced with help from Claude (Anthropic); narration is an AI voice. Music: soundza.com (AI-generated). Not financial advice.
+Photos: John Chambers by Michael Wuertenberg / World Economic Forum, CC BY-SA 2.0 · Tokyo Stock Exchange by Kakidai, CC BY-SA 4.0 · Jensen Huang by Anderseidesvik, CC BY-SA 4.0 · Nvidia campus by Dicklyon, CC BY-SA 4.0
+
+#AIbubble #Nasdaq #StockMarket #shorts
