@@ -29,7 +29,7 @@ Chapters
 08:59 The open question
 09:24 Watch next
 
-Sources: Times of Israel, AP, Al Jazeera, Israel Hayom, Reuters, the Agranat Commission report, the Knesset archive, the Israel State Archives.
+Sources: Times of Israel, AP, Al Jazeera, Israel Hayom, Reuters, Ynet, Wikipedia.
 
 Archival images and footage (Wikimedia Commons):
 - IDF Spokesperson's Unit photographer · CC BY-SA 3.0
