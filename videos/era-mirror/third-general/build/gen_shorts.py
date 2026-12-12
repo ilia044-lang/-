@@ -15,7 +15,7 @@ GAP, LEAD, TAIL = 0.22, 0.12, 1.4
 SHORTS = {
     "sha": {
         "title": "The jets that toppled a government",
-        "hook_text": ("A FEW JETS AND A SUNSET", "TOPPLED A GOVERNMENT?"), "hook_size": 84, "hook_dur": 2.9,
+        "hook_text": ("A FEW JETS AND A SUNSET", "TOPPLED A GOVERNMENT?"), "hook_size": 92, "hook_dur": 2.9,
         "beats": [
             ("sha_01", "A few fighter jets helped bring down a government.", {"v": "full", "slug": "f15_sunset", "era": "a", "tag": "ISRAELI AIR FORCE", "cred": "F-15, 2019 · Davidi Vardi, PikiWiki · CC BY 2.5", "origin": "50% 50%"}),
             ("sha_02", "December 10, 1976.", {"v": "bigtext", "big": "1976", "sub": "10 DECEMBER · ISRAEL", "era": "a", "tag": "FIFTY YEARS AGO", "size": 330}),
@@ -38,7 +38,7 @@ SHORTS = {
             ("shb_04", "Their commander is Ehud Barak. In about ten minutes, the plane is retaken.", {"v": "photo", "slug": "barak_cos", "era": "a", "tag": "THE COMMANDER", "name": "EHUD BARAK · LATER IDF CHIEF OF STAFF", "cred": "IDF Spokesperson's Unit photographer · CC BY-SA 3.0"}),
             ("shb_05", "One of the officers under his command that day is a young Benjamin Netanyahu.", {"v": "paper", "era": "a", "tag": "THE TWIST", "head": "SABENA RAID · 9 MAY 1972", "lines": ["Commander: Ehud Barak.", "One of his officers: Benjamin Netanyahu."]}),
             ("shb_06", "Twenty-seven years later, they meet again. In the race for prime minister.", {"v": "split", "a": "barak_portrait_1999", "b": "knesset_1996_swearing", "posb": "28% 30%", "cols": ["#e6a94e", "#e6a94e"], "na": "BARAK · 1999", "nb": "NETANYAHU · 1996", "era": "a", "tag": "MAY 1999 · BARAK VS NETANYAHU", "cred": "Government Press Office (Israel) · CC BY-SA 3.0 | National Library of Israel, Dan Hadani / IPPA · CC BY 4.0"}),
-            ("shb_07", "The commander wins. Fifty-six percent to forty-four.", {"v": "big", "big": "56", "sub": "PERCENT · BARAK WINS", "era": "a", "tag": "17 MAY 1999", "delay": 0.2}),
+            ("shb_07", "The commander wins. Fifty-six percent to forty-four.", {"v": "big", "big": "56", "sub": "PERCENT", "era": "a", "tag": "17 MAY 1999", "delay": 0.2}),
             ("shb_08", "Today, Netanyahu leads the opposition again. Facing another former army chief.", {"v": "photo", "slug": "eisenkot_portrait", "era": "c", "tag": "DECEMBER 2026", "name": "GADI EISENKOT · PRIME MINISTER", "cred": "Yahav Trudler · CC BY-SA 3.0", "pos": "55% 30%"}),
         ],
     },
@@ -136,7 +136,7 @@ def build(key):
             js.append(f'tl.fromTo("#{uid}",{{rotationY:-6,scale:0.97,transformPerspective:1400}},{{rotationY:5,scale:1.05,duration:{d:.3f},ease:"sine.inOut"}},{t0:.3f});')
             js.append(f'tl.fromTo("#{uid}-bg",{{x:-30,scale:1.04}},{{x:30,scale:1.1,duration:{d:.3f},ease:"none"}},{t0:.3f});')
         elif vis["v"] == "big":
-            inner = f'<div class="fill"></div><div class="hook" id="{uid}" style="top:380px;font-size:420px;color:{ERA[era]}">0</div><div class="name" style="top:800px;font-size:70px;color:{INK}">{esc(vis["sub"])}</div>{tag}{bar}'
+            inner = f'<div class="fill"></div><div class="hook" id="{uid}" style="top:380px;font-size:420px;color:{ERA[era]}">0</div><div class="name" style="top:860px;font-size:60px;color:{INK}">{esc(vis["sub"])}</div>{tag}{bar}'
             js.append(f'(function(){{var el=document.getElementById("{uid}"),o={{v:0}};var f=function(){{el.textContent=Math.round(o.v);}};tl.fromTo(o,{{v:0}},{{v:{vis["big"]},duration:1.5,ease:"power3.out",onUpdate:f}},{t0 + vis.get("delay", 1.4):.3f});f();}})();')
         elif vis["v"] == "paper":
             lines = "".join(f'<div class="pl" id="{uid}-l{k}">{esc(l)}</div>' for k, l in enumerate(vis["lines"]))
@@ -181,7 +181,7 @@ def build(key):
     # hook text: on frame 0, different words from the spoken line
     a, b = S["hook_text"]
     z[0] += 1
-    h.append(f'<div id="{key}-hook" class="clip" data-start="0" data-duration="{S["hook_dur"] + 0.3:.2f}" data-track-index="{z[0]}" style="position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:400"><div id="{key}-hook-in" style="position:absolute;left:0;top:0;width:1080px;height:1920px"><div class="hook" style="top:330px;font-size:{S["hook_size"]}px;color:{INK};text-shadow:0 4px 30px rgba(0,0,0,.9)">{esc(a)}</div><div class="hook" style="top:{330 + S["hook_size"] * 1.1:.0f}px;font-size:{S["hook_size"]}px;color:{AMBER};text-shadow:0 4px 30px rgba(0,0,0,.9)">{esc(b)}</div></div></div>')
+    h.append(f'<div id="{key}-hook" class="clip" data-start="0" data-duration="{S["hook_dur"] + 0.3:.2f}" data-track-index="{z[0]}" style="position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:400"><div id="{key}-hook-in" style="position:absolute;left:0;top:0;width:1080px;height:1920px"><div class="hook" style="top:300px;font-size:{S["hook_size"]}px;line-height:1.05;color:{INK};text-shadow:0 4px 30px rgba(0,0,0,.9)">{esc(a)}<br><span style="color:{AMBER}">{esc(b)}</span></div></div></div>')
     js.append(f'tl.fromTo("#{key}-hook-in",{{opacity:1}},{{opacity:0,duration:0.25,ease:"power2.in"}},{S["hook_dur"]:.2f});')
     # captions: one group at a time, inside the safe band
     for bi, (wid, text, vis) in enumerate(S["beats"]):
