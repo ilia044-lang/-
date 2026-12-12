@@ -74,7 +74,7 @@ def main():
         bar += 1; t += 2.0
     music = reverb(music, 2.4, 0.35)
     # --- transitions: quiet ascending 3-note chime from the current chord + soft air
-    for c in CUTS[1:-1]:
+    for c in CUTS[:-1]:
         root, ch = chord_at(c)
         ci = CUTS.index(c)
         if ci not in CHAPTERS and ci != TC_IDX:
@@ -105,7 +105,7 @@ def main():
     duck = 1 - 0.45 * np.clip(venv / (venv.max() * 0.15 + 1e-9), 0, 1)
     duck = np.convolve(duck, np.ones(8820) / 8820, mode="same")
     music *= duck
-    music[: int(CUTS[1] * SR)] *= np.linspace(0.4, 1, int(CUTS[1] * SR))
+    music[: int(CUTS[1] * SR)] *= np.linspace(0.55, 1, int(CUTS[1] * SR))
     nm = lambda a: a / (np.abs(a).max() + 1e-9)
     out = nm(vo) * 0.9 + nm(music) * 0.10 + nm(chime) * 0.08 + fx * 0.5
     out = out[: int(END * SR)]

@@ -33,10 +33,10 @@ def chap_scene(g, i, k):
     return base
 def chap_mix(k, g, cur):
     hold = 1.5; t = g - CUTS[k]
-    if t >= hold + 0.45: return cur
+    if t >= hold + 0.75: return cur
     card = chap_scene(g, k, k)
     if t < hold: return card
-    return Image.blend(card.convert("RGB"), cur.convert("RGB"), eio((t - hold) / 0.45))
+    return tr_sheet(card, cur, (t - hold) / 0.75)
 
 # ---- generic pieces ----
 def ledger(w, h, accent=None, fill=(19, 25, 40, 240), r=22):

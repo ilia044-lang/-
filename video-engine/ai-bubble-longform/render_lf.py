@@ -17,8 +17,9 @@ LEAD = 0.15; TURN = 5
 LEADX = {13: 1.9, 25: 1.9, 33: 1.9, 52: 1.9, 6: 0.6, 39: 0.6, 46: 0.6}
 TIGHT = {1, 2, 3}                      # hook montage: tighter cut timing
 HARD = set()                           # no hard cuts / white flashes (Ilia: jumps between screens are annoying)
+COVER = 1.8                            # thumbnail shown as the first 1.8 s (Ilia can't upload a custom thumbnail)
 def build_cuts():
-    cuts = [0.0]; starts = []
+    cuts = [COVER]; starts = []
     for i, ln in enumerate(TL["lines"]):
         s = cuts[-1] + (0.3 if i == 0 else LEADX.get(i, LEAD)); starts.append(s); e = s + ln["dur"]
         pad = 1.1 if i == TURN - 1 else (0.12 if i + 1 in TIGHT else 0.3)
@@ -354,27 +355,107 @@ exec(open(os.path.join(HERE, "body.py")).read())
 SCENES = [sc0, sc1, sc2, sc3, sc4, sc5] + BODY
 assert len(SCENES) == len(TL["lines"]), (len(SCENES), len(TL["lines"]))
 
+# ---------------- cover + transitions (no dissolves, no flashes: designed moves) ----------------
+COVER_IMG = Image.open(os.path.join(HERE, "cover_1080.png")).convert("RGB")
+def sc_cover(g):
+    z = 1 + 0.025 * eio(clamp(g / (COVER + 0.8))); cw, ch = W / z, H / z
+    return COVER_IMG.resize((W, H), Image.BILINEAR, box=((W - cw) / 2, (H - ch) / 2, (W + cw) / 2, (H + ch) / 2))
+
+def ss(x): x = clamp(x); return x * x * x * (x * (6 * x - 15) + 10)     # smootherstep
+def _a(im): return np.asarray(im.convert("RGB"), dtype=np.float32)
+def _im(a): return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+_YY, _XX = np.mgrid[0:H, 0:W].astype(np.float32)
+_DIAG = _XX + (_YY - H / 2) * 0.32
+_HON = np.array(HONEY, np.float32); _INKC = np.array((10, 14, 24), np.float32)
+
+def tr_push(a, b, p):
+    """cover-push: new scene slides over from the right with a soft shadow; old drifts left (parallax) and dims."""
+    e = ss(p); A = _a(a); B = _a(b); off = int(round(W * (1 - e))); drift = int(round(W * 0.28 * e))
+    out = np.empty_like(A); out[:, : W - drift] = A[:, drift:]; out[:, W - drift:] = A[:, -1:]
+    out *= (1 - 0.45 * e)
+    if off > 0:   # shadow cast to the left of the incoming edge
+        sw = 90; x0 = max(0, off - sw)
+        sh = np.linspace(1, 0.45, off - x0, dtype=np.float32)[None, :, None]; out[:, x0:off] *= sh
+    out[:, off:] = B[:, : W - off]
+    if 0 < off < W - 4: out[:, off:off + 4] = out[:, off:off + 4] * 0.3 + _HON * 0.7
+    return _im(out)
+
+def tr_sheet(a, b, p):
+    """new scene rises like a sheet over the old one, which recedes (scale down + dim)."""
+    e = ss(p); s_ = 1 - 0.07 * e
+    base = a.convert("RGB").resize((int(W * s_), int(H * s_)), Image.BILINEAR)
+    bg = Image.new("RGB", (W, H), (6, 9, 16)); bg.paste(base, ((W - base.width) // 2, (H - base.height) // 2))
+    out = _a(bg) * (1 - 0.5 * e); y = int(round(H * (1 - e)))
+    if y < H:
+        sh = 70; y0 = max(0, y - sh)
+        out[y0:y] *= np.linspace(1, 0.4, y - y0, dtype=np.float32)[:, None, None]
+        out[y:] = _a(b)[: H - y]
+        r = int(40 * (1 - e))
+        if r > 1 and y < H - r:   # rounded top corners
+            yy, xx = np.mgrid[0:r, 0:r].astype(np.float32)
+            m = (np.hypot(r - xx, r - yy) > r)[:, :, None]
+            for xs in (slice(0, r), slice(W - r, W)):
+                blk = out[y:y + r, xs]; src = np.asarray(bg, np.float32)[y:y + r, xs] * (1 - 0.5 * e)
+                mm = m if xs.start == 0 else m[:, ::-1]
+                out[y:y + r, xs] = np.where(mm, src, blk)
+    return _im(out)
+
+def tr_slats(a, b, p, n=4):
+    """vertical slats: alternate columns slide in from top and bottom, staggered, honey leading edge."""
+    A = _a(a) * (1 - 0.35 * ss(p)); B = _a(b); out = A.copy(); cw = W / n; st = 0.1
+    for j in range(n):
+        x0, x1 = int(round(j * cw)), int(round((j + 1) * cw))
+        e = ss((p - j * st) / (1 - (n - 1) * st))
+        if e <= 0: continue
+        h = int(round(H * e))
+        if j % 2 == 0:
+            out[:h, x0:x1] = B[H - h:, x0:x1]
+            if h < H: out[max(0, h - 4):h, x0:x1] = _HON
+        else:
+            out[H - h:, x0:x1] = B[:h, x0:x1]
+            if h < H: out[H - h:H - h + 4, x0:x1] = _HON
+    return _im(out)
+
+def tr_bar(a, b, p, band=150, ink=22):
+    """chapter wipe: a diagonal honey band sweeps across and carries the new scene in behind it."""
+    pos = lerp(-band - ink - 420, W + 420 + band, ss(p))
+    m_all = np.clip((pos - _DIAG) / 2.0, 0, 1)[:, :, None]
+    m_ink = np.clip((pos - band - _DIAG) / 2.0, 0, 1)[:, :, None]
+    m_b = np.clip((pos - band - ink - _DIAG) / 2.0, 0, 1)[:, :, None]
+    out = _a(a) * (1 - m_all) + _HON * (m_all - m_ink) + _INKC * (m_ink - m_b) + _a(b) * m_b
+    return _im(out)
+
+TR = {"push": (tr_push, 0.55), "sheet": (tr_sheet, 0.65), "slats": (tr_slats, 0.75), "bar": (tr_bar, 0.8)}
+def trans_kind(k):
+    if k == 0 or k in CHAPTERS: return "bar"            # cover -> hook, and every new chapter
+    if k in TIGHT or k == 4: return "push"               # hook montage
+    if k == TURN: return "slats"
+    return ("push", "sheet", "push")[(k - chap_of(k)) % 3]
+def tr_dur(k):
+    kind = trans_kind(k); d = TR[kind][1]
+    return 0.45 if (k in TIGHT and kind == "push") else d
+def scene_img(k, g):
+    if k < 0: return sc_cover(g)
+    im = SCENES[k](g)
+    return chap_mix(k, g, im) if k in CHAPCARD else im
+
 def frame(g):
+    if g < CUTS[0]: return sc_cover(g)
     for k in range(len(SCENES)):
         if CUTS[k] <= g < CUTS[k + 1] or k == len(SCENES) - 1:
-            im = SCENES[k](g)
-            return chap_mix(k, g, im) if k in CHAPCARD else im
+            cur = scene_img(k, g); dz = tr_dur(k); p = (g - CUTS[k]) / dz
+            if p < 1: cur = TR[trans_kind(k)][0](scene_img(k - 1, g), cur, p)
+            return cur
 
 def render_scene(k):
     os.makedirs(os.path.join(HERE, "scenes"), exist_ok=True)
+    if k == -1:
+        out = os.path.join(HERE, "scenes", "cover.mp4"); wr = Writer(out)
+        for f in range(0, round(CUTS[0] * FPS)): wr.add(sc_cover(f / FPS))
+        wr.close(); return out
     out = os.path.join(HERE, "scenes", f"s{k:02d}.mp4"); f0 = round(CUTS[k] * FPS); f1 = round(CUTS[k + 1] * FPS)
     wr = Writer(out)
-    dz = 0.0 if k == 0 else (0.3 if k == 4 else (0.45 if k in TIGHT else 0.55))
-    for f in range(f0, f1):
-        g = f / FPS; cur = SCENES[k](g)
-        p = (g - CUTS[k]) / dz if dz else 1
-        if p < 1:
-            prev = SCENES[k - 1](g)
-            if k - 1 in CHAPCARD: prev = chap_mix(k - 1, g, prev)
-            cur = Image.blend(prev.convert("RGB"), cur.convert("RGB"), eio(p))
-        if k in CHAPCARD: cur = chap_mix(k, g, cur)
-        if k == 0 and g < 0.25: cur = Image.blend(Image.new("RGB", (W, H), (0, 0, 0)), cur.convert("RGB"), g / 0.25)
-        wr.add(cur)
+    for f in range(f0, f1): wr.add(frame(f / FPS))
     wr.close(); return out
 
 # foley cues for the audio script: (time, kind, gain)
@@ -401,4 +482,4 @@ if __name__ == "__main__":
     elif cmd == "all":
         from multiprocessing import Pool
         with Pool(4) as pool:
-            for r in pool.imap_unordered(render_scene, sorted(range(len(SCENES)), key=lambda k: -(CUTS[k + 1] - CUTS[k]))): print(r, flush=True)
+            for r in pool.imap_unordered(render_scene, [-1] + sorted(range(len(SCENES)), key=lambda k: -(CUTS[k + 1] - CUTS[k]))): print(r, flush=True)

@@ -18,5 +18,5 @@ R.draw_line(lay, SPp, BLUE, w=12); R.draw_line(lay, NVp, RED, w=12)
 base = R.compose(base, lay) if hasattr(R, "compose") else base
 for (x, y), s, c, fg in ((SPp[-1], "S&P 500", BLUE, INK), (NVp[-1], "NVIDIA", RED, WHITE)):
     im = pill_img(s, c, fg, size=56); paste_with_shadow(base, im, (x - im.width + 40, y - im.height - 20))
-base.resize((1280, 720), Image.LANCZOS).save("thumbnail_ai_bubble.png")
+base.save("cover_1080.png"); base.resize((1280, 720), Image.LANCZOS).save("thumbnail_ai_bubble.png")
 print("ok")
