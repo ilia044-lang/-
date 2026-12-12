@@ -57,12 +57,26 @@
     "Ten days later, Prime Minister Golda Meir resigns.",
     "And on June 3, 1974, the man who replaces her is Yitzhak Rabin. Former chief of staff. The hero of 1967.",
     "A surprise war. An inquiry. A leader who steps aside. And an army chief who takes his place.",
-    "Fifty-two years later, the pieces are almost the same.",
-    "So how did it go for Rabin the first time?"
+    "Fifty-two years later, the pieces are almost the same."
    ]
   },
   {
    "id": "s05",
+   "src": "S03b",
+   "name": "The hero of 1967",
+   "screen": "IDF archive photos of Rabin as chief of staff. Map card: 1967. Mount Scopus card.",
+   "lines": [
+    "To understand why Israel turned to him, go back to 1967.",
+    "As chief of staff, Rabin led the army through the Six Day War.",
+    "In six days, Israel took Sinai, Gaza, the West Bank, East Jerusalem and the Golan Heights.",
+    "Weeks later, the Hebrew University gave him an honorary doctorate on Mount Scopus.",
+    "A soldier, honored by a university. He began his speech by asking why.",
+    "Seven years later, that soldier was prime minister.",
+    "So how did it go for Rabin the first time?"
+   ]
+  },
+  {
+   "id": "s06",
    "src": "S04",
    "name": "The jets",
    "screen": "3D runway at dusk, F-15 taxis in (USAF, PD). Clock overlay: FRIDAY, sun dropping toward the line. Ministers' silhouettes on a stage. Card: NO-CONFIDENCE VOTE. Card: GOVERNMENT DISSOLVED, DEC 1976.",
@@ -77,7 +91,7 @@
    ]
   },
   {
-   "id": "s06",
+   "id": "s07",
    "src": "S05",
    "name": "The bank account",
    "screen": "Document card, bank statement style, \"WASHINGTON D.C. ACCOUNT\" (Reconstruction label). Newspaper-style headline card RABIN QUITS (recreated, not a real front page). Map flip: 1977, LIKUD WINS.",
@@ -90,7 +104,7 @@
    ]
   },
   {
-   "id": "s07",
+   "id": "s08",
    "src": "S06",
    "name": "The second chance",
    "screen": "Timeline jumps 1977 to 1992, pull-out camera. White House lawn handshake photo (U.S. government, PD). Map of Jordan border lights up, 26 OCT 1994. Nobel medal card 1994.",
@@ -105,7 +119,7 @@
    ]
   },
   {
-   "id": "s08",
+   "id": "s09",
    "src": "S07",
    "name": "The song in his pocket",
    "screen": "Night. Tel Aviv square in quiet 3D, crowd as soft light points. No shooting, no blood. Slow push-in on a folded paper in a jacket pocket (Reconstruction, no lyrics visible). Title card \"SONG FOR PEACE\". Black. Date 4 NOV 1995.",
@@ -119,13 +133,26 @@
    ]
   },
   {
-   "id": "s09",
+   "id": "s10",
+   "src": "S08a",
+   "name": "The commando",
+   "screen": "Sabena 1972 archive photos and footage. Barak with the pilot.",
+   "lines": [
+    "Four years later, Israel tries a general again.",
+    "Ehud Barak. One of the most decorated soldiers in Israel's history. And a different kind of soldier.",
+    "In May 1972, terrorists hijacked a Sabena airliner and forced it down at Lod airport, near Tel Aviv.",
+    "Barak led a team of commandos onto the plane, dressed as aircraft mechanics.",
+    "In about ten minutes, the plane was retaken.",
+    "One of the officers under his command that day was a young Benjamin Netanyahu."
+   ]
+  },
+  {
+   "id": "s11",
    "src": "S08",
    "name": "The most decorated soldier",
    "screen": "Card: EHUD BARAK, FORMER CHIEF OF STAFF. Medal row graphic, \"ONE OF THE MOST DECORATED IN ISRAEL'S HISTORY\". 3D map: southern Lebanon, blue line draws in, 24 MAY 2000. Camp David photo (U.S. government, PD) with date 11 JUL 2000. Counter: MONTHS IN OFFICE ticks to 20.",
    "lines": [
-    "Four years later, Israel tries a general again.",
-    "Ehud Barak. One of the most decorated soldiers in Israel's history. He becomes prime minister in July 1999.",
+    "In July 1999, he becomes prime minister.",
     "He moves fast. On May 24, 2000, he pulls Israel's army out of southern Lebanon, after eighteen years there.",
     "Six weeks later, he flies to Camp David to try to end the conflict with the Palestinians in one summit.",
     "There is no deal.",
@@ -136,20 +163,32 @@
    ]
   },
   {
-   "id": "s10",
+   "id": "s12",
+   "src": "S08b",
+   "name": "The general who was never chief",
+   "screen": "Sharon with President Bush (PD). Card AUGUST 2005 · GAZA. Card 4 JAN 2006.",
+   "lines": [
+    "Between Barak and today, one more general ran Israel.",
+    "Ariel Sharon was one of its most famous commanders. But he was never chief of staff. The army passed him over.",
+    "As prime minister, he did something few expected from him. In the summer of 2005, he pulled every Israeli settler and soldier out of Gaza.",
+    "Months later, on January 4, 2006, a massive stroke ended his career. He never finished his term either."
+   ]
+  },
+  {
+   "id": "s13",
    "src": "S09",
    "name": "The pattern",
    "screen": "Three 3D cards in a row: RABIN 1974, RABIN 1992, BARAK 1999. Each flips to show how it ended: RESIGNED · ASSASSINATED · RESIGNED. Fourth card, face up, blank: EISENKOT 2026 ?",
    "lines": [
     "So here is the record.",
-    "Two army chiefs. Three governments. Not one of them served out a full term.",
+    "Two army chiefs. Three governments. Not one of them served out a full term. And the one famous general who never ran the army did not finish either.",
     "And look at how they ended. Not because of a lost war. Because of politics, coalitions, and peace moves that split the country.",
     "A general knows how to command. But a prime minister in Israel cannot command a coalition. He has to hold it together, one vote at a time.",
     "Eisenkot is starting with no majority at all."
    ]
   },
   {
-   "id": "s11",
+   "id": "s14",
    "src": "S10",
    "name": "The open question",
    "screen": "Comparison split again, 1974 left, 2026 right. Both sides show the same three words appearing: SURPRISE · INQUIRY · GENERAL. Fade to the blank fourth card.",
@@ -160,7 +199,7 @@
    ]
   },
   {
-   "id": "s12",
+   "id": "s15",
    "src": "S11",
    "name": "Close",
    "screen": "End screen. Left: \"1973 vs 2023\" video card. Right: subscribe.",

@@ -1,0 +1,93 @@
+<template>
+  <style>
+#root { position:absolute; inset:0; background:#0a0b0e; overflow:hidden; font-family:'IBM Plex Mono',monospace; color:#f3efe6; }
+.shot { position:absolute; left:0; top:0; width:1920px; height:1080px; overflow:hidden; }
+.in { position:absolute; left:0; top:0; width:1920px; height:1080px; }
+.fill { position:absolute; left:0; top:0; width:1920px; height:1080px; background:radial-gradient(ellipse at 28% 18%, #20232b 0%, #111318 38%, #0a0b0e 78%); }
+.pbg { position:absolute; left:-120px; top:-70px; width:2160px; height:1220px; object-fit:cover; }
+.shade { position:absolute; left:0; top:0; width:1920px; height:1080px; background:radial-gradient(ellipse at 50% 45%, rgba(10,11,14,0) 30%, rgba(10,11,14,.82) 100%); }
+.pcard { position:absolute; box-shadow:0 40px 90px rgba(0,0,0,.65), 0 0 0 10px #efe8d8, 0 0 0 11px rgba(0,0,0,.4); background:#111; }
+.pcard img { display:block; width:100%; height:100%; object-fit:cover; }
+.cv { position:absolute; left:0; top:0; width:1920px; height:1080px; }
+.tx { position:absolute; line-height:1.12; }
+.tx .w { display:inline-block; white-space:pre; }
+.serif { font-family:'Playfair Display',serif; font-weight:700; letter-spacing:-.01em; }
+.mono { font-family:'IBM Plex Mono',monospace; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+.a { color:#e6a94e; } .c { color:#56c8f5; } .n { color:#f3efe6; } .r { color:#ff4b3a; } .dim { color:rgba(243,239,230,.62); }
+.hud { position:absolute; left:96px; top:64px; font-size:28px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; padding:10px 18px 9px; border-left:6px solid currentColor; background:rgba(10,11,14,.72); }
+.src { position:absolute; left:96px; top:980px; font-size:28px; letter-spacing:.06em; color:rgba(243,239,230,.78); padding:8px 14px; background:rgba(10,11,14,.72); }
+.src b { color:#f3efe6; font-weight:700; }
+.cred { position:absolute; right:96px; top:70px; font-size:17px; letter-spacing:.04em; color:rgba(243,239,230,.6); padding:6px 10px; background:rgba(10,11,14,.6); text-align:right; }
+.recon { position:absolute; right:96px; top:64px; font-size:28px; font-weight:700; letter-spacing:.16em; padding:9px 16px 8px; border:2px solid rgba(243,239,230,.7); color:#f3efe6; background:rgba(10,11,14,.6); }
+.flood { position:absolute; left:0; top:0; width:1920px; height:1080px; }
+.paper { position:absolute; background:#ece3cf; color:#1c1a16; box-shadow:0 50px 110px rgba(0,0,0,.7); padding:64px 72px; font-family:'IBM Plex Mono',monospace; font-weight:400; font-size:30px; line-height:1.5; }
+.paper .ph { font-size:28px; letter-spacing:.12em; text-transform:uppercase; color:#5a5346; border-bottom:2px solid #5a5346; padding-bottom:14px; margin-bottom:26px; font-weight:700; }
+.paper .pl { margin-bottom:14px; }
+.paper .hl { background-image:linear-gradient(rgba(255,75,58,.42),rgba(255,75,58,.42)); background-repeat:no-repeat; background-position:0 60%; background-size:0% 78%; font-weight:700; }
+.row { position:absolute; left:160px; width:1600px; height:108px; }
+.row .k { position:absolute; left:0; top:0; width:330px; font-size:28px; line-height:1.25; letter-spacing:.1em; color:rgba(243,239,230,.6); text-transform:uppercase; font-weight:700; padding-top:8px; }
+.row .l, .row .rr { position:absolute; top:0; width:610px; font-family:'Playfair Display',serif; font-weight:700; font-size:44px; line-height:1.14; }
+.row .l { left:360px; color:#e6a94e; } .row .rr { left:1010px; color:#56c8f5; }
+.rule { position:absolute; height:2px; background:rgba(243,239,230,.28); }
+.bar { position:absolute; }
+.sil { position:absolute; }
+</style>
+  <div id="root" data-composition-id="s08" data-width="1920" data-height="1080">
+    <div id="s08-s3" class="clip shot" data-start="0.000" data-duration="12.794" data-track-index="2" style="z-index:2"><div class="in" id="s08-s3-in"><video id="s08-v2" class="clip" src="assets/vid/rabin_ch2.mp4" muted playsinline data-start="0.000" data-duration="12.794" data-media-start="26.00" data-playback-rate="1.0" data-track-index="101" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover;filter:contrast(1.06) saturate(.85);"></video><div class="flood" style="background:rgba(230,169,78,.10)"></div><div class="shade" style="opacity:.7"></div><div class="cred" data-layout-ignore>Israeli News Company (Channel 2) · CC BY-SA 3.0</div><div id="s08-b1" style="position:absolute;left:110px;top:150px"><div class="tx serif a" style="left:0px;top:0px;width:1600px;font-size:150px;text-align:left">1992</div></div></div></div>
+    <div id="s08-s7" class="clip shot" data-start="12.494" data-duration="4.280" data-track-index="3" style="z-index:3"><div class="in" id="s08-s7-in"><video id="s08-v6" class="clip" src="assets/vid/oslo_sign.mp4" muted playsinline data-start="12.494" data-duration="4.280" data-media-start="2.00" data-playback-rate="1.0" data-track-index="102" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover;filter:contrast(1.06) saturate(.85);"></video><div class="flood" style="background:rgba(230,169,78,.10)"></div><div class="shade" style="opacity:.7"></div><div class="cred" data-layout-ignore>William J. Clinton Presidential Library · Public domain</div><div id="s08-b4" style="position:absolute;left:110px;top:120px"><div class="tx serif a" style="left:0px;top:0px;width:1600px;font-size:110px;text-align:left">13 SEP 1993</div></div><div id="s08-b5" style="position:absolute;left:116px;top:270px"><div class="tx mono a" style="left:0px;top:0px;width:1200px;font-size:30px;text-align:left">THE WHITE HOUSE · THE OSLO ACCORDS</div></div></div></div>
+    <div id="s08-s9" class="clip shot" data-start="16.474" data-duration="4.280" data-track-index="4" style="z-index:4"><div class="in" id="s08-s9-in"><img class="pbg" id="s08-p8-bg" src="assets/img/oslo_handshake_bg.jpg" alt=""><div class="shade"></div><div class="pcard" id="s08-p8" style="left:360px;top:120px;width:1200px;height:800px"><img src="assets/img/oslo_handshake_g.jpg" alt="" style="object-position:50% 30%"></div><div class="tx mono a" style="left:360px;top:946px;width:1200px;font-size:30px">RABIN, CLINTON AND ARAFAT<div class="dim" style="font-size:28px;margin-top:6px;letter-spacing:.04em;font-weight:400;text-transform:none">13 September 1993</div></div><div class="cred" data-layout-ignore>Vince Musi / The White House · Public domain</div></div></div>
+    <div id="s08-s13" class="clip shot" data-start="20.454" data-duration="6.826" data-track-index="5" style="z-index:5"><div class="in" id="s08-s13-in"><img class="pbg" id="s08-p12-bg" src="assets/img/jordan_treaty_bg.jpg" alt=""><div class="shade"></div><div class="pcard" id="s08-p12" style="left:980px;top:212px;width:820px;height:617px"><img src="assets/img/jordan_treaty_g.jpg" alt="" style="object-position:50% 30%"></div><div class="tx mono a" style="left:980px;top:854px;width:820px;font-size:30px">CLINTON, RABIN AND KING HUSSEIN<div class="dim" style="font-size:28px;margin-top:6px;letter-spacing:.04em;font-weight:400;text-transform:none">The Arava, 26 October 1994</div></div><div class="cred" data-layout-ignore>National Library of Israel, Dan Hadani / IPPA collection · CC BY 4.0</div><div id="s08-b10" style="position:absolute;left:110px;top:120px"><div class="tx serif a" style="left:0px;top:0px;width:1600px;font-size:110px;text-align:left">26 OCT 1994</div></div><div id="s08-b11" style="position:absolute;left:116px;top:270px"><div class="tx mono a" style="left:0px;top:0px;width:1000px;font-size:32px;text-align:left">PEACE TREATY WITH JORDAN</div></div></div></div>
+    <div id="s08-s17" class="clip shot" data-start="26.981" data-duration="3.343" data-track-index="6" style="z-index:6"><div class="in" id="s08-s17-in"><img class="pbg" id="s08-p16-bg" src="assets/img/nobel_1994_bg.jpg" alt=""><div class="shade"></div><div class="pcard" id="s08-p16" style="left:980px;top:232px;width:820px;height:576px"><img src="assets/img/nobel_1994_g.jpg" alt="" style="object-position:50% 30%"></div><div class="cred" data-layout-ignore>Saar Yaacov, GPO · CC BY-SA 3.0</div><div id="s08-b14" style="position:absolute;left:110px;top:330px"><div class="tx serif n" style="left:0px;top:0px;width:900px;font-size:64px;text-align:left">THE NOBEL PEACE PRIZE</div></div><div id="s08-b15" style="position:absolute;left:116px;top:430px"><div class="tx mono a" style="left:0px;top:0px;width:900px;font-size:30px;text-align:left">OSLO · 10 DECEMBER 1994</div></div></div></div>
+    <div id="s08-s19" class="clip shot" data-start="30.023" data-duration="7.423" data-track-index="7" style="z-index:7"><div class="in" id="s08-s19-in"><div class="fill"></div><div id="s08-t18" class="tx serif n" style="left:160px;top:440px;width:1600px;font-size:74px;text-align:center;line-height:1.12"><span class="w" id="s08-t18-0">The </span><span class="w" id="s08-t18-1">generals </span><span class="w" id="s08-t18-2">made </span><span class="w" id="s08-t18-3">the </span><span class="w" id="s08-t18-4">biggest </span><span class="w" id="s08-t18-5">moves </span><span class="w" id="s08-t18-6">toward </span><span class="w" id="s08-t18-7">peace.</span></div></div></div>
+    <div id="s08-s22" class="clip shot" data-start="37.146" data-duration="5.134" data-track-index="8" style="z-index:8"><div class="in" id="s08-s22-in"><img class="pbg" id="s08-p21-bg" src="assets/img/likud_protest_1995_bg.jpg" alt=""><div class="shade"></div><div class="pcard" id="s08-p21" style="left:1128px;top:120px;width:524px;height:800px"><img src="assets/img/likud_protest_1995_g.jpg" alt="" style="object-position:50% 30%"></div><div class="tx mono a" style="left:1128px;top:946px;width:700px;font-size:30px">A PROTEST AGAINST RABIN<div class="dim" style="font-size:28px;margin-top:6px;letter-spacing:.04em;font-weight:400;text-transform:none">Tel Aviv, March 1995</div></div><div class="cred" data-layout-ignore>National Library of Israel, Dan Hadani / IPPA collection · CC BY 4.0</div><div id="s08-t20" class="tx serif n" style="left:110px;top:330px;width:760px;font-size:64px;text-align:left;line-height:1.12"><span class="w" id="s08-t20-0">Hated </span><span class="w" id="s08-t20-1">by </span><span class="w" id="s08-t20-2">some </span><span class="w" id="s08-t20-3">of </span><span class="w" id="s08-t20-4">their </span><span class="w" id="s08-t20-5">own </span><span class="w" id="s08-t20-6">people.</span></div></div></div>
+    <div id="s08-fi" class="flood" style="background:#e6a94e;z-index:900" data-layout-ignore></div><div id="s08-fo" class="flood" style="background:#e6a94e;z-index:901" data-layout-ignore></div>
+  </div>
+  <script src="lib/em3d.js"></script>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s08-b1",{opacity:0,y:26},{opacity:1,y:0,duration:0.5,ease:"expo.out"},0.200);
+      tl.fromTo("#s08-s3-in",{opacity:0},{opacity:1,duration:0.3,ease:"power2.out"},0.000);
+      tl.fromTo("#s08-v2",{scale:1.0},{scale:1.08,duration:12.794,ease:"none"},0.000);
+      tl.fromTo("#s08-b4",{opacity:0,y:26},{opacity:1,y:0,duration:0.5,ease:"expo.out"},12.694);
+      tl.fromTo("#s08-b5",{opacity:0,y:26},{opacity:1,y:0,duration:0.5,ease:"expo.out"},13.394);
+      tl.fromTo("#s08-s7-in",{opacity:0},{opacity:1,duration:0.3,ease:"power2.out"},12.494);
+      tl.fromTo("#s08-v6",{scale:1.0},{scale:1.08,duration:4.280,ease:"none"},12.494);
+      tl.fromTo("#s08-s9-in",{opacity:0},{opacity:1,duration:0.3,ease:"power2.out"},16.474);
+      tl.fromTo("#s08-p8-bg",{x:-36,scale:1.04},{x:36,scale:1.1,duration:4.280,ease:"none"},16.474);
+      tl.fromTo("#s08-p8",{rotationY:-5,rotationX:1.5,scale:0.985,transformPerspective:1500},{rotationY:4,rotationX:-1,scale:1.045,duration:4.280,ease:"sine.inOut"},16.474);
+      tl.fromTo("#s08-b10",{opacity:0,y:26},{opacity:1,y:0,duration:0.5,ease:"expo.out"},20.654);
+      tl.fromTo("#s08-b11",{opacity:0,y:26},{opacity:1,y:0,duration:0.5,ease:"expo.out"},21.354);
+      tl.fromTo("#s08-s13-in",{opacity:0},{opacity:1,duration:0.3,ease:"power2.out"},20.454);
+      tl.fromTo("#s08-p12-bg",{x:-36,scale:1.04},{x:36,scale:1.1,duration:6.826,ease:"none"},20.454);
+      tl.fromTo("#s08-p12",{rotationY:-5,rotationX:1.5,scale:0.985,transformPerspective:1500},{rotationY:4,rotationX:-1,scale:1.045,duration:6.826,ease:"sine.inOut"},20.454);
+      tl.fromTo("#s08-b14",{opacity:0,y:26},{opacity:1,y:0,duration:0.5,ease:"expo.out"},27.381);
+      tl.fromTo("#s08-b15",{opacity:0,y:26},{opacity:1,y:0,duration:0.5,ease:"expo.out"},27.881);
+      tl.fromTo("#s08-s17-in",{opacity:0},{opacity:1,duration:0.3,ease:"power2.out"},26.981);
+      tl.fromTo("#s08-p16-bg",{x:-36,scale:1.04},{x:36,scale:1.1,duration:3.343,ease:"none"},26.981);
+      tl.fromTo("#s08-p16",{rotationY:-5,rotationX:1.5,scale:0.985,transformPerspective:1500},{rotationY:4,rotationX:-1,scale:1.045,duration:3.343,ease:"sine.inOut"},26.981);
+      tl.fromTo("#s08-t18-0",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},30.173);
+      tl.fromTo("#s08-t18-1",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},30.373);
+      tl.fromTo("#s08-t18-2",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},30.573);
+      tl.fromTo("#s08-t18-3",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},30.773);
+      tl.fromTo("#s08-t18-4",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},30.973);
+      tl.fromTo("#s08-t18-5",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},31.173);
+      tl.fromTo("#s08-t18-6",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},31.373);
+      tl.fromTo("#s08-t18-7",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},31.573);
+      tl.fromTo("#s08-s19-in",{opacity:0},{opacity:1,duration:0.3,ease:"power2.out"},30.023);
+      tl.fromTo("#s08-t20-0",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},37.346);
+      tl.fromTo("#s08-t20-1",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},37.944);
+      tl.fromTo("#s08-t20-2",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},38.542);
+      tl.fromTo("#s08-t20-3",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},39.139);
+      tl.fromTo("#s08-t20-4",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},39.737);
+      tl.fromTo("#s08-t20-5",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},40.335);
+      tl.fromTo("#s08-t20-6",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},40.933);
+      tl.fromTo("#s08-s22-in",{opacity:0},{opacity:1,duration:0.3,ease:"power2.out"},37.146);
+      tl.fromTo("#s08-p21-bg",{x:-36,scale:1.04},{x:36,scale:1.1,duration:5.434,ease:"none"},37.146);
+      tl.fromTo("#s08-p21",{rotationY:-5,rotationX:1.5,scale:0.985,transformPerspective:1500},{rotationY:4,rotationX:-1,scale:1.045,duration:5.434,ease:"sine.inOut"},37.146);
+      tl.fromTo("#s08-fi",{scaleX:1,transformOrigin:"100% 50%"},{scaleX:0,duration:0.5,ease:"expo.out"},0);
+      tl.fromTo("#s08-fo",{scaleX:0,transformOrigin:"0% 50%"},{scaleX:1,duration:0.3,ease:"power3.in"},41.980);
+      window.__timelines["s08"] = tl;
+    })();
+  </script>
+</template>

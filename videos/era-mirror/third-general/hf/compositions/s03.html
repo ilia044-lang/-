@@ -1,0 +1,89 @@
+<template>
+  <style>
+#root { position:absolute; inset:0; background:#0a0b0e; overflow:hidden; font-family:'IBM Plex Mono',monospace; color:#f3efe6; }
+.shot { position:absolute; left:0; top:0; width:1920px; height:1080px; overflow:hidden; }
+.in { position:absolute; left:0; top:0; width:1920px; height:1080px; }
+.fill { position:absolute; left:0; top:0; width:1920px; height:1080px; background:radial-gradient(ellipse at 28% 18%, #20232b 0%, #111318 38%, #0a0b0e 78%); }
+.pbg { position:absolute; left:-120px; top:-70px; width:2160px; height:1220px; object-fit:cover; }
+.shade { position:absolute; left:0; top:0; width:1920px; height:1080px; background:radial-gradient(ellipse at 50% 45%, rgba(10,11,14,0) 30%, rgba(10,11,14,.82) 100%); }
+.pcard { position:absolute; box-shadow:0 40px 90px rgba(0,0,0,.65), 0 0 0 10px #efe8d8, 0 0 0 11px rgba(0,0,0,.4); background:#111; }
+.pcard img { display:block; width:100%; height:100%; object-fit:cover; }
+.cv { position:absolute; left:0; top:0; width:1920px; height:1080px; }
+.tx { position:absolute; line-height:1.12; }
+.tx .w { display:inline-block; white-space:pre; }
+.serif { font-family:'Playfair Display',serif; font-weight:700; letter-spacing:-.01em; }
+.mono { font-family:'IBM Plex Mono',monospace; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+.a { color:#e6a94e; } .c { color:#56c8f5; } .n { color:#f3efe6; } .r { color:#ff4b3a; } .dim { color:rgba(243,239,230,.62); }
+.hud { position:absolute; left:96px; top:64px; font-size:28px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; padding:10px 18px 9px; border-left:6px solid currentColor; background:rgba(10,11,14,.72); }
+.src { position:absolute; left:96px; top:980px; font-size:28px; letter-spacing:.06em; color:rgba(243,239,230,.78); padding:8px 14px; background:rgba(10,11,14,.72); }
+.src b { color:#f3efe6; font-weight:700; }
+.cred { position:absolute; right:96px; top:70px; font-size:17px; letter-spacing:.04em; color:rgba(243,239,230,.6); padding:6px 10px; background:rgba(10,11,14,.6); text-align:right; }
+.recon { position:absolute; right:96px; top:64px; font-size:28px; font-weight:700; letter-spacing:.16em; padding:9px 16px 8px; border:2px solid rgba(243,239,230,.7); color:#f3efe6; background:rgba(10,11,14,.6); }
+.flood { position:absolute; left:0; top:0; width:1920px; height:1080px; }
+.paper { position:absolute; background:#ece3cf; color:#1c1a16; box-shadow:0 50px 110px rgba(0,0,0,.7); padding:64px 72px; font-family:'IBM Plex Mono',monospace; font-weight:400; font-size:30px; line-height:1.5; }
+.paper .ph { font-size:28px; letter-spacing:.12em; text-transform:uppercase; color:#5a5346; border-bottom:2px solid #5a5346; padding-bottom:14px; margin-bottom:26px; font-weight:700; }
+.paper .pl { margin-bottom:14px; }
+.paper .hl { background-image:linear-gradient(rgba(255,75,58,.42),rgba(255,75,58,.42)); background-repeat:no-repeat; background-position:0 60%; background-size:0% 78%; font-weight:700; }
+.row { position:absolute; left:160px; width:1600px; height:108px; }
+.row .k { position:absolute; left:0; top:0; width:330px; font-size:28px; line-height:1.25; letter-spacing:.1em; color:rgba(243,239,230,.6); text-transform:uppercase; font-weight:700; padding-top:8px; }
+.row .l, .row .rr { position:absolute; top:0; width:610px; font-family:'Playfair Display',serif; font-weight:700; font-size:44px; line-height:1.14; }
+.row .l { left:360px; color:#e6a94e; } .row .rr { left:1010px; color:#56c8f5; }
+.rule { position:absolute; height:2px; background:rgba(243,239,230,.28); }
+.bar { position:absolute; }
+.sil { position:absolute; }
+</style>
+  <div id="root" data-composition-id="s03" data-width="1920" data-height="1080">
+    <div id="s03-s3" class="clip shot" data-start="0.000" data-duration="3.494" data-track-index="2" style="z-index:2"><div class="in" id="s03-s3-in"><div class="fill"></div><div id="s03-t1" class="tx serif n" style="left:160px;top:400px;width:1600px;font-size:110px;text-align:center;line-height:1.12"><span class="w" id="s03-t1-0">The </span><span class="w" id="s03-t1-1">first </span><span class="w" id="s03-t1-2">48 </span><span class="w" id="s03-t1-3">hours</span></div><div id="s03-b2" style="position:absolute;left:160px;top:573.0px"><div class="tx mono c" style="left:0px;top:0px;width:1600px;font-size:34px;text-align:center">10 TO 12 DECEMBER 2026</div></div></div></div>
+    <div id="s03-s5" class="clip shot" data-start="3.194" data-duration="11.811" data-track-index="3" style="z-index:3"><div class="in" id="s03-s5-in"><div class="fill"></div><div class="paper" id="s03-d4" style="left:410px;top:200px;width:1100px;font-size:34px"><div class="ph">THE NEW COALITION</div><div class="pl" id="s03-d4-l0">Five parties: secular to ultra-Orthodox</div><div class="pl" id="s03-d4-l1"><span class="hl" id="s03-d4-l1-h1">Outside support: Ra&#x27;am, an Arab-led party</span></div></div></div></div>
+    <div id="s03-s7" class="clip shot" data-start="14.705" data-duration="10.685" data-track-index="4" style="z-index:4"><div class="in" id="s03-s7-in"><div class="fill"></div><div class="paper" id="s03-d6" style="left:410px;top:200px;width:1100px;font-size:34px"><div class="ph">BENJAMIN NETANYAHU · OPPOSITION LEADER</div><div class="pl" id="s03-d6-l0">“A daily struggle against this</div><div class="pl" id="s03-d6-l1"><span class="hl" id="s03-d6-l1-h1">evil, leftist and dangerous government</span></div><div class="pl" id="s03-d6-l2">to topple it.”</div></div></div></div>
+    <div id="s03-s9" class="clip shot" data-start="25.090" data-duration="6.119" data-track-index="5" style="z-index:5"><div class="in" id="s03-s9-in"><div class="fill"></div><div class="paper" id="s03-d8" style="left:410px;top:200px;width:1100px;font-size:34px"><div class="ph">PRESIDENT DONALD TRUMP</div><div class="pl" id="s03-d8-l0">On Gadi Eisenkot:</div><div class="pl" id="s03-d8-l1"><span class="hl" id="s03-d8-l1-h1">“I think he&#x27;ll be excellent.”</span></div></div></div></div>
+    <div id="s03-s11" class="clip shot" data-start="30.908" data-duration="8.511" data-track-index="6" style="z-index:6"><div class="in" id="s03-s11-in"><div class="fill"></div><div class="paper" id="s03-d10" style="left:410px;top:200px;width:1100px;font-size:34px"><div class="ph">THE KNESSET · DAY ONE</div><div class="pl" id="s03-d10-l0">Bill for a state commission of inquiry</div><div class="pl" id="s03-d10-l1">into October 7:</div><div class="pl" id="s03-d10-l2"><span class="hl" id="s03-d10-l2-h1">passes its first vote</span></div></div></div></div>
+    <div id="s03-s16" class="clip shot" data-start="39.120" data-duration="8.822" data-track-index="7" style="z-index:7"><div class="in" id="s03-s16-in"><div class="fill"></div><div id="s03-t12" class="tx serif n" style="left:160px;top:260px;width:1600px;font-size:110px;text-align:center;line-height:1.12"><span class="w" id="s03-t12-0">Three </span><span class="w" id="s03-t12-1">fronts.</span></div><div id="s03-b13" style="position:absolute;left:160px;top:480px"><div class="tx mono c" style="left:0px;top:0px;width:1600px;font-size:46px;text-align:center">HIS COALITION</div></div><div id="s03-b14" style="position:absolute;left:160px;top:570px"><div class="tx mono c" style="left:0px;top:0px;width:1600px;font-size:46px;text-align:center">THE OPPOSITION</div></div><div id="s03-b15" style="position:absolute;left:160px;top:660px"><div class="tx mono a" style="left:0px;top:0px;width:1600px;font-size:46px;text-align:center">THE PAST</div></div></div></div>
+    <div id="s03-o17" class="clip" data-start="3.594" data-duration="44.347" data-track-index="8" style="position:absolute;left:0;top:0;width:1920px;height:1080px;z-index:508"><div id="s03-o17-in" style="position:absolute;left:0;top:0;width:1920px;height:1080px"><div class="src" data-layout-allow-caption-zone><b>SOURCE</b> · Times of Israel · AP · Al Jazeera · Israel Hayom</div></div></div>
+    <div id="s03-fi" class="flood" style="background:#56c8f5;z-index:900" data-layout-ignore></div><div id="s03-fo" class="flood" style="background:#e6a94e;z-index:901" data-layout-ignore></div>
+  </div>
+  <script src="lib/em3d.js"></script>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s03-t1-0",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},0.150);
+      tl.fromTo("#s03-t1-1",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},0.509);
+      tl.fromTo("#s03-t1-2",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},0.869);
+      tl.fromTo("#s03-t1-3",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},1.228);
+      tl.fromTo("#s03-b2",{opacity:0,y:26},{opacity:1,y:0,duration:0.5,ease:"expo.out"},0.900);
+      tl.fromTo("#s03-s3-in",{opacity:0},{opacity:1,duration:0.3,ease:"power2.out"},0.000);
+      tl.fromTo("#s03-d4-l0",{opacity:0},{opacity:1,duration:0.25,ease:"power2.out"},3.694);
+      tl.fromTo("#s03-d4-l1-h1",{backgroundSize:"0% 78%"},{backgroundSize:"100% 78%",duration:0.55,ease:"power2.out"},9.250);
+      tl.fromTo("#s03-d4-l1",{opacity:0},{opacity:1,duration:0.25,ease:"power2.out"},8.850);
+      tl.fromTo("#s03-d4",{rotationY:-4,rotationX:3,scale:0.97,transformPerspective:1600},{rotationY:3,rotationX:-1,scale:1.02,duration:11.811,ease:"sine.inOut"},3.194);
+      tl.fromTo("#s03-s5-in",{opacity:0},{opacity:1,duration:0.3,ease:"power2.out"},3.194);
+      tl.fromTo("#s03-d6-l0",{opacity:0},{opacity:1,duration:0.25,ease:"power2.out"},15.205);
+      tl.fromTo("#s03-d6-l1-h1",{backgroundSize:"0% 78%"},{backgroundSize:"100% 78%",duration:0.55,ease:"power2.out"},18.666);
+      tl.fromTo("#s03-d6-l1",{opacity:0},{opacity:1,duration:0.25,ease:"power2.out"},18.266);
+      tl.fromTo("#s03-d6-l2",{opacity:0},{opacity:1,duration:0.25,ease:"power2.out"},21.328);
+      tl.fromTo("#s03-d6",{rotationY:-4,rotationX:3,scale:0.97,transformPerspective:1600},{rotationY:3,rotationX:-1,scale:1.02,duration:10.685,ease:"sine.inOut"},14.705);
+      tl.fromTo("#s03-s7-in",{opacity:0},{opacity:1,duration:0.3,ease:"power2.out"},14.705);
+      tl.fromTo("#s03-d8-l0",{opacity:0},{opacity:1,duration:0.25,ease:"power2.out"},25.590);
+      tl.fromTo("#s03-d8-l1-h1",{backgroundSize:"0% 78%"},{backgroundSize:"100% 78%",duration:0.55,ease:"power2.out"},28.299);
+      tl.fromTo("#s03-d8-l1",{opacity:0},{opacity:1,duration:0.25,ease:"power2.out"},27.899);
+      tl.fromTo("#s03-d8",{rotationY:-4,rotationX:3,scale:0.97,transformPerspective:1600},{rotationY:3,rotationX:-1,scale:1.02,duration:6.119,ease:"sine.inOut"},25.090);
+      tl.fromTo("#s03-s9-in",{opacity:0},{opacity:1,duration:0.3,ease:"power2.out"},25.090);
+      tl.fromTo("#s03-d10-l0",{opacity:0},{opacity:1,duration:0.25,ease:"power2.out"},31.408);
+      tl.fromTo("#s03-d10-l1",{opacity:0},{opacity:1,duration:0.25,ease:"power2.out"},33.746);
+      tl.fromTo("#s03-d10-l2-h1",{backgroundSize:"0% 78%"},{backgroundSize:"100% 78%",duration:0.55,ease:"power2.out"},36.483);
+      tl.fromTo("#s03-d10-l2",{opacity:0},{opacity:1,duration:0.25,ease:"power2.out"},36.083);
+      tl.fromTo("#s03-d10",{rotationY:-4,rotationX:3,scale:0.97,transformPerspective:1600},{rotationY:3,rotationX:-1,scale:1.02,duration:8.511,ease:"sine.inOut"},30.908);
+      tl.fromTo("#s03-s11-in",{opacity:0},{opacity:1,duration:0.3,ease:"power2.out"},30.908);
+      tl.fromTo("#s03-t12-0",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},39.320);
+      tl.fromTo("#s03-t12-1",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},39.720);
+      tl.fromTo("#s03-b13",{opacity:0,y:26},{opacity:1,y:0,duration:0.5,ease:"expo.out"},40.720);
+      tl.fromTo("#s03-b14",{opacity:0,y:26},{opacity:1,y:0,duration:0.5,ease:"expo.out"},41.620);
+      tl.fromTo("#s03-b15",{opacity:0,y:26},{opacity:1,y:0,duration:0.5,ease:"expo.out"},42.520);
+      tl.fromTo("#s03-s16-in",{opacity:0},{opacity:1,duration:0.3,ease:"power2.out"},39.120);
+      tl.fromTo("#s03-o17-in",{opacity:0},{opacity:1,duration:0.25,ease:"power2.out"},3.594);
+      tl.fromTo("#s03-fi",{scaleX:1,transformOrigin:"100% 50%"},{scaleX:0,duration:0.5,ease:"expo.out"},0);
+      tl.fromTo("#s03-fo",{scaleX:0,transformOrigin:"0% 50%"},{scaleX:1,duration:0.3,ease:"power3.in"},47.642);
+      window.__timelines["s03"] = tl;
+    })();
+  </script>
+</template>

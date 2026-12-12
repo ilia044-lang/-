@@ -1,0 +1,89 @@
+<template>
+  <style>
+#root { position:absolute; inset:0; background:#0a0b0e; overflow:hidden; font-family:'IBM Plex Mono',monospace; color:#f3efe6; }
+.shot { position:absolute; left:0; top:0; width:1920px; height:1080px; overflow:hidden; }
+.in { position:absolute; left:0; top:0; width:1920px; height:1080px; }
+.fill { position:absolute; left:0; top:0; width:1920px; height:1080px; background:radial-gradient(ellipse at 28% 18%, #20232b 0%, #111318 38%, #0a0b0e 78%); }
+.pbg { position:absolute; left:-120px; top:-70px; width:2160px; height:1220px; object-fit:cover; }
+.shade { position:absolute; left:0; top:0; width:1920px; height:1080px; background:radial-gradient(ellipse at 50% 45%, rgba(10,11,14,0) 30%, rgba(10,11,14,.82) 100%); }
+.pcard { position:absolute; box-shadow:0 40px 90px rgba(0,0,0,.65), 0 0 0 10px #efe8d8, 0 0 0 11px rgba(0,0,0,.4); background:#111; }
+.pcard img { display:block; width:100%; height:100%; object-fit:cover; }
+.cv { position:absolute; left:0; top:0; width:1920px; height:1080px; }
+.tx { position:absolute; line-height:1.12; }
+.tx .w { display:inline-block; white-space:pre; }
+.serif { font-family:'Playfair Display',serif; font-weight:700; letter-spacing:-.01em; }
+.mono { font-family:'IBM Plex Mono',monospace; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+.a { color:#e6a94e; } .c { color:#56c8f5; } .n { color:#f3efe6; } .r { color:#ff4b3a; } .dim { color:rgba(243,239,230,.62); }
+.hud { position:absolute; left:96px; top:64px; font-size:28px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; padding:10px 18px 9px; border-left:6px solid currentColor; background:rgba(10,11,14,.72); }
+.src { position:absolute; left:96px; top:980px; font-size:28px; letter-spacing:.06em; color:rgba(243,239,230,.78); padding:8px 14px; background:rgba(10,11,14,.72); }
+.src b { color:#f3efe6; font-weight:700; }
+.cred { position:absolute; right:96px; top:70px; font-size:17px; letter-spacing:.04em; color:rgba(243,239,230,.6); padding:6px 10px; background:rgba(10,11,14,.6); text-align:right; }
+.recon { position:absolute; right:96px; top:64px; font-size:28px; font-weight:700; letter-spacing:.16em; padding:9px 16px 8px; border:2px solid rgba(243,239,230,.7); color:#f3efe6; background:rgba(10,11,14,.6); }
+.flood { position:absolute; left:0; top:0; width:1920px; height:1080px; }
+.paper { position:absolute; background:#ece3cf; color:#1c1a16; box-shadow:0 50px 110px rgba(0,0,0,.7); padding:64px 72px; font-family:'IBM Plex Mono',monospace; font-weight:400; font-size:30px; line-height:1.5; }
+.paper .ph { font-size:28px; letter-spacing:.12em; text-transform:uppercase; color:#5a5346; border-bottom:2px solid #5a5346; padding-bottom:14px; margin-bottom:26px; font-weight:700; }
+.paper .pl { margin-bottom:14px; }
+.paper .hl { background-image:linear-gradient(rgba(255,75,58,.42),rgba(255,75,58,.42)); background-repeat:no-repeat; background-position:0 60%; background-size:0% 78%; font-weight:700; }
+.row { position:absolute; left:160px; width:1600px; height:108px; }
+.row .k { position:absolute; left:0; top:0; width:330px; font-size:28px; line-height:1.25; letter-spacing:.1em; color:rgba(243,239,230,.6); text-transform:uppercase; font-weight:700; padding-top:8px; }
+.row .l, .row .rr { position:absolute; top:0; width:610px; font-family:'Playfair Display',serif; font-weight:700; font-size:44px; line-height:1.14; }
+.row .l { left:360px; color:#e6a94e; } .row .rr { left:1010px; color:#56c8f5; }
+.rule { position:absolute; height:2px; background:rgba(243,239,230,.28); }
+.bar { position:absolute; }
+.sil { position:absolute; }
+</style>
+  <div id="root" data-composition-id="s10" data-width="1920" data-height="1080">
+    <div id="s10-s3" class="clip shot" data-start="0.000" data-duration="3.810" data-track-index="2" style="z-index:2"><div class="in" id="s10-s3-in"><img class="pbg" id="s10-p2-bg" src="assets/img/barak_portrait_1999_bg.jpg" alt=""><div class="shade"></div><div class="pcard" id="s10-p2" style="left:1090px;top:120px;width:600px;height:800px"><img src="assets/img/barak_portrait_1999_g.jpg" alt="" style="object-position:50% 20%"></div><div class="cred" data-layout-ignore>Government Press Office (Israel) · CC BY-SA 3.0</div><div id="s10-t1" class="tx serif n" style="left:110px;top:330px;width:760px;font-size:66px;text-align:left;line-height:1.12"><span class="w" id="s10-t1-0">Israel </span><span class="w" id="s10-t1-1">tries </span><span class="w" id="s10-t1-2">a </span><span class="w" id="s10-t1-3">general </span><span class="w" id="s10-t1-4">again.</span></div></div></div>
+    <div id="s10-s7" class="clip shot" data-start="3.510" data-duration="7.138" data-track-index="3" style="z-index:3"><div class="in" id="s10-s7-in"><img class="pbg" id="s10-p6-bg" src="assets/img/barak_cos_bg.jpg" alt=""><div class="shade"></div><div class="pcard" id="s10-p6" style="left:1081px;top:120px;width:618px;height:800px"><img src="assets/img/barak_cos_g.jpg" alt="" style="object-position:50% 30%"></div><div class="tx mono a" style="left:1081px;top:946px;width:700px;font-size:30px">LT. GEN. EHUD BARAK<div class="dim" style="font-size:28px;margin-top:6px;letter-spacing:.04em;font-weight:400;text-transform:none">IDF chief of staff</div></div><div class="cred" data-layout-ignore>IDF Spokesperson&#x27;s Unit photographer · CC BY-SA 3.0</div><div id="s10-b4" style="position:absolute;left:110px;top:300px"><div class="tx serif n" style="left:0px;top:0px;width:900px;font-size:90px;text-align:left">EHUD BARAK</div></div><div id="s10-b5" style="position:absolute;left:116px;top:430px"><div class="tx mono a" style="left:0px;top:0px;width:760px;font-size:28px;text-align:left">ONE OF THE MOST DECORATED SOLDIERS IN ISRAEL&#x27;S HISTORY</div></div></div></div>
+    <div id="s10-s11" class="clip shot" data-start="10.348" data-duration="9.429" data-track-index="4" style="z-index:4"><div class="in" id="s10-s11-in"><img class="pbg" id="s10-p10-bg" src="assets/img/sabena_1_bg.jpg" alt=""><div class="shade"></div><div class="pcard" id="s10-p10" style="left:1040px;top:120px;width:700px;height:800px"><img src="assets/img/sabena_1_g.jpg" alt="" style="object-position:50% 30%"></div><div class="tx mono a" style="left:1040px;top:946px;width:700px;font-size:30px">THE HIJACKED SABENA AIRLINER<div class="dim" style="font-size:28px;margin-top:6px;letter-spacing:.04em;font-weight:400;text-transform:none">Lod, 9 May 1972</div></div><div class="cred" data-layout-ignore>Ron Ilan, IDF Spokesperson&#x27;s Unit · CC BY-SA 3.0</div><div id="s10-b8" style="position:absolute;left:110px;top:150px"><div class="tx serif a" style="left:0px;top:0px;width:1600px;font-size:120px;text-align:left">MAY 1972</div></div><div id="s10-b9" style="position:absolute;left:116px;top:300px"><div class="tx mono a" style="left:0px;top:0px;width:900px;font-size:30px;text-align:left">SABENA FLIGHT 571 · LOD AIRPORT</div></div></div></div>
+    <div id="s10-s14" class="clip shot" data-start="19.477" data-duration="5.733" data-track-index="5" style="z-index:5"><div class="in" id="s10-s14-in"><img class="pbg" id="s10-p13-bg" src="assets/img/sabena_2_bg.jpg" alt=""><div class="shade"></div><div class="pcard" id="s10-p13" style="left:980px;top:210px;width:820px;height:620px"><img src="assets/img/sabena_2_g.jpg" alt="" style="object-position:50% 30%"></div><div class="tx mono a" style="left:980px;top:856px;width:820px;font-size:30px">SABENA FLIGHT 571<div class="dim" style="font-size:28px;margin-top:6px;letter-spacing:.04em;font-weight:400;text-transform:none">9 May 1972</div></div><div class="cred" data-layout-ignore>Ron Ilan, IDF Spokesperson&#x27;s Unit · CC BY-SA 3.0</div><div id="s10-b12" style="position:absolute;left:110px;top:330px"><div class="tx serif n" style="left:0px;top:0px;width:900px;font-size:70px;text-align:left">DRESSED AS MECHANICS</div></div></div></div>
+    <div id="s10-s18" class="clip shot" data-start="24.910" data-duration="3.437" data-track-index="6" style="z-index:6"><div class="in" id="s10-s18-in"><img class="pbg" id="s10-p17-bg" src="assets/img/sabena_4_bg.jpg" alt=""><div class="shade"></div><div class="pcard" id="s10-p17" style="left:1080px;top:120px;width:619px;height:800px"><img src="assets/img/sabena_4_g.jpg" alt="" style="object-position:50% 30%"></div><div class="tx mono a" style="left:1080px;top:946px;width:700px;font-size:30px">AFTER THE RESCUE<div class="dim" style="font-size:28px;margin-top:6px;letter-spacing:.04em;font-weight:400;text-transform:none">9 May 1972</div></div><div class="cred" data-layout-ignore>Ron Ilan, IDF Spokesperson&#x27;s Unit · CC BY-SA 3.0</div><div id="s10-n15" class="tx serif a" style="left:110px;top:260px;width:600px;font-size:240px;text-align:left;font-variant-numeric:tabular-nums">0</div><div id="s10-b16" style="position:absolute;left:120px;top:520px"><div class="tx mono n" style="left:0px;top:0px;width:600px;font-size:44px;text-align:left">MINUTES</div></div></div></div>
+    <div id="s10-s21" class="clip shot" data-start="28.047" data-duration="6.098" data-track-index="7" style="z-index:7"><div class="in" id="s10-s21-in"><div class="fill"></div><div id="s10-t19" class="tx serif n" style="left:160px;top:400px;width:1600px;font-size:70px;text-align:center;line-height:1.12"><span class="w" id="s10-t19-0">Under </span><span class="w" id="s10-t19-1">his </span><span class="w" id="s10-t19-2">command: </span><span class="w" id="s10-t19-3">a </span><span class="w" id="s10-t19-4">young </span><span class="w" id="s10-t19-5">Benjamin </span><span class="w" id="s10-t19-6">Netanyahu.</span></div><div id="s10-b20" style="position:absolute;left:160px;top:521.0px"><div class="tx mono a" style="left:0px;top:0px;width:1600px;font-size:34px;text-align:center">SAYERET MATKAL · 1972</div></div></div></div>
+    <div id="s10-fi" class="flood" style="background:#e6a94e;z-index:900" data-layout-ignore></div><div id="s10-fo" class="flood" style="background:#e6a94e;z-index:901" data-layout-ignore></div>
+  </div>
+  <script src="lib/em3d.js"></script>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s10-t1-0",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},0.200);
+      tl.fromTo("#s10-t1-1",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},0.802);
+      tl.fromTo("#s10-t1-2",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},1.404);
+      tl.fromTo("#s10-t1-3",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},2.006);
+      tl.fromTo("#s10-t1-4",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},2.608);
+      tl.fromTo("#s10-s3-in",{opacity:0},{opacity:1,duration:0.3,ease:"power2.out"},0.000);
+      tl.fromTo("#s10-p2-bg",{x:-36,scale:1.04},{x:36,scale:1.1,duration:3.810,ease:"none"},0.000);
+      tl.fromTo("#s10-p2",{rotationY:-5,rotationX:1.5,scale:0.985,transformPerspective:1500},{rotationY:4,rotationX:-1,scale:1.045,duration:3.810,ease:"sine.inOut"},0.000);
+      tl.fromTo("#s10-b4",{opacity:0,y:26},{opacity:1,y:0,duration:0.5,ease:"expo.out"},3.810);
+      tl.fromTo("#s10-b5",{opacity:0,y:26},{opacity:1,y:0,duration:0.5,ease:"expo.out"},4.510);
+      tl.fromTo("#s10-s7-in",{opacity:0},{opacity:1,duration:0.3,ease:"power2.out"},3.510);
+      tl.fromTo("#s10-p6-bg",{x:-36,scale:1.04},{x:36,scale:1.1,duration:7.138,ease:"none"},3.510);
+      tl.fromTo("#s10-p6",{rotationY:-5,rotationX:1.5,scale:0.985,transformPerspective:1500},{rotationY:4,rotationX:-1,scale:1.045,duration:7.138,ease:"sine.inOut"},3.510);
+      tl.fromTo("#s10-b8",{opacity:0,y:26},{opacity:1,y:0,duration:0.5,ease:"expo.out"},10.548);
+      tl.fromTo("#s10-b9",{opacity:0,y:26},{opacity:1,y:0,duration:0.5,ease:"expo.out"},11.348);
+      tl.fromTo("#s10-s11-in",{opacity:0},{opacity:1,duration:0.3,ease:"power2.out"},10.348);
+      tl.fromTo("#s10-p10-bg",{x:-36,scale:1.04},{x:36,scale:1.1,duration:9.429,ease:"none"},10.348);
+      tl.fromTo("#s10-p10",{rotationY:-5,rotationX:1.5,scale:0.985,transformPerspective:1500},{rotationY:4,rotationX:-1,scale:1.045,duration:9.429,ease:"sine.inOut"},10.348);
+      tl.fromTo("#s10-b12",{opacity:0,y:26},{opacity:1,y:0,duration:0.5,ease:"expo.out"},19.877);
+      tl.fromTo("#s10-s14-in",{opacity:0},{opacity:1,duration:0.3,ease:"power2.out"},19.477);
+      tl.fromTo("#s10-p13-bg",{x:-36,scale:1.04},{x:36,scale:1.1,duration:5.733,ease:"none"},19.477);
+      tl.fromTo("#s10-p13",{rotationY:-5,rotationX:1.5,scale:0.985,transformPerspective:1500},{rotationY:4,rotationX:-1,scale:1.045,duration:5.733,ease:"sine.inOut"},19.477);
+      (function(){var el=document.getElementById("s10-n15"),o={v:0};var f=function(){var v=o.v;el.textContent=""+Number(v.toFixed(0)).toLocaleString("en-US",{minimumFractionDigits:0,maximumFractionDigits:0})+"";};tl.fromTo(o,{v:0},{v:10,duration:1.2,ease:"power3.out",onUpdate:f},25.210);f();})();
+      tl.fromTo("#s10-b16",{opacity:0,y:26},{opacity:1,y:0,duration:0.5,ease:"expo.out"},25.810);
+      tl.fromTo("#s10-s18-in",{opacity:0},{opacity:1,duration:0.3,ease:"power2.out"},24.910);
+      tl.fromTo("#s10-p17-bg",{x:-36,scale:1.04},{x:36,scale:1.1,duration:3.437,ease:"none"},24.910);
+      tl.fromTo("#s10-p17",{rotationY:-5,rotationX:1.5,scale:0.985,transformPerspective:1500},{rotationY:4,rotationX:-1,scale:1.045,duration:3.437,ease:"sine.inOut"},24.910);
+      tl.fromTo("#s10-t19-0",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},28.197);
+      tl.fromTo("#s10-t19-1",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},28.426);
+      tl.fromTo("#s10-t19-2",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},28.654);
+      tl.fromTo("#s10-t19-3",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},28.883);
+      tl.fromTo("#s10-t19-4",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},29.111);
+      tl.fromTo("#s10-t19-5",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},29.340);
+      tl.fromTo("#s10-t19-6",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},29.568);
+      tl.fromTo("#s10-b20",{opacity:0,y:26},{opacity:1,y:0,duration:0.5,ease:"expo.out"},28.947);
+      tl.fromTo("#s10-s21-in",{opacity:0},{opacity:1,duration:0.3,ease:"power2.out"},28.047);
+      tl.fromTo("#s10-fi",{scaleX:1,transformOrigin:"100% 50%"},{scaleX:0,duration:0.5,ease:"expo.out"},0);
+      tl.fromTo("#s10-fo",{scaleX:0,transformOrigin:"0% 50%"},{scaleX:1,duration:0.3,ease:"power3.in"},33.845);
+      window.__timelines["s10"] = tl;
+    })();
+  </script>
+</template>

@@ -34,7 +34,7 @@ run(["ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "-1", "-i", str(S / "
      "-filter_complex", f"[0:a]atrim=0:{T:.2f},volume='{env('A')}':eval=frame[a];[1:a]atrim=0:{T:.2f},volume='0.8*({env('B')})':eval=frame[b];[a][b]amix=inputs=2:normalize=0,loudnorm=I={MUSIC_DB}:TP=-3:LRA=7,{fade}[o]",
      "-map", "[o]", "-ar", "48000", "-ac", "2", str(OUT / "music.wav")])
 # ---- effects
-FILES = {"whoosh": [("cinematic-whoosh.wav", 0.42, 0.5), ("short-whoosh-transition.wav", 0.40, 0.5)], "boom": [("deep-boom-hit.wav", 0.02, 0.55)], "thump": [("deep-bass-thump.wav", 0.06, 0.38)], "key": [("mechanical-key-press.wav", 0.09, 0.5)]}
+FILES = {"whoosh": [("cinematic-whoosh.wav", 0.5, 0.16), ("short-whoosh-transition.wav", 0.4, 0.14)], "boom": [("deep-boom-hit.wav", 0.02, 0.55)], "thump": [("deep-bass-thump.wav", 0.06, 0.38)], "key": [("mechanical-key-press.wav", 0.09, 0.5)]}
 ev = [e for e in P["fx"] if e["kind"] in FILES]
 ins, filt, labels, n = [], [], [], {}
 for i, e in enumerate(sorted(ev, key=lambda e: e["t"])):

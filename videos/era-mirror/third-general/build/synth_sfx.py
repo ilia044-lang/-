@@ -26,10 +26,12 @@ kick = np.sin(2 * np.pi * 48 * t(0.35)) * np.exp(-t(0.35) * 9)
 for i in range(0, len(T) - len(kick), beat): pulse[i:i + len(kick)] += kick
 dr = sum(np.sin(2 * np.pi * fr * T) * 0.4 for fr in (58.27, 87.31, 116.54)) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.04 * T))
 save("dark-suspense-underscore-3.wav", np.stack([pulse * 0.9 + dr, np.roll(pulse * 0.9 + dr, 600)], 1))
-# whooshes: band-limited noise swell
-for name, dur in (("cinematic-whoosh.wav", 1.1), ("short-whoosh-transition.wav", 0.7)):
-    x = rng.standard_normal(int(dur * SR)); env = np.sin(np.pi * np.linspace(0, 1, len(x))) ** 2
-    save(name, lp(x, 0.08) * env)
+# transitions: a soft, low "air" swell instead of a hissy whoosh (Ilia found the whoosh annoying)
+for name, dur in (("cinematic-whoosh.wav", 1.0), ("short-whoosh-transition.wav", 0.8)):
+    n = int(dur * SR); x = lp(lp(rng.standard_normal(n), 0.02), 0.05)
+    env = np.sin(np.pi * np.linspace(0, 1, n)) ** 3
+    tone = np.sin(2 * np.pi * 82 * np.arange(n) / SR) * 0.35
+    save(name, (x * 4 + tone) * env)
 # boom: falling sine + noise
 B = t(2.2); save("deep-boom-hit.wav", np.sin(2 * np.pi * (70 * np.exp(-B * 1.4) + 30) * B) * np.exp(-B * 2.2) + 0.2 * lp(rng.standard_normal(len(B)), 0.05) * np.exp(-B * 6))
 H = t(0.6); save("deep-bass-thump.wav", np.sin(2 * np.pi * 52 * H) * np.exp(-H * 8))
