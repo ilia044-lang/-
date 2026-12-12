@@ -27,3 +27,6 @@ Read before every episode (video-director stage 2). Numbered rules; add new ones
 ## Production
 15. Keep every episode's code, script, narration and assets in this repository (the Oct 2026 container reset lost the 1973 vs 2023 project, which lived outside the repo).
 16. Music and sound effects are original (synthesized in build/synth_sfx.py) or from a licensed library with the license saved next to the files.
+
+17. **Watch every archival clip, not just its title.** The "rabin_ch2" clip was the July 1994 speech to Congress, not 1992, and had burned-in Hebrew subtitles that a 16% crop didn't remove. Check 4–6 frames from the exact segment you use before putting a year on it.
+18. **Title over video gets a dark top gradient.** Amber text directly over bright footage can't be read (1976, 1993, 2000 in the third-general film). gen.py vid() now adds it automatically when there is text.
