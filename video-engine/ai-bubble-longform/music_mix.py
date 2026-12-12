@@ -67,10 +67,16 @@ def do_long():
             for k in range(9 if gn == 1 else 14): fx.append((at + 0.04 + k * 0.045, A.tick(), 1))
         else: fx.append((at, {"pop": A.pop, "thump": A.soft_thump}[kind](), gn))
     cuts = [(c, i in CHAPTERS) for i, c in enumerate(R.CUTS[:-1])]
-    wav = os.path.join(HERE, "mix_music.wav"); mix(R.END, voice, fx, cuts, wav)
+    EXTRA = 15.0                     # end card = thumbnail (YouTube picks one auto-thumbnail from the last ~2.5%)
+    cuts.append((R.END, True))
+    wav = os.path.join(HERE, "mix_music.wav"); mix(R.END + EXTRA, voice, fx, cuts, wav)
     src = os.path.join(HERE, "ai_bubble_dec2026_v2_oldmusic.mp4")
     if not os.path.exists(src): os.rename(os.path.join(HERE, "ai_bubble_dec2026.mp4"), src)
-    mux(src, wav, os.path.join(HERE, "ai_bubble_dec2026.mp4"))
+    vid = os.path.join(HERE, "scenes", "with_endcard.mp4")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-i", os.path.join(HERE, "scenes", "endcard.mp4"),
+                    "-filter_complex", "[0:v][1:v]concat=n=2:v=1:a=0[v]", "-map", "[v]", "-c:v", "libx264", "-preset", "medium",
+                    "-crf", "20", "-pix_fmt", "yuv420p", "-r", "30", vid], check=True)
+    mux(vid, wav, os.path.join(HERE, "ai_bubble_dec2026.mp4"))
 
 def do_short(n):
     sys.argv = ["x"]; import shorts_lf as S; import audio_lf as A
