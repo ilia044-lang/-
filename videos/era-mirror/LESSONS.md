@@ -1,0 +1,29 @@
+# Era Mirror · lessons file
+
+Read before every episode (video-director stage 2). Numbered rules; add new ones after each retention review.
+
+## Content
+1. Never invent a fact, number, date, quote or source. Each one needs two sources or one primary source. Single-source facts stay out of the hook and the title.
+2. Live stories are re-checked on recording day and on upload day.
+3. No graphic images: no bodies, no moment of a killing, no photos of victims or fallen soldiers.
+4. Quotes stay short, with attribution. Song lyrics and other copyrighted texts are named, never shown or read.
+5. Political subjects: facts only, no forecast, no verdict on a living politician.
+
+## Text and voice
+6. No long dashes (— or –) in narration, captions or on-screen text (Ilia's rule, Oct 2026).
+7. Narration voice: Kokoro am_michael, speed 0.95 (Ilia's choice). English only on screen and in narration.
+8. Captions: one SRT per episode, built from the narration timing.
+
+## Visuals
+9. Only public domain or freely licensed images, with a credit line on screen and in the description. No AP, UPI, Getty, Reuters.
+10. No AI images of real people. 3D reconstructions carry a "3D RECONSTRUCTION" label.
+11. Two eras, two grades: amber = the past, cyan = now. One palette, two fonts (Playfair Display, IBM Plex Mono).
+12. Something changes on screen every 3 to 6 seconds.
+
+## Retention
+13. Known drop point: about 2:20. The first three minutes carry the strongest material, and two open loops are set up before 0:30.
+14. No intro, no logo, no greeting. The first sentence is the hook.
+
+## Production
+15. Keep every episode's code, script, narration and assets in this repository (the Oct 2026 container reset lost the 1973 vs 2023 project, which lived outside the repo).
+16. Music and sound effects are original (synthesized in build/synth_sfx.py) or from a licensed library with the license saved next to the files.

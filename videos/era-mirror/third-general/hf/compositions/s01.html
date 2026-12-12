@@ -1,0 +1,130 @@
+<template>
+  <style>
+#root { position:absolute; inset:0; background:#0a0b0e; overflow:hidden; font-family:'IBM Plex Mono',monospace; color:#f3efe6; }
+.shot { position:absolute; left:0; top:0; width:1920px; height:1080px; overflow:hidden; }
+.in { position:absolute; left:0; top:0; width:1920px; height:1080px; }
+.fill { position:absolute; left:0; top:0; width:1920px; height:1080px; background:radial-gradient(ellipse at 28% 18%, #20232b 0%, #111318 38%, #0a0b0e 78%); }
+.pbg { position:absolute; left:-120px; top:-70px; width:2160px; height:1220px; object-fit:cover; }
+.shade { position:absolute; left:0; top:0; width:1920px; height:1080px; background:radial-gradient(ellipse at 50% 45%, rgba(10,11,14,0) 30%, rgba(10,11,14,.82) 100%); }
+.pcard { position:absolute; box-shadow:0 40px 90px rgba(0,0,0,.65), 0 0 0 10px #efe8d8, 0 0 0 11px rgba(0,0,0,.4); background:#111; }
+.pcard img { display:block; width:100%; height:100%; object-fit:cover; }
+.cv { position:absolute; left:0; top:0; width:1920px; height:1080px; }
+.tx { position:absolute; line-height:1.12; }
+.tx .w { display:inline-block; white-space:pre; }
+.serif { font-family:'Playfair Display',serif; font-weight:700; letter-spacing:-.01em; }
+.mono { font-family:'IBM Plex Mono',monospace; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+.a { color:#e6a94e; } .c { color:#56c8f5; } .n { color:#f3efe6; } .r { color:#ff4b3a; } .dim { color:rgba(243,239,230,.62); }
+.hud { position:absolute; left:96px; top:64px; font-size:28px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; padding:10px 18px 9px; border-left:6px solid currentColor; background:rgba(10,11,14,.72); }
+.src { position:absolute; left:96px; top:980px; font-size:28px; letter-spacing:.06em; color:rgba(243,239,230,.78); padding:8px 14px; background:rgba(10,11,14,.72); }
+.src b { color:#f3efe6; font-weight:700; }
+.cred { position:absolute; right:96px; top:70px; font-size:17px; letter-spacing:.04em; color:rgba(243,239,230,.6); padding:6px 10px; background:rgba(10,11,14,.6); text-align:right; }
+.recon { position:absolute; right:96px; top:64px; font-size:28px; font-weight:700; letter-spacing:.16em; padding:9px 16px 8px; border:2px solid rgba(243,239,230,.7); color:#f3efe6; background:rgba(10,11,14,.6); }
+.flood { position:absolute; left:0; top:0; width:1920px; height:1080px; }
+.paper { position:absolute; background:#ece3cf; color:#1c1a16; box-shadow:0 50px 110px rgba(0,0,0,.7); padding:64px 72px; font-family:'IBM Plex Mono',monospace; font-weight:400; font-size:30px; line-height:1.5; }
+.paper .ph { font-size:28px; letter-spacing:.12em; text-transform:uppercase; color:#5a5346; border-bottom:2px solid #5a5346; padding-bottom:14px; margin-bottom:26px; font-weight:700; }
+.paper .pl { margin-bottom:14px; }
+.paper .hl { background-image:linear-gradient(rgba(255,75,58,.42),rgba(255,75,58,.42)); background-repeat:no-repeat; background-position:0 60%; background-size:0% 78%; font-weight:700; }
+.row { position:absolute; left:160px; width:1600px; height:108px; }
+.row .k { position:absolute; left:0; top:0; width:330px; font-size:28px; line-height:1.25; letter-spacing:.1em; color:rgba(243,239,230,.6); text-transform:uppercase; font-weight:700; padding-top:8px; }
+.row .l, .row .rr { position:absolute; top:0; width:610px; font-family:'Playfair Display',serif; font-weight:700; font-size:44px; line-height:1.14; }
+.row .l { left:360px; color:#e6a94e; } .row .rr { left:1010px; color:#56c8f5; }
+.rule { position:absolute; height:2px; background:rgba(243,239,230,.28); }
+.bar { position:absolute; }
+.sil { position:absolute; }
+</style>
+  <div id="root" data-composition-id="s01" data-width="1920" data-height="1080">
+    <div id="s01-s4" class="clip shot" data-start="0.000" data-duration="7.983" data-track-index="2" style="z-index:2"><div class="in" id="s01-s4-in"><canvas class="cv" id="s01-c3" width="1440" height="810"></canvas><div class="shade" style="opacity:.75"></div><div id="s01-t1" class="tx serif n" style="left:96px;top:120px;width:1500px;font-size:72px;text-align:left;line-height:1.12"><span class="w" id="s01-t1-0">Before </span><span class="w" id="s01-t1-1">you </span><span class="w" id="s01-t1-2">judge </span><span class="w" id="s01-t1-3">Gadi </span><span class="w" id="s01-t1-4">Eisenkot</span></div><div id="s01-b2" style="position:absolute;left:100px;top:230px"><div class="tx mono c" style="left:0px;top:0px;width:900px;font-size:30px;text-align:left">JERUSALEM · THE KNESSET</div></div></div></div>
+    <div id="s01-o5" class="clip" data-start="0.600" data-duration="7.083" data-track-index="3" style="position:absolute;left:0;top:0;width:1920px;height:1080px;z-index:503"><div id="s01-o5-in" style="position:absolute;left:0;top:0;width:1920px;height:1080px"><div class="recon">3D RECONSTRUCTION</div></div></div>
+    <div id="s01-s9" class="clip shot" data-start="7.683" data-duration="10.264" data-track-index="4" style="z-index:4"><div class="in" id="s01-s9-in"><canvas class="cv" id="s01-c8" width="1440" height="810"></canvas><div class="shade" style="opacity:.75"></div><div id="s01-b6" style="position:absolute;left:96px;top:110px"><div class="tx serif a" style="left:0px;top:0px;width:1600px;font-size:132px;text-align:left">10 DEC 1976</div></div><div id="s01-b7" style="position:absolute;left:100px;top:290px"><div class="tx mono a" style="left:0px;top:0px;width:1200px;font-size:34px;text-align:left">FRIDAY · THE SABBATH IS COMING</div></div></div></div>
+    <div id="s01-o10" class="clip" data-start="7.983" data-duration="9.664" data-track-index="5" style="position:absolute;left:0;top:0;width:1920px;height:1080px;z-index:505"><div id="s01-o10-in" style="position:absolute;left:0;top:0;width:1920px;height:1080px"><div class="recon">3D RECONSTRUCTION</div></div></div>
+    <div id="s01-o11" class="clip" data-start="8.083" data-duration="9.564" data-track-index="6" style="position:absolute;left:0;top:0;width:1920px;height:1080px;z-index:506"><div id="s01-o11-in" style="position:absolute;left:0;top:0;width:1920px;height:1080px"><div class="hud a">Israel · first F-15s arrive</div></div></div>
+    <div id="s01-s16" class="clip shot" data-start="17.647" data-duration="7.641" data-track-index="7" style="z-index:7"><div class="in" id="s01-s16-in"><div class="fill"></div><div id="s01-b12" style="position:absolute;left:160px;top:300px"><div class="tx mono a" style="left:0px;top:0px;width:1600px;font-size:34px;text-align:center">YITZHAK RABIN</div></div><div id="s01-t13" class="tx serif n" style="left:160px;top:370px;width:1600px;font-size:70px;text-align:center;line-height:1.12"><span class="w" id="s01-t13-0">The </span><span class="w" id="s01-t13-1">general </span><span class="w" id="s01-t13-2">who </span><span class="w" id="s01-t13-3">won </span><span class="w" id="s01-t13-4">the </span><span class="w" id="s01-t13-5">Six </span><span class="w" id="s01-t13-6">Day </span><span class="w" id="s01-t13-7">War</span></div><div id="s01-b14" style="position:absolute;left:160px;top:600px"><div class="tx serif r" style="left:0px;top:0px;width:1600px;font-size:120px;text-align:center">GOVERNMENT DISSOLVED</div></div><div id="s01-b15" style="position:absolute;left:160px;top:770px"><div class="tx mono dim" style="left:0px;top:0px;width:1600px;font-size:30px;text-align:center">DECEMBER 1976</div></div></div></div>
+    <div id="s01-s24" class="clip shot" data-start="24.988" data-duration="9.106" data-track-index="8" style="z-index:8"><div class="in" id="s01-s24-in"><canvas class="cv" id="s01-c23" width="1440" height="810"></canvas><div class="shade" style="opacity:.75"></div><div id="s01-b17" style="position:absolute;left:96px;top:110px"><div class="tx serif c" style="left:0px;top:0px;width:1600px;font-size:132px;text-align:left">10 DEC 2026</div></div><div id="s01-b18" style="position:absolute;left:100px;top:290px"><div class="tx mono c" style="left:0px;top:0px;width:1200px;font-size:32px;text-align:left">FIFTY YEARS LATER · TO THE DAY</div></div><div id="s01-n19" class="tx serif c" style="left:96px;top:760px;width:600px;font-size:190px;text-align:left;font-variant-numeric:tabular-nums">0</div><div id="s01-b20" style="position:absolute;left:100px;top:990px"><div class="tx mono c" style="left:0px;top:0px;width:400px;font-size:34px;text-align:left">FOR</div></div><div id="s01-n21" class="tx serif r" style="left:1430px;top:760px;width:400px;font-size:190px;text-align:left;font-variant-numeric:tabular-nums">0</div><div id="s01-b22" style="position:absolute;left:1436px;top:990px"><div class="tx mono r" style="left:0px;top:0px;width:400px;font-size:34px;text-align:left">AGAINST</div></div></div></div>
+    <div id="s01-o25" class="clip" data-start="25.388" data-duration="8.406" data-track-index="9" style="position:absolute;left:0;top:0;width:1920px;height:1080px;z-index:509"><div id="s01-o25-in" style="position:absolute;left:0;top:0;width:1920px;height:1080px"><div class="hud c">Israel&#x27;s 15th prime minister</div></div></div>
+    <div id="s01-s29" class="clip shot" data-start="33.794" data-duration="6.147" data-track-index="10" style="z-index:10"><div class="in" id="s01-s29-in"><div class="fill"></div><div id="s01-t26" class="tx serif n" style="left:160px;top:170px;width:1600px;font-size:96px;text-align:center;line-height:1.12"><span class="w" id="s01-t26-0">Only </span><span class="w" id="s01-t26-1">twice </span><span class="w" id="s01-t26-2">before</span></div><div id="s01-k27" style="position:absolute;left:420px;top:400px;width:480px;height:460px;border:2px solid #e6a94e;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(10,11,14,.92));box-shadow:0 40px 90px rgba(0,0,0,.6)"><div class="tx mono a" style="left:36px;top:34px;width:408px;font-size:30px">1974</div><div class="tx serif n" style="left:36px;top:156px;width:408px;font-size:120px">RABIN</div><div class="tx mono dim" style="left:36px;top:370px;width:408px;font-size:26px">FORMER CHIEF OF STAFF</div></div><div id="s01-k28" style="position:absolute;left:1020px;top:400px;width:480px;height:460px;border:2px solid #e6a94e;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(10,11,14,.92));box-shadow:0 40px 90px rgba(0,0,0,.6)"><div class="tx mono a" style="left:36px;top:34px;width:408px;font-size:30px">1999</div><div class="tx serif n" style="left:36px;top:156px;width:408px;font-size:120px">BARAK</div><div class="tx mono dim" style="left:36px;top:370px;width:408px;font-size:26px">FORMER CHIEF OF STAFF</div></div></div></div>
+    <div id="s01-s32" class="clip shot" data-start="39.640" data-duration="2.846" data-track-index="11" style="z-index:11"><div class="in" id="s01-s32-in"><div class="fill"></div><div id="s01-n30" class="tx serif r" style="left:160px;top:230px;width:1600px;font-size:400px;text-align:center;font-variant-numeric:tabular-nums">2</div><div id="s01-b31" style="position:absolute;left:160px;top:760px"><div class="tx mono n" style="left:0px;top:0px;width:1600px;font-size:50px;text-align:center">FULL TERMS SERVED</div></div></div></div>
+    <div id="s01-s39" class="clip shot" data-start="42.186" data-duration="6.484" data-track-index="12" style="z-index:12"><div class="in" id="s01-s39-in"><div class="fill"></div><div id="s01-b33" style="position:absolute;left:150px;top:230px"><div class="tx mono a" style="left:0px;top:0px;width:700px;font-size:40px;text-align:left">1995</div></div><div id="s01-t34" class="tx serif n" style="left:150px;top:300px;width:720px;font-size:70px;text-align:left;line-height:1.12"><span class="w" id="s01-t34-0">A </span><span class="w" id="s01-t34-1">song </span><span class="w" id="s01-t34-2">sheet, </span><span class="w" id="s01-t34-3">folded </span><span class="w" id="s01-t34-4">in </span><span class="w" id="s01-t34-5">his </span><span class="w" id="s01-t34-6">pocket.</span></div><div id="s01-b35" style="position:absolute;left:1050px;top:230px"><div class="tx mono a" style="left:0px;top:0px;width:700px;font-size:40px;text-align:left">2001</div></div><div id="s01-n36" class="tx serif a" style="left:1050px;top:290px;width:720px;font-size:260px;text-align:left;font-variant-numeric:tabular-nums">0</div><div id="s01-b37" style="position:absolute;left:1060px;top:600px"><div class="tx mono n" style="left:0px;top:0px;width:700px;font-size:50px;text-align:left">MONTHS</div></div><div id="s01-m38" class="bar" style="left:958px;top:200px;width:4px;height:640px;background:#f3efe6"></div></div></div>
+    <div id="s01-s45" class="clip shot" data-start="48.370" data-duration="5.349" data-track-index="13" style="z-index:13"><div class="in" id="s01-s45-in"><div class="fill"></div><div id="s01-k40" style="position:absolute;left:170px;top:300px;width:460px;height:440px;border:2px solid #e6a94e;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(10,11,14,.92));box-shadow:0 40px 90px rgba(0,0,0,.6)"><div class="tx mono a" style="left:36px;top:34px;width:388px;font-size:30px">1974</div><div class="tx serif n" style="left:36px;top:150px;width:388px;font-size:120px">RABIN</div><div class="tx mono dim" style="left:36px;top:350px;width:388px;font-size:26px">?</div></div><div id="s01-k41" style="position:absolute;left:730px;top:300px;width:460px;height:440px;border:2px solid #e6a94e;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(10,11,14,.92));box-shadow:0 40px 90px rgba(0,0,0,.6)"><div class="tx mono a" style="left:36px;top:34px;width:388px;font-size:30px">1999</div><div class="tx serif n" style="left:36px;top:150px;width:388px;font-size:120px">BARAK</div><div class="tx mono dim" style="left:36px;top:350px;width:388px;font-size:26px">?</div></div><div id="s01-k42" style="position:absolute;left:1290px;top:300px;width:460px;height:440px;border:2px solid #56c8f5;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(10,11,14,.92));box-shadow:0 40px 90px rgba(0,0,0,.6)"><div class="tx mono c" style="left:36px;top:34px;width:388px;font-size:30px">2026</div><div class="tx serif n" style="left:36px;top:150px;width:388px;font-size:120px">EISENKOT</div><div class="tx mono dim" style="left:36px;top:350px;width:388px;font-size:26px">?</div></div><div id="s01-t43" class="tx serif n" style="left:160px;top:110px;width:1600px;font-size:60px;text-align:center;line-height:1.12"><span class="w" id="s01-t43-0">What </span><span class="w" id="s01-t43-1">happened </span><span class="w" id="s01-t43-2">to </span><span class="w" id="s01-t43-3">the </span><span class="w" id="s01-t43-4">first </span><span class="w" id="s01-t43-5">two?</span></div><div id="s01-b44" style="position:absolute;left:160px;top:830px"><div class="tx mono c" style="left:0px;top:0px;width:1600px;font-size:36px;text-align:center">AND WHAT DOES IT MEAN FOR THE THIRD?</div></div></div></div>
+    <div id="s01-fi" class="flood" style="background:#e6a94e;z-index:900;opacity:0" data-layout-ignore></div>
+  </div>
+  <script src="lib/em3d.js"></script>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s01-t1-0",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},0.250);
+      tl.fromTo("#s01-t1-1",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},0.864);
+      tl.fromTo("#s01-t1-2",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},1.479);
+      tl.fromTo("#s01-t1-3",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},2.093);
+      tl.fromTo("#s01-t1-4",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},2.708);
+      tl.fromTo("#s01-b2",{opacity:0,y:26},{opacity:1,y:0,duration:0.5,ease:"expo.out"},0.600);
+      (function(){var dr=EM3D.knesset(document.getElementById("s01-c3")),st={t:0},o=Object.assign({cam:[{"t": 0, "p": [0, 14, 26], "l": [0, 1, -2]}, {"t": 7.983166666666666, "p": [0, 8.5, 16], "l": [0, 1.2, -3]}]},{});var f=function(){dr(st.t,o.fn?Object.assign({},o,o.fn(st.t)):o);};tl.fromTo(st,{t:0},{t:7.983,duration:7.983,ease:"none",onUpdate:f},0.000);st.t=0;f();})();
+      tl.fromTo("#s01-o5-in",{opacity:0},{opacity:1,duration:0.25,ease:"power2.out"},0.600);
+      tl.to("#s01-o5-in",{opacity:0,duration:0.18,ease:"power2.in"},7.493);
+      tl.fromTo("#s01-b6",{opacity:0,y:26},{opacity:1,y:0,duration:0.5,ease:"expo.out"},7.883);
+      tl.fromTo("#s01-b7",{opacity:0,y:26},{opacity:1,y:0,duration:0.5,ease:"expo.out"},11.283);
+      tl.fromTo("#s01-s9-in",{opacity:0},{opacity:1,duration:0.3,ease:"power2.out"},7.683);
+      (function(){var dr=EM3D.runway(document.getElementById("s01-c8")),st={t:0},o=Object.assign({cam:[{"t": 0, "p": [9, 3.2, 34], "l": [0, 3, -60]}, {"t": 10.263541666666669, "p": [6, 2.0, 26], "l": [-1, 2.2, -10]}]},{fn:function(t){return {land:t/8.97,sun:t/9.96};}});var f=function(){dr(st.t,o.fn?Object.assign({},o,o.fn(st.t)):o);};tl.fromTo(st,{t:0},{t:10.264,duration:10.264,ease:"none",onUpdate:f},7.683);st.t=0;f();})();
+      tl.fromTo("#s01-o10-in",{opacity:0},{opacity:1,duration:0.25,ease:"power2.out"},7.983);
+      tl.to("#s01-o10-in",{opacity:0,duration:0.18,ease:"power2.in"},17.457);
+      tl.fromTo("#s01-o11-in",{opacity:0},{opacity:1,duration:0.25,ease:"power2.out"},8.083);
+      tl.to("#s01-o11-in",{opacity:0,duration:0.18,ease:"power2.in"},17.457);
+      tl.fromTo("#s01-b12",{opacity:0,y:26},{opacity:1,y:0,duration:0.5,ease:"expo.out"},17.847);
+      tl.fromTo("#s01-t13-0",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},18.247);
+      tl.fromTo("#s01-t13-1",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},18.547);
+      tl.fromTo("#s01-t13-2",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},18.847);
+      tl.fromTo("#s01-t13-3",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},19.147);
+      tl.fromTo("#s01-t13-4",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},19.447);
+      tl.fromTo("#s01-t13-5",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},19.747);
+      tl.fromTo("#s01-t13-6",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},20.047);
+      tl.fromTo("#s01-t13-7",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},20.347);
+      tl.fromTo("#s01-b14",{opacity:0,y:26},{opacity:1,y:0,duration:0.5,ease:"expo.out"},23.588);
+      tl.fromTo("#s01-b15",{opacity:0,y:26},{opacity:1,y:0,duration:0.5,ease:"expo.out"},23.988);
+      tl.fromTo("#s01-s16-in",{opacity:0},{opacity:1,duration:0.3,ease:"power2.out"},17.647);
+      tl.fromTo("#s01-b17",{opacity:0,y:26},{opacity:1,y:0,duration:0.5,ease:"expo.out"},25.188);
+      tl.fromTo("#s01-b18",{opacity:0,y:26},{opacity:1,y:0,duration:0.5,ease:"expo.out"},25.988);
+      (function(){var el=document.getElementById("s01-n19"),o={v:0};var f=function(){var v=o.v;el.textContent=""+Number(v.toFixed(0)).toLocaleString("en-US",{minimumFractionDigits:0,maximumFractionDigits:0})+"";};tl.fromTo(o,{v:0},{v:58,duration:2.2,ease:"power3.out",onUpdate:f},27.588);f();})();
+      tl.fromTo("#s01-b20",{opacity:0,y:26},{opacity:1,y:0,duration:0.5,ease:"expo.out"},27.988);
+      (function(){var el=document.getElementById("s01-n21"),o={v:0};var f=function(){var v=o.v;el.textContent=""+Number(v.toFixed(0)).toLocaleString("en-US",{minimumFractionDigits:0,maximumFractionDigits:0})+"";};tl.fromTo(o,{v:0},{v:50,duration:2.0,ease:"power3.out",onUpdate:f},28.188);f();})();
+      tl.fromTo("#s01-b22",{opacity:0,y:26},{opacity:1,y:0,duration:0.5,ease:"expo.out"},28.588);
+      tl.fromTo("#s01-s24-in",{opacity:0},{opacity:1,duration:0.3,ease:"power2.out"},24.988);
+      (function(){var dr=EM3D.knesset(document.getElementById("s01-c23")),st={t:0},o=Object.assign({cam:[{"t": 0, "p": [-14, 9, 14], "l": [0, 1, -2]}, {"t": 9.105708333333336, "p": [12, 7, 15], "l": [0, 1, -3]}]},{fn:function(t){var k=Math.max(0,Math.min(1,(t-2.60)/2.2));return {yes:58*k,no:50*Math.max(0,Math.min(1,(t-3.20)/2.0))};}});var f=function(){dr(st.t,o.fn?Object.assign({},o,o.fn(st.t)):o);};tl.fromTo(st,{t:0},{t:9.106,duration:9.106,ease:"none",onUpdate:f},24.988);st.t=0;f();})();
+      tl.fromTo("#s01-o25-in",{opacity:0},{opacity:1,duration:0.25,ease:"power2.out"},25.388);
+      tl.to("#s01-o25-in",{opacity:0,duration:0.18,ease:"power2.in"},33.604);
+      tl.fromTo("#s01-t26-0",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},33.894);
+      tl.fromTo("#s01-t26-1",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},34.260);
+      tl.fromTo("#s01-t26-2",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},34.627);
+      tl.fromTo("#s01-k27",{rotationY:-80,opacity:0,transformPerspective:1400},{rotationY:-6,opacity:1,duration:0.8,ease:"expo.out"},35.194);
+      tl.fromTo("#s01-k28",{rotationY:-80,opacity:0,transformPerspective:1400},{rotationY:-6,opacity:1,duration:0.8,ease:"expo.out"},35.694);
+      tl.fromTo("#s01-s29-in",{opacity:0},{opacity:1,duration:0.3,ease:"power2.out"},33.794);
+      (function(){var el=document.getElementById("s01-n30"),o={v:2};var f=function(){var v=o.v;el.textContent=""+Number(v.toFixed(0)).toLocaleString("en-US",{minimumFractionDigits:0,maximumFractionDigits:0})+"";};tl.fromTo(o,{v:2},{v:0,duration:1.2,ease:"power3.out",onUpdate:f},39.840);f();})();
+      tl.fromTo("#s01-b31",{opacity:0,y:26},{opacity:1,y:0,duration:0.5,ease:"expo.out"},40.640);
+      tl.fromTo("#s01-s32-in",{opacity:0},{opacity:1,duration:0.3,ease:"power2.out"},39.640);
+      tl.fromTo("#s01-b33",{opacity:0,y:26},{opacity:1,y:0,duration:0.5,ease:"expo.out"},42.386);
+      tl.fromTo("#s01-t34-0",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},42.586);
+      tl.fromTo("#s01-t34-1",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},42.906);
+      tl.fromTo("#s01-t34-2",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},43.227);
+      tl.fromTo("#s01-t34-3",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},43.547);
+      tl.fromTo("#s01-t34-4",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},43.867);
+      tl.fromTo("#s01-t34-5",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},44.187);
+      tl.fromTo("#s01-t34-6",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},44.508);
+      tl.fromTo("#s01-b35",{opacity:0,y:26},{opacity:1,y:0,duration:0.5,ease:"expo.out"},45.128);
+      (function(){var el=document.getElementById("s01-n36"),o={v:0};var f=function(){var v=o.v;el.textContent=""+Number(v.toFixed(0)).toLocaleString("en-US",{minimumFractionDigits:0,maximumFractionDigits:0})+"";};tl.fromTo(o,{v:0},{v:20,duration:1.4,ease:"power3.out",onUpdate:f},45.328);f();})();
+      tl.fromTo("#s01-b37",{opacity:0,y:26},{opacity:1,y:0,duration:0.5,ease:"expo.out"},45.928);
+      tl.fromTo("#s01-m38",{scaleY:0},{scaleY:1,duration:0.7,ease:"expo.out"},44.928);
+      tl.fromTo("#s01-s39-in",{opacity:0},{opacity:1,duration:0.3,ease:"power2.out"},42.186);
+      tl.fromTo("#s01-k40",{rotationY:-80,opacity:0,transformPerspective:1400},{rotationY:-6,opacity:1,duration:0.8,ease:"expo.out"},48.470);
+      tl.fromTo("#s01-k41",{rotationY:-80,opacity:0,transformPerspective:1400},{rotationY:-6,opacity:1,duration:0.8,ease:"expo.out"},48.770);
+      tl.fromTo("#s01-k42",{rotationY:-80,opacity:0,transformPerspective:1400},{rotationY:-6,opacity:1,duration:0.8,ease:"expo.out"},51.369);
+      tl.fromTo("#s01-t43-0",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},48.570);
+      tl.fromTo("#s01-t43-1",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},48.837);
+      tl.fromTo("#s01-t43-2",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},49.103);
+      tl.fromTo("#s01-t43-3",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},49.370);
+      tl.fromTo("#s01-t43-4",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},49.636);
+      tl.fromTo("#s01-t43-5",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2,ease:"power2.out"},49.903);
+      tl.fromTo("#s01-b44",{opacity:0,y:26},{opacity:1,y:0,duration:0.5,ease:"expo.out"},51.769);
+      tl.fromTo("#s01-s45-in",{opacity:0},{opacity:1,duration:0.3,ease:"power2.out"},48.370);
+      tl.set("#s01-fi",{opacity:0},53.719);
+      window.__timelines["s01"] = tl;
+    })();
+  </script>
+</template>
