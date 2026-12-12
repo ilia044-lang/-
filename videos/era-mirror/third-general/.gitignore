@@ -22,3 +22,5 @@ out/publish/*.png
 hf_sh*/lib/
 hf_sh*/assets/img
 hf_sh*/assets/audio/
+out/.*transaction*/
+out/work-*/
