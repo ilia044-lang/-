@@ -15,3 +15,5 @@ __pycache__/
 assets/audio/sfx/*.wav
 assets/audio/vo_en_old_uneven/
 out/work-*/
+assets/images/v_*.webm
+hf/assets/vid/
