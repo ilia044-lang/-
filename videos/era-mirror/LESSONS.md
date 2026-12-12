@@ -30,3 +30,4 @@ Read before every episode (video-director stage 2). Numbered rules; add new ones
 
 17. **Watch every archival clip, not just its title.** The "rabin_ch2" clip was the July 1994 speech to Congress, not 1992, and had burned-in Hebrew subtitles that a 16% crop didn't remove. Check 4–6 frames from the exact segment you use before putting a year on it.
 18. **Title over video gets a dark top gradient.** Amber text directly over bright footage can't be read (1976, 1993, 2000 in the third-general film). gen.py vid() now adds it automatically when there is text.
+19. **Shorts music bed = warm-reflective-pad.wav** (third-general/build/synth_pad.py): soft major chords, no drum, no noise, high-cut at 2.2 kHz. Ilia found the old beds (kick pulse and low drone) unpleasant on Shorts. Mix it 11 LU under the voice.

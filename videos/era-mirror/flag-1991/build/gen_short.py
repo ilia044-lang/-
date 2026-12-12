@@ -212,8 +212,8 @@ def build(key):
     with wave.open(raw, "w") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(buf.tobytes())
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af", "highpass=f=70,loudnorm=I=-15:TP=-1.5:LRA=9", "-ar", "48000", "-ac", "2", str(hf / "assets/audio/vo.wav")], check=True)
-    bed = "dark-suspense-underscore-2.wav"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "8", "-i", str(ROOT.parent / "third-general/assets/audio/sfx" / bed), "-t", f"{total:.2f}", "-af", f"loudnorm=I=-27:TP=-3,afade=t=in:d=0.4,afade=t=out:st={total - 1.5:.2f}:d=1.5", "-ar", "48000", "-ac", "2", str(hf / "assets/audio/music.wav")], check=True)
+    bed = "warm-reflective-pad.wav"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "0", "-i", str(ROOT.parent / "third-general/assets/audio/sfx" / bed), "-t", f"{total:.2f}", "-af", f"loudnorm=I=-27:TP=-3,afade=t=in:d=0.4,afade=t=out:st={total - 1.5:.2f}:d=1.5", "-ar", "48000", "-ac", "2", str(hf / "assets/audio/music.wav")], check=True)
     (hf / "index.html").write_text(f"""<!doctype html>
 <html lang="en">
   <head>
