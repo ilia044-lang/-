@@ -211,28 +211,27 @@ MON = ["", "JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT",
 # ================= COVER & CHAPTER CARDS =================
 def sc_cover(g):
     base = photo_bg("nasdaq", 0, 0, 1, dark=0.55, fy=0.35, tint=(50, 6, 6))
-    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(glow).ellipse([-200, 700, W + 200, 1600], fill=(255, 30, 20, 110))
+    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(glow).ellipse([-200, 800, W + 200, 1800], fill=(255, 30, 20, 110))
     alpha_paste(base, glow.filter(ImageFilter.GaussianBlur(140)), (0, 0))
-    ek = cutout("eisenkot", 760); rim_paste(base, ek, (-90, 1500 - ek.height), col=BLUE)
-    dc = cutout("dario", 900); rim_paste(base, dc, (W - dc.width + 200, 1530 - dc.height), col=HONEY)
-    alpha_paste(base, grad_mask(1180, 1920, 0.0, 0.97), (0, 0))
-    alpha_paste(base, grad_mask(0, 620, 0.0, 0.8, top=True), (0, 0))
-    series_badge(base, 70)
-    head3d(base, f"S&P {sg(wk('SPX'))}", W / 2, 165, -1, 1, size=170, top=(255, 130, 110), bot=(230, 40, 30), side=(90, 10, 5), depth=15)
-    head3d(base, "THIS WEEK", W / 2, 370, -1, 1, size=96, top=(255, 255, 255), bot=(200, 210, 230), side=(40, 50, 80), depth=10)
-    pill(base, "ISRAEL'S NEW PM", 40, 960, -1, 1, bg=BLUE, fg=INK, size=30, pop=False)
-    pill(base, "ANTHROPIC CEO", W - 40, 960, -1, 1, bg=HONEY, fg=INK, size=30, ha="right", pop=False)
-    # chips row
-    y = 1150
-    chip = pill_img("ANTHROPIC → NASDAQ 100", HONEY, INK, size=58)
-    paste_with_shadow(base, chip, (W / 2 - chip.width / 2, y))
-    a = pill_img(f"OIL {sg(wk('BRENT'))}", GREEN, INK, size=50).rotate(-3, expand=True, resample=Image.BICUBIC)
-    b = pill_img("WAR VOTE 213–208", RED, WHITE, size=50).rotate(2, expand=True, resample=Image.BICUBIC)
-    paste_with_shadow(base, a, (60, 1290)); paste_with_shadow(base, b, (W - 60 - b.width, 1290))
-    head3d(base, "WHAT'S NEXT?", W / 2, 1410, -1, 1, size=112, top=(255, 232, 120), bot=(255, 150, 10), side=(120, 50, 0), depth=11)
-    credit(base, "Photos: TechCrunch CC BY 2.0 · Yahav Trudler CC BY-SA 3.0", y=1580)
-    credit(base, "Nasdaq Tower: Nielsoncaetanosalmeron CC BY 4.0", y=1620)
+    ek = cutout("eisenkot", 740); rim_paste(base, ek, (-80, 1660 - ek.height), col=BLUE)
+    dc = cutout("dario", 800); rim_paste(base, dc, (W - dc.width + 190, 1700 - dc.height), col=HONEY)
+    alpha_paste(base, grad_mask(1450, 1920, 0.0, 0.97), (0, 0))
+    alpha_paste(base, grad_mask(0, 700, 0.0, 0.85, top=True), (0, 0))
+    series_badge(base, 60)
+    head3d(base, f"S&P {sg(wk('SPX'))}", W / 2, 150, -1, 1, size=165, top=(255, 130, 110), bot=(230, 40, 30), side=(90, 10, 5), depth=15)
+    head3d(base, "THIS WEEK", W / 2, 350, -1, 1, size=90, top=(255, 255, 255), bot=(200, 210, 230), side=(40, 50, 80), depth=10)
+    chip = pill_img("ANTHROPIC → NASDAQ 100", HONEY, INK, size=56)
+    paste_with_shadow(base, chip, (W / 2 - chip.width / 2, 515))
+    a = pill_img(f"OIL {sg(wk('BRENT'))}", GREEN, INK, size=46).rotate(-3, expand=True, resample=Image.BICUBIC)
+    b = pill_img("WAR VOTE 213–208", RED, WHITE, size=46).rotate(2, expand=True, resample=Image.BICUBIC)
+    paste_with_shadow(base, a, (70, 640)); paste_with_shadow(base, b, (W - 70 - b.width, 640))
+    pill(base, "ISRAEL'S NEW PM", 40, LBL_EK, -1, 1, bg=BLUE, fg=INK, size=30, pop=False)
+    pill(base, "ANTHROPIC CEO", W - 40, LBL_DA, -1, 1, bg=HONEY, fg=INK, size=30, ha="right", pop=False)
+    head3d(base, "WHAT'S NEXT?", W / 2, 1610, -1, 1, size=112, top=(255, 232, 120), bot=(255, 150, 10), side=(120, 50, 0), depth=11)
+    credit(base, "Photos: TechCrunch CC BY 2.0 · Yahav Trudler CC BY-SA 3.0", y=1790)
+    credit(base, "Nasdaq Tower: Nielsoncaetanosalmeron CC BY 4.0", y=1830)
     return base
+LBL_EK, LBL_DA = 1250, 1460
 
 def chap_card(k):
     if ("chap", k) in _c: return _c[("chap", k)]
@@ -278,7 +277,7 @@ def chap_card(k):
     else:          # next two weeks
         base = photo_bg("eccles", 0, 0, 1, dark=0.6, fy=0.5, tint=(30, 18, 4))
         wc = cutout("warsh", 900, fade=0); alpha_paste(base, grad_mask(1300, 1920, 0.0, 0.9), (0, 0))
-        rim_paste(base, wc, (W - wc.width + 120, 1520 - wc.height))
+        rim_paste(base, wc, (W - wc.width + 200, 1520 - wc.height))
         alpha_paste(base, grad_mask(1250, 1920, 0.0, 0.95), (0, 0))
         series_badge(base, 70)
         head3d(base, "NEXT", W / 2, 190, -1, 1, size=170, top=(255, 232, 120), bot=(255, 150, 10), side=(120, 50, 0), depth=15)
