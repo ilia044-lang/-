@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC, OUT = ROOT / "assets/images", ROOT / "hf/assets/img"
 OUT.mkdir(parents=True, exist_ok=True)
 MODERN = ("eisenkot", "knesset_hall")
-WARM = ("oslo", "jordan", "nobel", "rabin_couple", "knesset_oslo", "likud", "barak", "rabin_1995", "f15")
+WARM = ("oslo", "jordan", "nobel", "rabin_couple", "knesset_oslo", "likud", "barak", "rabin_1995", "rabin_92", "f15")
 DOCS = ("doc_",)
 for p in sorted(SRC.iterdir()):
     if p.suffix.lower() not in (".jpg", ".png", ".gif"): continue

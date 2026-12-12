@@ -198,7 +198,9 @@ class Scene:
                   f'data-media-start="{media_start:.2f}" data-playback-rate="{rate}" data-track-index="{self.z + 100}"')
         if mode == "full":
             inner = (f'<video id="{vid_id}" {common} style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover;{filt}"></video>'
-                     f'<div class="flood" style="background:{tint}"></div><div class="shade" style="opacity:.7"></div>{cr}{extra}')
+                     f'<div class="flood" style="background:{tint}"></div><div class="shade" style="opacity:.7"></div>'
+                     + ('<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,12,.82) 0%,rgba(8,9,12,.45) 24%,rgba(8,9,12,0) 42%)"></div>' if extra else '')
+                     + f'{cr}{extra}')
             sid = self.clip(t0, t1, inner)
             self.js.append(f'tl.fromTo("#{vid_id}",{{scale:{push[0]}}},{{scale:{push[1]},duration:{r2(t1 - t0 + 0.3)},ease:"none"}},{r2(t0)});')
         else:

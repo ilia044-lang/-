@@ -254,7 +254,9 @@ def s07(sc):
 def s08(sc):
     l, e, end = sc.l, sc.e, sc.end
     ex = stamp(sc, "1992", l(1) + 0.2, 110, 150, "a", 150)
-    sc.vid(l(1), end(2), "rabin_ch2.mp4", media_start=26, era="a", extra=ex, credit="Israeli News Company (Channel 2) · CC BY-SA 3.0")
+    sc.plate(l(1), end(1), "rabin_92a", side="right", era="a", extra=ex, name="RABIN CASTS HIS VOTE", sub="Election day, 23 June 1992")
+    ex = sc.block(sc.label("THE SOLDIER OF 1967", 0, 0, 30, "mono a", 900), l(2) + 0.3, 116, 300)
+    sc.plate(l(2), end(2), "rabin_92b", side="right", era="a", extra=ex, name="YITZHAK RABIN", sub="23 June 1992")
     ex = stamp(sc, "13 SEP 1993", l(3) + 0.2, 110, 120, "a", 110)
     ex += sc.block(sc.label("THE WHITE HOUSE · THE OSLO ACCORDS", 0, 0, 30, "mono a", 1200), l(3) + 0.9, 116, 270)
     mid = (l(3) + end(3)) / 2

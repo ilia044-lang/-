@@ -1,0 +1,8 @@
+out/flag_raw.mp4
+out/work-*/
+out/.*transaction*/
+*.log
+hf/lib/
+hf/assets/audio/
+raw/
+out/*.png
