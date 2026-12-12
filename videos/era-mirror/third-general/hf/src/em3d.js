@@ -302,7 +302,8 @@ function knesset(canvas) {
   let n = 0;
   rows.forEach((cnt, ri) => {
     const R = 6 + ri * 1.25, y = 0.35 + ri * 0.42;
-    scene.add(Object.assign(new THREE.Mesh(new THREE.TorusGeometry(R + 0.45, 0.2, 6, 64, Math.PI * 1.2), mat(0x1c2027)), { rotation: new THREE.Euler(-Math.PI / 2, 0, Math.PI * -0.1) , position: new THREE.Vector3(0, y - 0.25, 0)}));
+    const rail = new THREE.Mesh(new THREE.TorusGeometry(R + 0.45, 0.2, 6, 64, Math.PI * 1.2), mat(0x1c2027));
+    rail.rotation.set(-Math.PI / 2, 0, Math.PI * -0.1); rail.position.set(0, y - 0.25, 0); scene.add(rail);
     for (let i = 0; i < cnt && n < 120; i++, n++) {
       const a = Math.PI * -0.1 + (Math.PI * 1.2) * (i + 0.5) / cnt;
       const m = new THREE.MeshStandardMaterial({ color: 0x2a2f38, emissive: 0x000000, roughness: 0.6 });
@@ -375,7 +376,7 @@ function runway(canvas) {
     sunL.intensity = lerp(2.2, 0.6, s);
     jets.forEach((j, i) => {
       const p = clamp01((o.land != null ? o.land : t / 12) - i * 0.18);
-      const z = lerp(-190, 20 - i * 26, easeOut(p)), y = lerp(14, 1.15, ease(Math.min(1, p * 1.4)));
+      const z = lerp(-190, -6 - i * 24, easeOut(p)), y = lerp(14, 1.15, ease(Math.min(1, p * 1.4)));
       j.position.set(i % 2 ? 2.2 : -2.2, y, z); j.rotation.x = lerp(-0.08, 0.06, p);
     });
     for (const l of lights) l.material.opacity = 0.6 + 0.4 * s;
