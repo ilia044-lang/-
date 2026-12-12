@@ -18,3 +18,4 @@ out/work-*/
 assets/images/v_*.webm
 hf/assets/vid/
 out/qa_full/
+out/publish/*.png
