@@ -14,13 +14,14 @@ LOGOS = os.path.join(HERE, "..", "week", "logos"); IMG = os.path.join(HERE, ".."
 
 # ---------------- timeline ----------------
 LEAD = 0.15; TURN = 5
-HARD = {1, 2, 3}                       # hard cut + low hit (hook montage)
+TIGHT = {1, 2, 3}                      # hook montage: tighter cut timing
+HARD = set()                           # no hard cuts / white flashes (Ilia: jumps between screens are annoying)
 def build_cuts():
     cuts = [0.0]; starts = []
     for i, ln in enumerate(TL["lines"]):
         s = cuts[-1] + (0.3 if i == 0 else LEAD); starts.append(s); e = s + ln["dur"]
-        pad = 1.1 if i == TURN - 1 else (0.12 if i + 1 in HARD else 0.3)
-        grid = 0.25 if i + 1 in HARD else 0.5
+        pad = 1.1 if i == TURN - 1 else (0.12 if i + 1 in TIGHT else 0.3)
+        grid = 0.25 if i + 1 in TIGHT else 0.5
         cuts.append(math.ceil((e + pad) / grid) * grid)
     cuts[-1] += 1.0
     return cuts, starts
@@ -349,10 +350,9 @@ def render_scene(k):
     os.makedirs(os.path.join(HERE, "scenes"), exist_ok=True)
     out = os.path.join(HERE, "scenes", f"s{k:02d}.mp4"); f0 = round(CUTS[k] * FPS); f1 = round(CUTS[k + 1] * FPS)
     wr = Writer(out)
-    dz = 0.0 if (k in HARD or k == 0 or k == TURN) else (0.25 if k == 4 else 0.45)
+    dz = 0.0 if k == 0 else (0.3 if k == 4 else (0.45 if k in TIGHT else 0.55))
     for f in range(f0, f1):
         g = f / FPS; cur = SCENES[k](g)
-        if k in HARD or k == TURN: cur = flash(cur, g, CUTS[k], 0.07)
         p = (g - CUTS[k]) / dz if dz else 1
         if p < 1: cur = Image.blend(SCENES[k - 1](g).convert("RGB"), cur.convert("RGB"), eio(p))
         if k == 0 and g < 0.25: cur = Image.blend(Image.new("RGB", (W, H), (0, 0, 0)), cur.convert("RGB"), g / 0.25)
