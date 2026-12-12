@@ -1,0 +1,293 @@
+{
+ "lines": [
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/week/vo/line0.wav",
+   "dur": 11.989333333333333,
+   "text": "The S and P just lost three point two percent in a week. Its second big drop in three weeks. Oil crashed 7 percent. And Anthropic is joining the Nasdaq 100. Here's your week, and what's next.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 3.5712907801418434,
+     "cap": "S&P {\u22123.2%} | THIS WEEK"
+    },
+    {
+     "a": 3.5712907801418434,
+     "b": 5.803347517730496,
+     "cap": "2ND BIG DROP | IN {3 WEEKS}"
+    },
+    {
+     "a": 5.803347517730496,
+     "b": 9.82104964539007,
+     "cap": "ANTHROPIC | JOINS {NASDAQ 100}"
+    },
+    {
+     "a": 9.82104964539007,
+     "b": 11.989333333333333,
+     "cap": "YOUR WEEK + {WHAT'S NEXT}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/week/vo/line1.wav",
+   "dur": 13.269333333333334,
+   "text": "Scoreboard. The Dow fell three point five percent. Small caps, four point six. The Nasdaq 100, two point two. The VIX ended at 23, and bitcoin was the odd one out, up three point five percent.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 0.7682245614035088,
+     "cap": "THE {SCOREBOARD}"
+    },
+    {
+     "a": 0.7682245614035088,
+     "b": 7.542568421052632,
+     "cap": "SMALL CAPS | {\u22124.6%}"
+    },
+    {
+     "a": 7.542568421052632,
+     "b": 13.269333333333334,
+     "cap": "BITCOIN | {+3.5%}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/week/vo/line2.wav",
+   "dur": 13.546666666666667,
+   "text": "How it happened. Wednesday: the Fed hiked again, and penciled in two more. Thursday: sticky inflation, and a paused AI data center. The Dow lost almost sixteen hundred points. Friday: chips bounced, but the Dow still slipped.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 0.9763363363363363,
+     "cap": "HOW IT {HAPPENED}"
+    },
+    {
+     "a": 0.9763363363363363,
+     "b": 4.454534534534535,
+     "cap": "WED: FED {HIKES}"
+    },
+    {
+     "a": 4.454534534534535,
+     "b": 10.556636636636638,
+     "cap": "THU: DOW {\u22121,587}"
+    },
+    {
+     "a": 10.556636636636638,
+     "b": 13.546666666666667,
+     "cap": "FRI: CHIPS {BOUNCE}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/week/vo/line3.wav",
+   "dur": 10.133333333333333,
+   "text": "The giants split. Broadcom jumped 10 point six percent after earnings, and Meta almost ten. But Nvidia lost 8, Alphabet almost 6, and Tesla 15 percent.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 1.156152125279642,
+     "cap": "THE GIANTS {SPLIT}"
+    },
+    {
+     "a": 1.156152125279642,
+     "b": 6.120805369127517,
+     "cap": "BROADCOM {+10.6%} | META {+9.9%}"
+    },
+    {
+     "a": 6.120805369127517,
+     "b": 10.133333333333333,
+     "cap": "TESLA | {\u221215.0%}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/week/vo/line4.wav",
+   "dur": 7.445333333333333,
+   "text": "Almost every sector fell. Energy was worst, down six point five percent. Only communication services rose.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 1.7897435897435898,
+     "cap": "ALMOST {EVERYTHING} | FELL"
+    },
+    {
+     "a": 1.7897435897435898,
+     "b": 5.082871794871795,
+     "cap": "ENERGY | {\u22126.5%}"
+    },
+    {
+     "a": 5.082871794871795,
+     "b": 7.445333333333333,
+     "cap": "ONLY ONE | SECTOR {UP}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/week/vo/line5.wav",
+   "dur": 20.714666666666666,
+   "text": "Now, the big story: geopolitics. On Thursday, the House voted, by just five votes, to pull US forces out of the Iran war unless Congress approves. It still needs the Senate. The same day, Israel got a new prime minister: Gadi Eisenkot replaced Benjamin Netanyahu. Oil read it as de-escalation. Brent fell seven point five percent this week.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 1.966971315529179,
+     "cap": "THE BIG STORY: | {GEOPOLITICS}"
+    },
+    {
+     "a": 1.966971315529179,
+     "b": 10.572470820969336,
+     "cap": "HOUSE VOTE | {213\u2013208}"
+    },
+    {
+     "a": 10.572470820969336,
+     "b": 16.043109792284866,
+     "cap": "ISRAEL: | NEW PM {EISENKOT}"
+    },
+    {
+     "a": 16.043109792284866,
+     "b": 20.714666666666666,
+     "cap": "BRENT OIL | {\u22127.5%}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/week/vo/line6.wav",
+   "dur": 7.1466666666666665,
+   "text": "The Fed hiked to four, to four and a quarter percent. But the ten-year yield actually fell, to four point eight eight percent.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 3.0301866666666664,
+     "cap": "FED: {4.00\u20134.25%}"
+    },
+    {
+     "a": 3.0301866666666664,
+     "b": 7.1466666666666665,
+     "cap": "10-YEAR | {4.88%}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/week/vo/line7.wav",
+   "dur": 20.672,
+   "text": "Next: the Q Q Q shake-up. On December twenty-first, five companies join the Nasdaq 100: Anthropic, General Motors, Hilton, Kimberly-Clark and Medline. Five are out: CoreWeave, Alnylam, DexCom, Microchip and Old Dominion. Index funds must buy the new names and sell the old ones, so expect huge volume on December eighteenth.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 1.6099688473520248,
+     "cap": "THE {QQQ} | SHAKE-UP"
+    },
+    {
+     "a": 1.6099688473520248,
+     "b": 9.595414330218068,
+     "cap": "5 {IN} | DEC 21"
+    },
+    {
+     "a": 9.595414330218068,
+     "b": 14.038928348909657,
+     "cap": "5 {OUT}"
+    },
+    {
+     "a": 14.038928348909657,
+     "b": 20.672,
+     "cap": "HUGE VOLUME | {FRI DEC 18}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/week/vo/line8.wav",
+   "dur": 15.893333333333333,
+   "text": "The next two weeks are packed. Monday: Oracle earnings. Tuesday: producer prices. Wednesday: retail sales. Thursday is the big one: the Bank of England, the ECB and the Bank of Japan all decide. All three are expected to hike. Then Micron and Nike report.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 1.8920634920634918,
+     "cap": "NEXT {2 WEEKS}"
+    },
+    {
+     "a": 1.8920634920634918,
+     "b": 6.622222222222222,
+     "cap": "ORACLE \u00b7 PPI | {RETAIL SALES}"
+    },
+    {
+     "a": 6.622222222222222,
+     "b": 14.127407407407405,
+     "cap": "3 CENTRAL BANKS | {HIKE?}"
+    },
+    {
+     "a": 14.127407407407405,
+     "b": 15.893333333333333,
+     "cap": "MICRON \u00b7 NIKE | {EARNINGS}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/week/vo/line9.wav",
+   "dur": 14.250666666666667,
+   "text": "Friday the eighteenth: quad witching, the biggest options expiry of the quarter, plus the rebalance. On the twenty-third: the Fed's favorite inflation gauge, PCE, and GDP. Christmas Eve is a half day, and the Santa window opens.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 6.305604719764013,
+     "cap": "DEC 18 | QUAD {WITCHING}"
+    },
+    {
+     "a": 6.305604719764013,
+     "b": 10.71952802359882,
+     "cap": "DEC 23 | {PCE} + GDP"
+    },
+    {
+     "a": 10.71952802359882,
+     "b": 14.250666666666667,
+     "cap": "DEC 24 | {SANTA} WINDOW"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/week/vo/line10.wav",
+   "dur": 16.72533333333333,
+   "text": "So, what now? The S and P closed at seven thousand sixty-six, just above the correction line. Hold it, and a Santa rally is in play: that window was up in seventy-six percent of years since 1950. Lose it, and the November low near sixty-nine hundred is next.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 0.8526640522875816,
+     "cap": "SO, | WHAT {NOW}?"
+    },
+    {
+     "a": 0.8526640522875816,
+     "b": 6.034237908496731,
+     "cap": "CORRECTION LINE | {7,037}"
+    },
+    {
+     "a": 6.034237908496731,
+     "b": 12.658781699346404,
+     "cap": "SANTA WINDOW | {76%} UP"
+    },
+    {
+     "a": 12.658781699346404,
+     "b": 16.72533333333333,
+     "cap": "NOV LOW | {6,910}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/week/vo/line11.wav",
+   "dur": 11.882666666666667,
+   "text": "My take: cheaper oil could save December, but I want the VIX back under twenty first. Crash, or Santa rally? Tell me in the comments. Not financial advice. Follow for next week's brief.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 5.519271402550092,
+     "cap": "MY TAKE: | VIX {< 20}"
+    },
+    {
+     "a": 5.519271402550092,
+     "b": 8.571103825136612,
+     "cap": "CRASH OR | {SANTA RALLY}?"
+    },
+    {
+     "a": 8.571103825136612,
+     "b": 11.882666666666667,
+     "cap": "NOT ADVICE | {FOLLOW}"
+    }
+   ]
+  }
+ ]
+}
