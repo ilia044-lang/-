@@ -6,8 +6,9 @@ from PIL import Image, ImageOps, ImageFilter, ImageEnhance
 ROOT = Path(__file__).resolve().parent.parent
 SRC, OUT = ROOT / "assets/images", ROOT / "hf/assets/img"
 OUT.mkdir(parents=True, exist_ok=True)
-MODERN = ("huang", "nvidia", "granholm", "rubio", "airforceone", "ccp", "capitol", "doe_")
-DOCS = ("aec_doc", "strauss_memo", "doe_")
+MODERN = ("eisenkot", "knesset_hall")
+WARM = ("oslo", "jordan", "nobel", "rabin_couple", "knesset_oslo", "likud", "barak", "rabin_1995", "f15")
+DOCS = ("doc_",)
 for p in sorted(SRC.iterdir()):
     if p.suffix.lower() not in (".jpg", ".png", ".gif"): continue
     slug = p.stem
@@ -23,6 +24,11 @@ for p in sorted(SRC.iterdir()):
         g = ImageEnhance.Color(im).enhance(0.72)
         g = ImageEnhance.Contrast(g).enhance(1.06)
         r, gg, b = g.split(); b = b.point(lambda v: min(255, int(v * 1.05 + 4))); r = r.point(lambda v: int(v * 0.97))
+        g = Image.merge("RGB", (r, gg, b))
+    elif slug.startswith(WARM):
+        g = ImageEnhance.Color(im).enhance(0.8)
+        g = ImageEnhance.Contrast(g).enhance(1.05)
+        r, gg, b = g.split(); r = r.point(lambda v: min(255, int(v * 1.04 + 3))); b = b.point(lambda v: int(v * 0.93))
         g = Image.merge("RGB", (r, gg, b))
     else:
         gr = ImageOps.autocontrast(ImageOps.grayscale(im), cutoff=0.5)
