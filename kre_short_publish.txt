@@ -12,6 +12,7 @@ Data as of the Dec 11, 2026 close.
 Sources: Yahoo Finance daily closes; TheStreet (Dec 10, 2026).
 Voice: AI narration. Script and graphics made with AI assistance (Claude).
 Music: soundza.com (AI-generated track).
+Photos (Flickr / Wikimedia Commons): KeyBank towers by jikatu (CC BY-SA 2.0); Regions Bank branch by CapCase (CC BY 2.0); KeyBank branch by D Coetzee (CC0); NYSE facade by Jeffrey Zeldman (CC BY 2.0); Wall Street by Ajay Suresh (CC BY 4.0).
 
 Not financial advice. Educational only.
 
