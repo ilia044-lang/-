@@ -1,0 +1,8 @@
+research/raw/*.html
+research/raw/star/
+assets/images/v_*.webm
+hf/assets/vid/
+out/*.mp4
+out/work-*/
+out/.*transaction*/
+*.log
