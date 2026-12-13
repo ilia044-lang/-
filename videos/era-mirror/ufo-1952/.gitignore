@@ -6,3 +6,4 @@ out/*.mp4
 out/work-*/
 out/.*transaction*/
 *.log
+hf/assets/audio/
