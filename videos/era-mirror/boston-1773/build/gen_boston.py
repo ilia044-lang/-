@@ -50,6 +50,7 @@ def etched(slug, cx, cy, zoom=1.0, op=0.20):
             f'<div style="position:absolute;inset:0;opacity:{op};mix-blend-mode:multiply">{place(slug, cx, cy, zoom, "filter:grayscale(1) contrast(1.15)")}</div>')
 def shot(t0, t1, inner, move=None, cut=True, band=True):
     """move = (from_scale, to_scale, dx_from, dx_to, delay) on the image layer; hard cut in, held under the next shot."""
+    t0, t1 = round(t0 * 30) / 30, round(t1 * 30) / 30
     z[0] += 1; sid = f"sh{z[0]}"
     h.append(f'<div class="clip" id="{sid}" data-start="{r(t0)}" data-duration="{r(t1 - t0 + 0.04)}" data-track-index="{z[0]}" style="position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;z-index:{z[0]}"><div id="{sid}-img" style="position:absolute;left:0;top:0;width:1080px;height:1920px">{inner[0]}</div>{BAND if band else ""}{inner[1]}</div>')
     if not band: PARCH_SPANS.append((t0, t1))
@@ -175,9 +176,14 @@ for i in range(2, len(lines) + 1):
     for k, c in enumerate(cs): cues.append([b[k], b[k + 1], c])
 for k in range(len(cues) - 1):  # hold each caption until the next one, unless the gap is the silence or longer
     if cues[k + 1][0] - cues[k][1] < 0.5: cues[k][1] = cues[k + 1][0]
-for a, b_, c in cues:
-    a, b_ = fr(a), fr(b_); z[0] += 1
-    onp = any(x <= (a + b_) / 2 < y for x, y in PARCH_SPANS)
+edges = sorted({fr(x) for sp in PARCH_SPANS for x in sp})
+pieces = []
+for a, b_, c in cues:  # a caption that runs across a parchment/print cut changes colour exactly on that cut
+    a, b_ = fr(a), fr(b_); cuts = [a] + [e for e in edges if a < e < b_] + [b_]
+    pieces += [(cuts[k], cuts[k + 1], c) for k in range(len(cuts) - 1)]
+for a, b_, c in pieces:
+    z[0] += 1
+    onp = any(fr(x) <= (a + b_) / 2 < fr(y) for x, y in PARCH_SPANS)
     col, sh = ("#1f1a14", "none") if onp else (PARCH, "0 3px 18px rgba(0,0,0,.95),0 0 4px rgba(0,0,0,.9)")
     h.append(f'<div class="clip" data-start="{r(a)}" data-duration="{r(b_ - a)}" data-track-index="{z[0]}" style="position:absolute;left:90px;top:1180px;width:840px;z-index:900;font-family:\'IBM Plex Sans\';font-weight:600;font-size:54px;line-height:1.18;color:{col};text-shadow:{sh}">{amber(c)}</div>')
 json.dump([[round(a, 3), round(b_, 3), c] for a, b_, c in cues], open(ROOT / "build/captions.json", "w"), indent=0)
