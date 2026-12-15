@@ -9,3 +9,10 @@ out/.*transaction*/
 hf/assets/audio/
 hf_u*/lib/
 hf_u*/assets/
+research/raw/dvids/*.mp4
+research/raw/dvids/*.wav
+research/raw/dvids/bites/
+research/raw/ia/*.mp4
+research/raw/ia/*.ogv
+research/reference-frames/
+research/raw/dvids/*.html
