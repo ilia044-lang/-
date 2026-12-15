@@ -1,0 +1,44 @@
+MARKET MIND · "6 LINES TO WATCH" SHORT · v2 · DATA AS OF THE DEC 15, 2026 CLOSE
+Planned post: Wed Dec 16, 15:00 Israel time (08:00 ET, before the US open)
+Cover (frame 1): "QQQ CRACKED" / "SPY NEXT?"  (mode B: QQQ closed under its floor, SPY did not)
+
+TITLE OPTIONS (cover says QQQ CRACKED / SPY NEXT?, so the titles add the number or the rate)
+1. SPY Is 0.3% From Its Line After QQQ Broke         (46)  <- recommended
+2. 10-Year Yield at 4.84%: The 6 Lines That Matter Now  (51)  <- the rates title
+3. 6 Lines to Watch: SPY, QQQ, Bitcoin, Oil, Gold, Rates (53)
+
+DESCRIPTION:
+QQQ held $631.7 three days in a row. On Dec 15 it closed below it. SPY is now 0.3% above its own line. Here are 6 lines to watch: SPY, QQQ, Bitcoin, WTI oil, gold and the 10-year yield, plus what rates have to do with each one.
+
+Rates: the Fed raised its target range to 4.00%–4.25% on Dec 9. The 10-year yield closed at 4.84%, down from 5.08% on Dec 3, with lower highs since October (5.36% → 5.17% → 5.10%). Line to watch: back above 5.10%.
+SPY (S&P 500): closed $688.57, its lowest close since April 13. Stocks fell even as yields dropped, so this is not just about rates. Support: $686.75 (Nov 20 low). A daily close below it is the warning.
+QQQ (Nasdaq 100): lows of $631.66, $631.68 and $631.74 on Dec 10, 11 and 14, with lower highs since Dec 3. On Dec 15 it closed at $626.53, below that floor. Next real support: $606.23 (Nov 20 low).
+Bitcoin: down 10.3% since the Dec 9 close, the day the Fed hiked. No clean pattern. Line to watch: $40,864 (Dec 5 low).
+WTI oil: fell 5.8% on Dec 11 on supply and peace-talk headlines, not rates. Closed $75.92 on Dec 15, its lowest close since August. Line to watch: $74.24 (Aug 5 low).
+Gold: slipped even with yields falling, but higher lows since Nov 25. Line to watch: $3,425 (Nov 25 low).
+
+These are lines to watch, not predictions.
+
+Data as of the Dec 15, 2026 close.
+Sources: Yahoo Finance daily OHLC (SPY, QQQ, BTC-USD, CL=F front-month WTI futures, GC=F gold futures, ^TNX 10-year yield); FRED (DGS10, DFEDTARU). Headlines shown: Federal Reserve (Dec 9, 2026 decision); CoinStats (Dec 11, 2026); Gulf News (Dec 2026).
+Voice: AI narration. Script and graphics made with AI assistance (Claude).
+Music: soundza.com (AI-generated track).
+Photos: Wall Street by Ajay Suresh (CC BY 4.0); Federal Reserve Eccles Building (public domain); NYSE by Jeffrey Zeldman (CC BY 2.0); Nasdaq Tower by Nielsoncaetanosalmeron (CC BY 4.0); Bitcoin by digicloudmedia (CC BY 2.0); Pumpjack, Spindletop by Roy Luck (CC BY 2.0); Gold bars by digitalmoneyworld (CC BY 2.0).
+
+Subscribe to Market Mind for a weekly market breakdown.
+
+Not financial advice. Educational only.
+
+#shorts #stockmarket #QQQ #SPY #bitcoin #interestrates #gold
+
+PINNED COMMENT:
+QQQ already closed under its line. Which one goes next: SPY 686, BTC 40,864, oil 74, gold 3,425, or the 10-year back above 5.10%? 👇
+
+LEVEL NOTES (all daily bars from Yahoo Finance; 10Y cross-checked with FRED DGS10)
+- 10Y (^TNX): Dec 15 close 4.839%. Dec 3 close 5.076%. Lower highs: Oct 7 5.364, Nov 13 5.174, Dec 3 5.097. Line 5.10% = just above the Dec 3 high. Fed funds upper bound 4.25% (FRED DFEDTARU) after the Dec 9 hike.
+- SPY: Dec 15 close $688.57 (low $688.45) = +0.27% above $686.75 (Nov 20 low). Band top $695.45 = Nov 25 low, already lost. Lowest close since Apr 13 ($686.10). Dec 3 close to Dec 15: -6.8%.
+- QQQ: floor $631.7 = lows $631.66 (Dec 10), $631.68 (Dec 11), $631.74 (Dec 14). Dec 15 close $626.53, low $626.34 = closed below. Next support $606.23 (Nov 20 low), band top $607.74 (Nov 25 low).
+- BTC: Dec 9 close $50,420 -> Dec 15 close $45,239 = -10.3%. Line $40,863.93 = Dec 5 intraday low. Dec 15 low $43,655.
+- WTI (CL=F): Dec 15 close $75.92, lowest close since Aug 5 ($75.22). Dec 15 low $75.58 dipped under the Dec 11 low ($75.68). Line $74.24 = Aug 5 low.
+- Gold (GC=F): Dec 15 close $3,728.0. Dec 7 close $3,784.8 -> -1.5%. Higher lows: Nov 25 $3,425.2, Dec 2 $3,594.8, Dec 11 $3,662.3, Dec 15 $3,673.3. Line $3,425.2.
+- BEFORE POSTING ON WED: if SPY closes below $686.75 on Dec 16 before you post, the cover and hook are out of date (mode A). Tell me and I re-render with the "SPY BROKE / CRASH NEXT?" cover. Posting at 15:00 Israel is before the Dec 16 open, so the Dec 15 close is the latest data.
