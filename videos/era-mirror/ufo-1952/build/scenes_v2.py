@@ -1,0 +1,331 @@
+"""Shot lists for the UFO 1952 re-edit (brief v2, videos/era-mirror/ufo-1952/re-edit-brief.md).
+Built on the Scene API in gen_v2.py: sc.l(i) start of line i, sc.e(i) end of line i, sc.end(i) start of the next line.
+Hard cuts by default. Every reconstruction is labelled. Real archive only: PD/CC0 films, NARA and CIA documents."""
+import html, json, math
+import wave as wavmod
+from pathlib import Path
+from PIL import Image
+esc = html.escape
+ROOT = Path(__file__).resolve().parent.parent
+HF = ROOT / "hf_v2"
+AMBER, CREAM, STEEL, NIGHT, RED = "#e6a94e", "#f3efe6", "#8FB3D9", "#0B0F14", "#ff4b3a"
+CLIPCRED = {l.split("\t")[0]: l.rstrip("\n").split("\t")[4] for l in open(ROOT / "build/clips_v2.tsv")}
+_sz = {}
+def size(fn):
+    if fn not in _sz: _sz[fn] = Image.open(HF / "assets/img" / fn).size
+    return _sz[fn]
+def r(x): return f"{x:.3f}"
+
+# ---------------------------------------------------------------- primitives
+def still(sc, t0, t1, fn, cx=0.5, cy=0.5, zoom=1.0, push=(1.0, 1.04), dx=(0, 0), cred=None, tint="rgba(230,169,78,.08)", extra="", filt="grayscale(1) contrast(1.08)"):
+    """T1 archive still, full frame, one slow push (never push + parallax)."""
+    W, H = size(fn); s = max(1920 / W, 1080 / H) * zoom; w, h = W * s, H * s
+    left = min(0, max(1920 - w, 960 - cx * w)); top = min(0, max(1080 - h, 540 - cy * h))
+    iid = sc.uid("i")
+    cr = f'<div class="cred">{esc(cred)}</div>' if cred else ""
+    inner = (f'<div id="{iid}" style="position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:{(960 - left) / w * 100:.1f}% {(540 - top) / h * 100:.1f}%">'
+             f'<img src="assets/img/{fn}" style="position:absolute;left:{left:.0f}px;top:{top:.0f}px;width:{w:.0f}px;height:{h:.0f}px;filter:{filt}"></div>'
+             f'<div class="flood" style="background:{tint}"></div><div class="shade" style="opacity:.55"></div>{cr}{extra}')
+    sid = sc.clip(t0, t1, inner)
+    sc.js.append(f'tl.fromTo("#{iid}",{{scale:{push[0]},x:{dx[0]}}},{{scale:{push[1]},x:{dx[1]},duration:{r(t1 - t0 + 0.15)},ease:"sine.inOut"}},{r(t0)});')
+    return sid
+
+def film(sc, t0, t1, name, ms=0.0, push=(1.0, 1.04), era="a", extra=""):
+    """T5 archive film at native speed (no ramps), with its credit."""
+    return sc.vid(t0, t1, f"{name}.mp4", media_start=ms, era=era, credit=CLIPCRED.get(name), push=push, extra=extra)
+
+def card(sc, t0, t1, text, size=124, sub=None, color=CREAM, font="'Playfair Display',serif", weight=700):
+    """Type card on black: kept for the five biggest lines only."""
+    cid = sc.uid("k")
+    sb = f'<div class="tx mono" style="left:160px;top:640px;width:1600px;text-align:center;font-size:26px;color:rgba(243,239,230,.6)">{esc(sub)}</div>' if sub else ""
+    inner = (f'<div style="position:absolute;inset:0;background:#050505"></div>'
+             f'<div id="{cid}" class="tx" style="left:160px;top:{540 - size * 0.62:.0f}px;width:1600px;text-align:center;font-family:{font};font-weight:{weight};font-size:{size}px;color:{color}">{esc(text)}</div>{sb}')
+    sid = sc.clip(t0, t1, inner)
+    sc.js.append(f'tl.fromTo("#{cid}",{{opacity:0,y:8}},{{opacity:1,y:0,duration:0.45,ease:"power2.out"}},{r(t0 + 0.12)});')
+    return sid
+
+def typecard(sc, t0, t1, text, size=64, color=AMBER):
+    """Courier type-on card (time stamps)."""
+    cid = sc.uid("k")
+    inner = (f'<div style="position:absolute;inset:0;background:#050505"></div>'
+             f'<div id="{cid}" class="tx" style="left:160px;top:{540 - size * 0.6:.0f}px;width:1600px;text-align:center;font-family:\'Courier Prime\',monospace;font-weight:700;font-size:{size}px;color:{color};white-space:pre"></div>')
+    sid = sc.clip(t0, t1, inner)
+    sc.js.append(f'(function(){{var el=document.getElementById("{cid}"),s={json.dumps(text)},o={{n:0}};tl.fromTo(o,{{n:0}},{{n:s.length,duration:{min(1.6, len(text) / 18):.2f},ease:"none",onUpdate:function(){{el.textContent=s.slice(0,Math.round(o.n));}}}},{r(t0 + 0.1)});}})();')
+    return sid
+
+def lower(sc, t0, t1, l1, l2=None, era=AMBER):
+    """Lower-third: speaker, date, source."""
+    sub = f'<div style="font-size:22px;letter-spacing:.06em;color:rgba(243,239,230,.75);font-weight:400;text-transform:none;margin-top:6px">{esc(l2)}</div>' if l2 else ""
+    sc.over(t0, t1, f'<div class="tx mono" style="left:96px;top:{870 if l2 else 900}px;width:1300px;font-size:28px;color:{CREAM};padding:12px 18px 12px 22px;border-left:6px solid {era};background:rgba(8,9,12,.72);width:auto;display:inline-block">{esc(l1)}{sub}</div>')
+
+def wave(sc, t0, t1, wav, y=760, h=150, x=260, w=1400, color=AMBER, label=None, bg=None, full=False):
+    """Code-built waveform of a real 1952 recording (1950s meter style), drawn on in sync with the audio."""
+    with wave_open(wav) as wv:
+        import array
+        a = array.array("h"); a.frombytes(wv.readframes(wv.getnframes()))
+    n = 96; step = max(1, len(a) // n)
+    vals = [math.sqrt(sum(v * v for v in a[i * step:(i + 1) * step:8]) / max(1, len(a[i * step:(i + 1) * step:8]))) for i in range(n)]
+    mx = max(vals) or 1
+    bw = w / n
+    bars = "".join(f'<div style="position:absolute;left:{i * bw:.1f}px;top:{(h - max(4, h * v / mx)) / 2:.1f}px;width:{bw * 0.55:.1f}px;height:{max(4, h * v / mx):.1f}px;background:{color};border-radius:2px"></div>' for i, v in enumerate(vals))
+    wid = sc.uid("w")
+    lab = f'<div class="tx mono" style="left:{x}px;top:{y - 52}px;width:{w}px;font-size:22px;color:{color}">{esc(label)}</div>' if label else ""
+    base = (f'<div style="position:absolute;left:{x}px;top:{y + h / 2}px;width:{w}px;height:1px;background:rgba(243,239,230,.25)"></div>'
+            f'<div id="{wid}" style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;clip-path:inset(0 100% 0 0)">{bars}</div>'
+            f'<div id="{wid}-ph" style="position:absolute;left:{x}px;top:{y - 10}px;width:2px;height:{h + 20}px;background:{CREAM};opacity:.8"></div>{lab}')
+    inner = (f'<div style="position:absolute;inset:0;background:{bg}"></div>' if bg else "") + base
+    sid = sc.clip(t0, t1, inner) if full else sc.over(t0, t1, inner)
+    return sid, wid
+
+def wave_open(p):
+    return wavmod.open(str(p))
+
+def wave_sync(sc, wid, a0, dur, x=260, w=1400):
+    sc.js.append(f'tl.fromTo("#{wid}",{{clipPath:"inset(0 100% 0 0)"}},{{clipPath:"inset(0 0% 0 0)",duration:{r(dur)},ease:"none"}},{r(a0)});')
+    sc.js.append(f'tl.fromTo("#{wid}-ph",{{x:0}},{{x:{w},duration:{r(dur)},ease:"none"}},{r(a0)});')
+
+def doc(sc, t0, t1, fn, r0, r1, hls=(), cred=None, era_tint="rgba(230,169,78,.05)", extra=""):
+    """T2 real document page. Camera drifts from rect r0 to r1 (x,y,w,h in page px); amber highlighter sweeps (x,y,w,h,t)."""
+    W, H = size(fn); did = sc.uid("d")
+    def cam(rc):
+        x, y, w, h = rc; s = min(1500 / w, 900 / h); return s, 960 - (x + w / 2) * s, 540 - (y + h / 2) * s
+    s0, x0, y0 = cam(r0); s1, x1, y1 = cam(r1)
+    hl = ""
+    for k, (hx, hy, hw, hh, ht) in enumerate(hls):
+        hl += f'<div id="{did}-h{k}" style="position:absolute;left:{hx}px;top:{hy}px;width:{hw}px;height:{hh}px;background:rgba(230,169,78,.5);mix-blend-mode:multiply;transform-origin:0 50%;transform:scaleX(0)"></div>'
+        sc.js.append(f'tl.to("#{did}-h{k}",{{scaleX:1,duration:0.4,ease:"power1.inOut"}},{r(t0 + ht)});')
+    cr = f'<div class="cred">{esc(cred)}</div>' if cred else ""
+    inner = (f'<div style="position:absolute;inset:0;background:#0d0c0a"></div>'
+             f'<div id="{did}" style="position:absolute;left:0;top:0;width:{W}px;height:{H}px;transform-origin:0 0;box-shadow:0 40px 120px rgba(0,0,0,.8)">'
+             f'<img src="assets/img/{fn}" style="position:absolute;left:0;top:0;width:{W}px;height:{H}px;filter:sepia(.18) contrast(1.05)">{hl}</div>'
+             f'<div class="flood" style="background:{era_tint}"></div><div class="shade" style="opacity:.6"></div>{cr}{extra}')
+    sid = sc.clip(t0, t1, inner)
+    sc.js.append(f'tl.fromTo("#{did}",{{x:{x0:.1f},y:{y0:.1f},scale:{s0:.4f}}},{{x:{x1:.1f},y:{y1:.1f},scale:{s1:.4f},duration:{r(t1 - t0 + 0.15)},ease:"sine.inOut"}},{r(t0)});')
+    return sid
+
+def filelist(sc, t0, t1, rows, head="DEPARTMENT OF WAR · UAP RECORDS · RELEASE 09", hi=None):
+    """2026: the release's real file names scrolling, steel blue on night."""
+    fid = sc.uid("f")
+    items = "".join(f'<div id="{fid}-r{k}" style="height:74px;font-size:34px;letter-spacing:.06em;color:{STEEL if k != hi else AMBER};border-bottom:1px solid rgba(143,179,217,.18);padding-top:18px">{esc(t)}</div>' for k, t in enumerate(rows))
+    inner = (f'<div style="position:absolute;inset:0;background:{NIGHT}"></div>'
+             f'<div class="tx mono" style="left:260px;top:150px;width:1400px;font-size:24px;color:rgba(143,179,217,.7)">{esc(head)}</div>'
+             f'<div style="position:absolute;left:260px;top:220px;width:1400px;height:700px;overflow:hidden"><div id="{fid}" class="mono" style="position:absolute;left:0;top:0;width:1400px">{items}</div></div>')
+    sid = sc.clip(t0, t1, inner)
+    sc.js.append(f'tl.fromTo("#{fid}",{{y:0}},{{y:{-74 * max(0, len(rows) - 8)},duration:{r(t1 - t0 + 0.15)},ease:"sine.inOut"}},{r(t0)});')
+    return sid
+
+# vector map (T4) for areas the 1951 USGS sheet does not cover: real coordinates, equirectangular
+POTOMAC = [(38.9290, -77.1170), (38.9100, -77.0900), (38.9030, -77.0690), (38.8960, -77.0640), (38.8870, -77.0560), (38.8770, -77.0450),
+           (38.8650, -77.0390), (38.8540, -77.0360), (38.8400, -77.0380), (38.8200, -77.0390), (38.8000, -77.0400), (38.7900, -77.0350)]
+ANACOSTIA = [(38.8570, -77.0215), (38.8660, -77.0020), (38.8760, -76.9790), (38.8920, -76.9620), (38.9100, -76.9450)]
+DC_EDGE = [(38.9955, -77.0410), (38.8930, -76.9094), (38.7916, -77.0390), (38.8467, -77.0350), (38.8790, -77.0450), (38.9001, -77.0680), (38.9346, -77.1197), (38.9955, -77.0410)]
+PLACES = {"WHITE HOUSE": (38.8977, -77.0365), "CAPITOL": (38.8899, -77.0091), "NATIONAL AIRPORT": (38.8512, -77.0402),
+          "ANDREWS AFB": (38.8108, -76.8670), "PENTAGON": (38.8719, -77.0563)}
+def vmap(sc, t0, t1, center=(38.875, -77.0), mpp=0.02, labels=("WHITE HOUSE", "CAPITOL", "NATIONAL AIRPORT"), push=(1.0, 1.06), dx=(0, 0), extra_fn=None):
+    """mpp = miles per pixel at scale 1."""
+    def xy(lat, lon): return 960 + (lon - center[1]) * 53.8 / mpp, 540 - (lat - center[0]) * 69.0 / mpp
+    pl = lambda pts: " ".join(f"{xy(a, b)[0]:.1f},{xy(a, b)[1]:.1f}" for a, b in pts)
+    mid = sc.uid("m")
+    svg = (f'<svg style="position:absolute;left:0;top:0" width="1920" height="1080">'
+           f'<polygon points="{pl(DC_EDGE)}" fill="rgba(230,169,78,.05)" stroke="rgba(243,239,230,.35)" stroke-width="2" stroke-dasharray="8 6"/>'
+           f'<polyline points="{pl(POTOMAC)}" fill="none" stroke="rgba(120,150,170,.55)" stroke-width="16" stroke-linejoin="round"/>'
+           f'<polyline points="{pl(ANACOSTIA)}" fill="none" stroke="rgba(120,150,170,.45)" stroke-width="9" stroke-linejoin="round"/></svg>')
+    labs = ""
+    for nm in labels:
+        x, y = xy(*PLACES[nm])
+        labs += (f'<div style="position:absolute;left:{x - 7:.0f}px;top:{y - 7:.0f}px;width:14px;height:14px;border:2px solid {CREAM};transform:rotate(45deg)"></div>'
+                 f'<div class="tx" style="left:{x + 18:.0f}px;top:{y - 16:.0f}px;width:420px;font-family:\'Courier Prime\',monospace;font-weight:700;font-size:26px;color:{CREAM}">{esc(nm.title())}</div>')
+    ex = extra_fn(xy, mid) if extra_fn else ""
+    inner = (f'<div style="position:absolute;inset:0;background:#16130f"></div>'
+             f'<div id="{mid}" style="position:absolute;left:0;top:0;width:1920px;height:1080px">{svg}{labs}{ex}</div>'
+             f'<div class="tx mono" style="right:96px;left:auto;top:980px;width:auto;font-size:18px;color:rgba(243,239,230,.45)">MAP · REAL COORDINATES</div><div class="shade" style="opacity:.5"></div>')
+    sid = sc.clip(t0, t1, inner)
+    sc.js.append(f'tl.fromTo("#{mid}",{{scale:{push[0]},x:{dx[0]}}},{{scale:{push[1]},x:{dx[1]},duration:{r(t1 - t0 + 0.15)},ease:"sine.inOut"}},{r(t0)});')
+    return sid, xy, mid
+
+USGS = "map_usgs_1951_g.jpg"
+USGS_PT = {"WH": (1267, 1793), "CAP": (1602, 1913)}
+def onpage(sc, html_):
+    """Put overlay html inside the last doc() page wrapper so it moves with the document camera."""
+    key = 'filter:sepia(.18) contrast(1.05)">'
+    assert key in sc.h[-1]
+    sc.h[-1] = sc.h[-1].replace(key, key + html_, 1)
+def blip(x, y, s=40, g="#39FF7A", rgb="57,255,122"):
+    return f'<div style="position:absolute;left:{x - s / 2:.0f}px;top:{y - s / 2:.0f}px;width:{s}px;height:{s}px;border-radius:50%;background:radial-gradient(circle,#eaffef 0%,{g} 30%,rgba({rgb},.35) 55%,rgba({rgb},0) 75%)"></div>'
+
+# ---------------------------------------------------------------- scenes
+VO = ROOT / "assets/audio/vo_en"
+FX = {}
+def fx(sc, kind, t): FX.setdefault(sc.id, []).append((kind, t))
+
+def s01(sc):
+    l, e, end = sc.l, sc.e, sc.end
+    # 1-2: the real 1952 voice opens the film over a drawn waveform, then Samford's portrait
+    a0 = l(1)
+    w_sid, wid = wave(sc, 0, l(1) + 1.3, VO / "s01_01.wav", y=470, h=140, label="U.S. AIR FORCE RECORDING · JULY 29, 1952", bg="#050505", full=True)
+    wave_sync(sc, wid, a0, e(1) - a0)
+    still(sc, l(1) + 1.3, end(1), "samford_portrait_g.jpg", cx=0.5, cy=0.33, zoom=1.0, push=(1.0, 1.04), cred="H. A. Skelton, U.S. Air Force · Public domain")
+    _, wid2 = wave(sc, l(1) + 1.3, end(1), VO / "s01_01.wav", y=930, h=70, x=96, w=620)
+    wave_sync(sc, wid2, a0, e(1) - a0, x=96, w=620)
+    lower(sc, l(1) + 1.5, end(1), "Maj. Gen. John A. Samford", "Pentagon press conference · July 29, 1952 · U.S. Air Force recording")
+    fx(sc, "hiss", 0.0)
+    # 4-5: line 2 "July 1952. Something showed up on radar over the White House."
+    m = l(2) + (e(2) - l(2)) * 0.5
+    sc.radar(l(2), m, blips=[{"lat": 38.905 + 0.006 * math.sin(k), "lon": -77.045 + 0.012 * k, "t": 0.25 + 0.12 * k} for k in range(7)], miles=12, zoom=(1.0, 1.05))
+    fx(sc, "ping", l(2) + 0.3)
+    film(sc, m, end(2), "wh", 0.0, push=(1.0, 1.03))
+    # 6-8: line 3 the release, the files, the recordings
+    d3 = end(3) - l(3); a, b = l(3) + d3 * 0.30, l(3) + d3 * 0.62
+    doc(sc, l(3), a, "doc_d1_p1.jpg", (380, 40, 300, 170), (330, 30, 380, 210), hls=[(424, 68, 112, 24, 0.5)], cred="Memorandum for Record, 26 July 1952 · Project Blue Book · National Archives")
+    fx(sc, "rustle", l(3))
+    filelist(sc, a, b, ["DOW-UAP-PR159  ·  HISTORICAL FILM OF REPORTED UFOS, UTAH, 1952", "DOW-UAP-PR160  ·  PRESENTATION BY CAPT. EDWARD J. RUPPELT, 1952",
+                        "DOW-UAP-PR171  ·  GENERAL SAMFORD PRESS CONFERENCE, PART 1", "DOW-UAP-PR172  ·  GENERAL SAMFORD PRESS CONFERENCE, PART 2",
+                        "DOW-UAP-PR173  ·  GENERAL SAMFORD PRESS CONFERENCE, PART 3", "DOW-UAP-D214", "DOW-UAP-D215", "DOW-UAP-D265", "DOW-UAP-D267"], hi=2)
+    fx(sc, "key", a + 0.1)
+    _, wid3 = wave(sc, b, end(3), VO / "s01_01.wav", y=470, h=140, color=STEEL, label="1952 RECORDING · RELEASED DECEMBER 2026", bg=NIGHT, full=True)
+    wave_sync(sc, wid3, b + 0.1, end(3) - b - 0.2)
+    # 9-10: line 4 seven targets / over the White House / jets scrambled
+    d4 = end(4) - l(4); a = l(4) + d4 * 0.62
+    doc(sc, l(4), a, USGS, (1080, 1660, 700, 400), (1150, 1720, 460, 260), hls=[], cred="U.S. Geological Survey, Washington West, 1951 · Public domain",
+        extra=f'<div class="recon2">RECONSTRUCTION</div>')
+    wx, wy = USGS_PT["WH"]
+    onpage(sc, "".join(blip(wx - 120 + 42 * k, wy - 60 + 26 * math.sin(k * 1.7), 38) for k in range(7)))
+    fx(sc, "ping", l(4) + 0.4)
+    still(sc, a, end(4), "f94_a_g.jpg", cx=0.5, cy=0.5, zoom=1.0, push=(1.0, 1.05), dx=(0, -30), cred="Lockheed F-94 · San Diego Air & Space Museum · Public domain")
+    fx(sc, "jet", a)
+    # 11-12: line 5 the biggest press conference since WWII
+    d5 = end(5) - l(5); a = l(5) + d5 * 0.5
+    film(sc, l(5), a, "pentagon", 0.0, push=(1.0, 1.0))
+    still(sc, a, end(5), "samford_portrait2_g.jpg", cx=0.5, cy=0.3, push=(1.0, 1.05), cred="E. W. Weinberger, U.S. Air Force · Public domain")
+    fx(sc, "shutter", a + 0.1); fx(sc, "shutter", a + 0.5)
+    # 13: CARD "The weather."
+    card(sc, l(6), end(6), "The weather.")
+    fx(sc, "silence", l(6))
+    # 14-15: line 7 Ruppelt and his book
+    d7 = end(7) - l(7); a = l(7) + d7 * 0.55
+    sc.plate(l(7), a, "ruppelt", side="center", name="CAPT. EDWARD J. RUPPELT", sub="Head of Project Blue Book, 1951 to 1953", era="a", tilt=(-4, 3), focus="50% 30%")
+    fx(sc, "key", l(7) + 0.4); fx(sc, "key", l(7) + 0.62); fx(sc, "key", l(7) + 0.85)
+    typecard(sc, a, end(7), "THE REPORT ON UNIDENTIFIED FLYING OBJECTS\nEdward J. Ruppelt · 1956", size=46, color=CREAM)
+    # 16-17: line 8 the open loop, then the title
+    sc.radar(l(8), e(8) + 0.1, blips=[{"lat": 38.899, "lon": -77.03, "t": 0.2}], miles=4, labels=("WHITE HOUSE", "CAPITOL"), zoom=(1.0, 1.12))
+    fx(sc, "ping", l(8) + 0.25); fx(sc, "drone_up", l(8))
+    tid = sc.uid("t")
+    sc.clip(e(8) + 0.1, sc.dur, f'<div style="position:absolute;inset:0;background:#050505"></div><div id="{tid}" class="tx" style="left:160px;top:430px;width:1600px;text-align:center;font-family:\'Bebas Neue\',sans-serif;font-size:150px;letter-spacing:.04em;color:{AMBER}">UFOs Over Washington · 1952</div>')
+    sc.js.append(f'tl.fromTo("#{tid}",{{opacity:0,scale:1.03}},{{opacity:1,scale:1,duration:0.6,ease:"power2.out"}},{r(e(8) + 0.15)});')
+    fx(sc, "sting", e(8) + 0.1)
+
+def s02(sc):
+    l, e, end = sc.l, sc.e, sc.end
+    # 18-19: line 1 the release date, then a real page
+    a = l(1) + (end(1) - l(1)) * 0.42
+    card(sc, 0, a, "December 11, 2026", size=96, color=STEEL, sub="Release 09 · UAP records", font="'IBM Plex Mono',monospace")
+    fx(sc, "burn", 0.0)
+    doc(sc, a, end(1), "doc_d1_p3.jpg", (40, 60, 640, 360), (60, 80, 560, 300), cred="Memorandum for Record, 26 July 1952 · National Archives", era_tint="rgba(143,179,217,.06)")
+    fx(sc, "page", a)
+    # 20-22: line 2 81 files, 58 about Washington; radar logs, pilot reports, press conference on tape
+    d = end(2) - l(2); a, b = l(2) + d * 0.36, l(2) + d * 0.72
+    cid = sc.uid("q")
+    c1 = sc.counter(l(2) + 0.15, 0, 81, 160, 300, 260, cls="serif n", w=1600, align="center", dur=1.1)
+    c2 = f'<div id="{cid}" class="tx mono" style="left:160px;top:660px;width:1600px;text-align:center;font-size:44px;color:{AMBER};opacity:0">58 ABOUT WASHINGTON, 1952</div>'
+    sc.clip(l(2), a, f'<div style="position:absolute;inset:0;background:{NIGHT}"></div>{c1}{c2}<div class="tx mono" style="left:160px;top:580px;width:1600px;text-align:center;font-size:30px;color:rgba(143,179,217,.8)">FILES IN RELEASE 09</div>')
+    sc.js.append(f'tl.to("#{cid}",{{opacity:1,duration:0.3}},{r(l(2) + 1.4)});')
+    doc(sc, a, b, "doc_d1_p3.jpg", (40, 60, 640, 120), (60, 70, 560, 110), hls=[(70, 104, 520, 24, 0.3)], cred="Memorandum for Record, 26 July 1952 · National Archives")
+    _, wid = wave(sc, b, end(2), ROOT / "assets/audio/bites/B1_samford_credible.wav", y=470, h=140, color=STEEL, label="PRESS CONFERENCE · ON TAPE", bg=NIGHT, full=True)
+    wave_sync(sc, wid, b, end(2) - b)
+    # 24: line 3 "unresolved"
+    card(sc, l(3), end(3), "Unresolved.", sub="The Department's own word for these cases")
+    # 25-26: line 4 back 74 years, three miles from the heart of Washington
+    a = l(4) + (end(4) - l(4)) * 0.55
+    def ruler(xy, mid):
+        x1, y1 = xy(*PLACES["NATIONAL AIRPORT"]); x2, y2 = xy(38.8895, -77.0353)  # National Mall, the heart of the city
+        L = math.hypot(x2 - x1, y2 - y1); ang = math.degrees(math.atan2(y2 - y1, x2 - x1))
+        return (f'<div id="{mid}-ru" style="position:absolute;left:{x1:.0f}px;top:{y1:.0f}px;width:{L:.0f}px;height:4px;background:{AMBER};transform-origin:0 50%;transform:rotate({ang:.1f}deg) scaleX(0)"></div>'
+                f'<div id="{mid}-rl" class="tx" style="left:{(x1 + x2) / 2 + 30:.0f}px;top:{(y1 + y2) / 2 - 20:.0f}px;width:300px;font-family:\'Courier Prime\',monospace;font-weight:700;font-size:34px;color:{AMBER};opacity:0">≈ 3 MILES</div>')
+    _, xy, mid = vmap(sc, l(4), a, center=(38.872, -77.035), mpp=0.006, labels=("WHITE HOUSE", "CAPITOL", "NATIONAL AIRPORT", "PENTAGON"), push=(1.12, 1.0), extra_fn=ruler)
+    sc.js.append(f'tl.to("#{mid}-ru",{{scaleX:1,rotation:"+=0",duration:0.8,ease:"power2.inOut"}},{r(l(4) + 0.8)});tl.to("#{mid}-rl",{{opacity:1,duration:0.3}},{r(l(4) + 1.5)});')
+    still(sc, a, sc.dur, "dca_1941_g.jpg", cx=0.5, cy=0.5, push=(1.0, 1.05), cred="Washington National Airport, 1941 · FSA/OWI, Library of Congress · Public domain")
+    fx(sc, "airport", a - 0.6)
+
+def s03(sc):
+    l, e, end = sc.l, sc.e, sc.end
+    d = end(1) - l(1); a, b = l(1) + d * 0.36, l(1) + d * 0.66
+    film(sc, 0, a, "korea", 0.0, push=(1.0, 1.03))
+    film(sc, a, b, "tank", 0.0, push=(1.0, 1.02))
+    film(sc, b, end(1), "b47", 0.5, push=(1.0, 1.03))
+    fx(sc, "jet", b + 0.3)
+    d = end(2) - l(2); a = l(2) + d * 0.5
+    film(sc, l(2), a, "cockpit", 0.0, push=(1.0, 1.03))
+    film(sc, a, end(2), "streetcar", 0.0, push=(1.0, 1.04))
+    # 33: "midsummer madness", on the real page of Haines's 1997 CIA study
+    doc(sc, l(3), end(3), "doc_haines_p2.png", (300, 400, 640, 300), (420, 470, 420, 180), hls=[(560, 522, 118, 22, 0.9), (458, 548, 80, 20, 1.25)],
+        cred="Gerald K. Haines, CIA's Role in the Study of UFOs, 1947-90 (CIA, 1997)",
+        extra=f'<div class="tx mono" style="left:96px;top:930px;width:1300px;font-size:26px;color:{CREAM};padding:10px 16px;border-left:6px solid {AMBER};background:rgba(8,9,12,.72);width:auto;display:inline-block">Gerald Haines, CIA historian, 1997</div>')
+    fx(sc, "page", l(3))
+    film(sc, l(4), sc.dur, "penn", 0.0, push=(1.0, 1.0))
+    fx(sc, "crickets", l(4))
+
+def s04(sc):
+    l, e, end = sc.l, sc.e, sc.end
+    # 36: the time stamp, then the airport
+    a = l(1) + (end(1) - l(1)) * 0.55
+    typecard(sc, 0, a, "July 19, 1952 · 11:40 p.m.", size=70)
+    fx(sc, "tick", 0.2)
+    film(sc, a, end(1), "airport", 0.0, push=(1.0, 1.04))
+    # 38-40: Nugent at the long-range radar
+    d = end(2) - l(2); a = l(2) + d * 0.5
+    sc.plate(l(2), a, "dca_atc_1958", side="center", name="WASHINGTON NATIONAL AIR ROUTE TRAFFIC CONTROL", sub="Photographed in 1958 · Warren K. Leffler, Library of Congress", era="a", tilt=(-3, 3))
+    sc.radar(a, end(2), blips=[], miles=20, zoom=(1.0, 1.04))
+    # 40-41: seven targets fade in one by one, counter
+    bl = [{"lat": 38.82 + 0.01 * (k % 3), "lon": -76.86 + 0.012 * k, "t": 0.3 + 0.45 * k} for k in range(7)]
+    sid = sc.radar(l(3), end(3), blips=bl, miles=20, zoom=(1.04, 1.08))
+    cid = sc.uid("q")
+    sc.over(l(3) + 0.3, end(3), sc.counter(l(3) + 0.3, 0, 7, 1500, 120, 150, cls="serif a", w=300, align="right", dur=3.0))
+    for k in range(7): fx(sc, "ping", l(3) + 0.3 + 0.45 * k)
+    # 42-43: ~100 mph, then two streak off
+    d = end(4) - l(4); a = l(4) + d * 0.55
+    sc.radar(l(4), a, blips=[{"lat": 38.82 + 0.01 * (k % 3), "lon": -76.86 + 0.012 * k, "t": 0.05, "to": (38.84 + 0.01 * (k % 3), -76.92 + 0.012 * k, 3.0)} for k in range(7)], miles=20, zoom=(1.08, 1.1),
+             extra=f'<div class="tx" style="left:1420px;top:140px;width:420px;font-family:\'Courier Prime\',monospace;font-weight:700;font-size:44px;color:{AMBER}">≈ 100 MPH</div>')
+    sc.radar(a, end(4), blips=[{"lat": 38.83, "lon": -76.95, "t": 0.0, "to": (39.05, -77.35, 0.9), "ease": "power2.in"}, {"lat": 38.82, "lon": -76.90, "t": 0.0, "to": (38.70, -76.55, 0.9), "ease": "power2.in"}]
+             + [{"lat": 38.84 + 0.01 * (k % 3), "lon": -76.92 + 0.012 * k, "t": 0.0} for k in range(2, 7)], miles=20, zoom=(1.1, 1.1))
+    fx(sc, "whoosh", a + 0.35)
+    # 44-45: supervisor Barnes has a technician check the set
+    d = end(5) - l(5); a = l(5) + d * 0.5
+    still(sc, l(5), a, "dca_atc_1958_g.jpg", cx=0.62, cy=0.45, zoom=1.6, push=(1.0, 1.05), cred="Washington National ATC, 1958 · Warren K. Leffler, Library of Congress · Public domain")
+    film(sc, a, end(5), "tech", 0.0, push=(1.0, 1.03))
+    # 46-49: the tower, a light in the sky, Andrews across the river
+    d = end(6) - l(6); a, b = l(6) + d * 0.3, l(6) + d * 0.62
+    film(sc, l(6), a, "airport", 2.5, push=(1.04, 1.08))
+    sky = sc.uid("y")
+    sc.clip(a, b, f'<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 120%,#1b1a24 0%,#07080c 60%,#030305 100%)"></div>'
+                  f'<div id="{sky}" style="position:absolute;left:1180px;top:330px;width:18px;height:18px;border-radius:50%;background:#fff3d6;box-shadow:0 0 30px 12px rgba(255,214,150,.55)"></div><div class="recon2">RECONSTRUCTION</div>')
+    sc.js.append(f'tl.fromTo("#{sky}",{{opacity:0.2,scale:0.6}},{{opacity:1,scale:1.15,duration:{r(b - a)},ease:"sine.inOut"}},{r(a)});')
+    def andrews(xy, mid):
+        x1, y1 = xy(*PLACES["NATIONAL AIRPORT"]); x2, y2 = xy(*PLACES["ANDREWS AFB"])
+        L = math.hypot(x2 - x1, y2 - y1); ang = math.degrees(math.atan2(y2 - y1, x2 - x1))
+        return (f'<div id="{mid}-ln" style="position:absolute;left:{x1:.0f}px;top:{y1:.0f}px;width:{L:.0f}px;height:3px;background:repeating-linear-gradient(90deg,{AMBER} 0 18px,rgba(0,0,0,0) 18px 30px);transform-origin:0 50%;transform:rotate({ang:.1f}deg) scaleX(0)"></div>'
+                f'<div id="{mid}-ad" style="position:absolute;left:{x2 - 40:.0f}px;top:{y2 - 40:.0f}px;width:80px;height:80px;border-radius:50%;border:4px solid {AMBER};opacity:0"></div>')
+    _, xy, mid = vmap(sc, b, end(6), center=(38.845, -76.96), mpp=0.012, labels=("WHITE HOUSE", "NATIONAL AIRPORT", "ANDREWS AFB"), push=(1.0, 1.0), dx=(30, -30), extra_fn=andrews)
+    sc.js.append(f'tl.to("#{mid}-ln",{{scaleX:1,duration:0.9,ease:"power2.inOut"}},{r(b + 0.2)});tl.fromTo("#{mid}-ad",{{opacity:0,scale:0.5}},{{opacity:1,scale:1,duration:0.4}},{r(b + 1.0)});')
+    fx(sc, "ping_low", b + 1.0)
+    # 50-51: the restricted airspace over the White House and the Capitol, on the 1951 sheet
+    d = end(7) - l(7); a = l(7) + d * 0.6
+    wx, wy = USGS_PT["WH"]; cx, cy = USGS_PT["CAP"]
+    box = f'<div id="{sc.id}-rb" style="position:absolute;left:{wx - 90}px;top:{wy - 120}px;width:{cx - wx + 190}px;height:{cy - wy + 200}px;border:6px solid {RED};background:rgba(255,75,58,.14)"></div>'
+    blips = "".join(blip(x, y) for x, y in ((wx + 40, wy - 30), (wx + 160, wy + 50), (cx - 60, cy - 50)))
+    sid = doc(sc, l(7), a, USGS, (1050, 1600, 800, 450), (1180, 1700, 520, 290), cred="U.S. Geological Survey, Washington West, 1951 · Public domain",
+              extra='<div class="recon2">RECONSTRUCTION</div>')
+    onpage(sc, box + blips)
+    sc.js.append(f'tl.fromTo("#{sc.id}-rb",{{opacity:0}},{{opacity:1,duration:0.4}},{r(l(7) + 1.0)});')
+    film(sc, a, end(7), "wh", 3.0, push=(1.02, 1.06))
+    # 52-53: 7,000 mph, then one blip jumps across
+    a = l(8) + (end(8) - l(8)) * 0.6
+    c = sc.counter(l(8) + 0.1, 0, 7000, 160, 360, 230, cls="serif a", w=1600, align="center", dur=1.3)
+    sc.clip(l(8), a, f'<div style="position:absolute;inset:0;background:#050505"></div>{c}<div class="tx mono" style="left:160px;top:660px;width:1600px;text-align:center;font-size:44px;color:{CREAM}">MILES AN HOUR · RADAR ESTIMATE</div>')
+    sc.radar(a, sc.dur, blips=[{"lat": 38.95, "lon": -77.25, "t": 0.0, "to": (38.75, -76.80, 0.35), "ease": "power3.in"}], miles=20, zoom=(1.0, 1.0))
+    fx(sc, "hit", a + 0.3); fx(sc, "silence", a + 0.5)
+
+# s01 is amber (1952) in the plan, s02 steel (2026), s03/s04 amber
+SCENES = {"s01": ("a", s01), "s02": ("c", s02), "s03": ("a", s03), "s04": ("a", s04)}
+for k in ("s05", "s06", "s07", "s08", "s08b", "s09", "s10", "s11", "s12", "s13", "s14"):
+    SCENES[k] = ("a", lambda sc: sc.clip(0, sc.dur, '<div class="fill"></div>'))
+SFX = {k: (lambda sc, k=k: [ev for ev in FX.get(k, [])]) for k in SCENES}

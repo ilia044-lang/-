@@ -16,3 +16,8 @@ research/raw/ia/*.mp4
 research/raw/ia/*.ogv
 research/reference-frames/
 research/raw/dvids/*.html
+hf_v2/assets/
+hf_v2/lib/
+hf_v2/.hyperframes/
+assets/audio/sfx_v2/
+out/ufo_v2_*_raw.mp4
