@@ -491,7 +491,7 @@ def s09(sc):
     typecard(sc, 0, end(1), "July 28, 1952 · 10:00 a.m.", size=70)
     fx(sc, "ring", 0.6); fx(sc, "ring", 1.8)
     a = l(2) + (end(2) - l(2)) * 0.4
-    film(sc, l(2), a, "truman", 1.5, push=(1.0, 1.04))
+    film(sc, l(2), a, "truman", 0.0, push=(1.0, 1.04))
     doc(sc, a, end(2), "doc_d1_p4.jpg", (40, 150, 660, 130), (60, 170, 600, 90), hls=[(70, 188, 640, 26, 0.3), (70, 216, 470, 26, 0.7)], cred="Memorandum for Record, 26 July 1952 (item 7) · National Archives")
     a = l(3) + (end(3) - l(3)) * 0.42
     still(sc, l(3), a, "ruppelt_g.jpg", 0.5, 0.32, zoom=1.4, push=(1.06, 1.0), cred="Capt. Edward J. Ruppelt · Public domain")
