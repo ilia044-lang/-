@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "157e7ffd-5b84-4119-aba3-94fa4f5df244",
-  "currentRevision": "1f05e204-ad4d-465b-95d9-84e644cf24f8",
+  "currentRevision": "96181a83-c934-4f3e-a14f-ee9ea7c21083",
   "pendingChanges": false,
   "files": {
     "assets/img/cooper_1789.jpg": {
@@ -25,8 +25,8 @@
       "content": "/root/.cache/hyperframes/history/157e7ffd-5b84-4119-aba3-94fa4f5df244/blobs/35/35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7"
     },
     "index.html": {
-      "hash": "31db877d2ef118266139edc9419bb6efbb14c98f0a1d844b73e854fdb1cc3a06",
-      "content": "/root/.cache/hyperframes/history/157e7ffd-5b84-4119-aba3-94fa4f5df244/blobs/31/31db877d2ef118266139edc9419bb6efbb14c98f0a1d844b73e854fdb1cc3a06"
+      "hash": "0e1c8af404380844e9f011bd2011494497d370813338cb193d46f143324db5d7",
+      "content": "/root/.cache/hyperframes/history/157e7ffd-5b84-4119-aba3-94fa4f5df244/blobs/0e/0e1c8af404380844e9f011bd2011494497d370813338cb193d46f143324db5d7"
     },
     "lib/em3d.js": {
       "hash": "7281ad47512fed8ece796b13b18488dc8a751b16f936db23d794238273d13743",
@@ -138,6 +138,21 @@
           "after": "/root/.cache/hyperframes/history/157e7ffd-5b84-4119-aba3-94fa4f5df244/blobs/31/31db877d2ef118266139edc9419bb6efbb14c98f0a1d844b73e854fdb1cc3a06"
         }
       }
+    },
+    "96181a83-c934-4f3e-a14f-ee9ea7c21083": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797316697671,
+      "endedAt": 1797316697672,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/157e7ffd-5b84-4119-aba3-94fa4f5df244/blobs/31/31db877d2ef118266139edc9419bb6efbb14c98f0a1d844b73e854fdb1cc3a06",
+          "after": "/root/.cache/hyperframes/history/157e7ffd-5b84-4119-aba3-94fa4f5df244/blobs/0e/0e1c8af404380844e9f011bd2011494497d370813338cb193d46f143324db5d7"
+        }
+      }
     }
   },
   "checks": {
@@ -152,15 +167,15 @@
   },
   "renders": {
     "latest": {
-      "id": "4360d643-a610-444c-816c-79b696f630b8",
-      "completedAt": 1797315111111,
+      "id": "1638d5b2-9613-4a45-8390-2bfe35852650",
+      "completedAt": 1797316632928,
       "output": "/home/user/-/videos/era-mirror/boston-1773/out/boston_raw.mp4",
       "status": "completed",
-      "revision": "205512fd-f808-487f-9719-099338101188"
+      "revision": "1f05e204-ad4d-465b-95d9-84e644cf24f8"
     },
     "retainedRevisions": [
-      "205512fd-f808-487f-9719-099338101188",
-      "de8cd36a-03a3-4a21-bc3d-57339be64d22"
+      "1f05e204-ad4d-465b-95d9-84e644cf24f8",
+      "205512fd-f808-487f-9719-099338101188"
     ]
   },
   "pendingArtifactCleanup": []
