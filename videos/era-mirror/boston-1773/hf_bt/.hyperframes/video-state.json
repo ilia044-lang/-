@@ -167,15 +167,15 @@
   },
   "renders": {
     "latest": {
-      "id": "1638d5b2-9613-4a45-8390-2bfe35852650",
-      "completedAt": 1797316632928,
+      "id": "8c3a1638-9207-4a5e-a81f-5de41f6da7a8",
+      "completedAt": 1797316905585,
       "output": "/home/user/-/videos/era-mirror/boston-1773/out/boston_raw.mp4",
       "status": "completed",
-      "revision": "1f05e204-ad4d-465b-95d9-84e644cf24f8"
+      "revision": "96181a83-c934-4f3e-a14f-ee9ea7c21083"
     },
     "retainedRevisions": [
-      "1f05e204-ad4d-465b-95d9-84e644cf24f8",
-      "205512fd-f808-487f-9719-099338101188"
+      "96181a83-c934-4f3e-a14f-ee9ea7c21083",
+      "1f05e204-ad4d-465b-95d9-84e644cf24f8"
     ]
   },
   "pendingArtifactCleanup": []
