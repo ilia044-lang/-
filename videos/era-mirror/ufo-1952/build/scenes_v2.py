@@ -117,6 +117,9 @@ def filelist(sc, t0, t1, rows, head="DEPARTMENT OF WAR · UAP RECORDS · RELEASE
 # vector map (T4) for areas the 1951 USGS sheet does not cover: real coordinates, equirectangular
 POTOMAC = [(38.9290, -77.1170), (38.9100, -77.0900), (38.9030, -77.0690), (38.8960, -77.0640), (38.8870, -77.0560), (38.8770, -77.0450),
            (38.8650, -77.0390), (38.8540, -77.0360), (38.8400, -77.0380), (38.8200, -77.0390), (38.8000, -77.0400), (38.7900, -77.0350)]
+POTOMAC_LOW = [(38.7900, -77.0350), (38.7000, -77.1000), (38.5600, -77.2500), (38.4000, -77.2600), (38.3000, -77.0400), (38.2000, -76.8000), (38.0500, -76.4500), (37.9800, -76.2500)]
+BAY_WEST = [(39.5500, -76.1000), (39.3000, -76.4000), (39.1000, -76.4300), (38.9500, -76.4500), (38.6000, -76.5000), (38.3000, -76.4000), (37.9800, -76.2500), (37.6000, -76.3000), (37.2500, -76.3000), (37.0000, -76.2800)]
+BAY_EAST = [(39.5000, -75.9800), (39.0000, -76.2000), (38.6000, -76.2500), (38.2000, -75.9500), (37.6000, -75.8000), (37.1000, -75.9500)]
 ANACOSTIA = [(38.8570, -77.0215), (38.8660, -77.0020), (38.8760, -76.9790), (38.8920, -76.9620), (38.9100, -76.9450)]
 DC_EDGE = [(38.9955, -77.0410), (38.8930, -76.9094), (38.7916, -77.0390), (38.8467, -77.0350), (38.8790, -77.0450), (38.9001, -77.0680), (38.9346, -77.1197), (38.9955, -77.0410)]
 PLACES = {"WHITE HOUSE": (38.8977, -77.0365), "CAPITOL": (38.8899, -77.0091), "NATIONAL AIRPORT": (38.8512, -77.0402),
@@ -129,7 +132,11 @@ def vmap(sc, t0, t1, center=(38.875, -77.0), mpp=0.02, labels=("WHITE HOUSE", "C
     svg = (f'<svg style="position:absolute;left:0;top:0" width="1920" height="1080">'
            f'<polygon points="{pl(DC_EDGE)}" fill="rgba(230,169,78,.05)" stroke="rgba(243,239,230,.35)" stroke-width="2" stroke-dasharray="8 6"/>'
            f'<polyline points="{pl(POTOMAC)}" fill="none" stroke="rgba(120,150,170,.55)" stroke-width="16" stroke-linejoin="round"/>'
-           f'<polyline points="{pl(ANACOSTIA)}" fill="none" stroke="rgba(120,150,170,.45)" stroke-width="9" stroke-linejoin="round"/></svg>')
+           f'<polyline points="{pl(ANACOSTIA)}" fill="none" stroke="rgba(120,150,170,.45)" stroke-width="9" stroke-linejoin="round"/>'
+           f'<polyline points="{pl(POTOMAC_LOW)}" fill="none" stroke="rgba(120,150,170,.5)" stroke-width="12" stroke-linejoin="round"/>'
+           f'<polyline points="{pl(BAY_WEST)}" fill="none" stroke="rgba(120,150,170,.5)" stroke-width="5" stroke-linejoin="round"/>'
+           f'<polyline points="{pl(BAY_EAST)}" fill="none" stroke="rgba(120,150,170,.4)" stroke-width="5" stroke-linejoin="round"/>'
+           f'<text x="{xy(38.55, -76.30)[0]:.0f}" y="{xy(38.55, -76.30)[1]:.0f}" fill="rgba(143,179,217,.6)" font-family="Courier Prime, monospace" font-size="24" font-weight="700">CHESAPEAKE BAY</text></svg>')
     labs = ""
     for nm in labels:
         x, y = xy(*PLACES[nm])
@@ -138,7 +145,7 @@ def vmap(sc, t0, t1, center=(38.875, -77.0), mpp=0.02, labels=("WHITE HOUSE", "C
     ex = extra_fn(xy, mid) if extra_fn else ""
     inner = (f'<div style="position:absolute;inset:0;background:#16130f"></div>'
              f'<div id="{mid}" style="position:absolute;left:0;top:0;width:1920px;height:1080px">{svg}{labs}{ex}</div>'
-             f'<div class="tx mono" style="right:96px;left:auto;top:980px;width:auto;font-size:18px;color:rgba(243,239,230,.45)">MAP · REAL COORDINATES</div><div class="shade" style="opacity:.5"></div>')
+             f'<div class="tx mono" style="right:96px;left:auto;top:980px;width:auto;font-size:18px;color:rgba(243,239,230,.45)">MAP · REAL POSITIONS, SIMPLIFIED SHORELINE</div><div class="shade" style="opacity:.5"></div>')
     sid = sc.clip(t0, t1, inner)
     sc.js.append(f'tl.fromTo("#{mid}",{{scale:{push[0]},x:{dx[0]}}},{{scale:{push[1]},x:{dx[1]},duration:{r(t1 - t0 + 0.15)},ease:"sine.inOut"}},{r(t0)});')
     return sid, xy, mid
@@ -335,7 +342,7 @@ def news(sc, t0, t1, name, idx, t_hl=0.45, push=True):
     bx = d["hl"][idx] if idx is not None else d["anchor"]
     x0 = min(b[0] for b in bx); y0 = min(b[1] for b in bx); x1 = max(b[0] + b[2] for b in bx); y1 = max(b[1] + b[3] for b in bx)
     cy = (y0 + y1) / 2
-    r0 = (0, max(0, cy - 330), W, 660); r1 = (20, max(0, cy - 190), W - 40, 380)
+    r0 = (30, min(max(0, cy - 150), H - 300), W - 60, 300); r1 = (50, min(max(0, cy - 105), H - 210), W - 100, 210)
     hls = [(b[0] - 3, b[1] - 3, b[2] + 6, b[3] + 6, t_hl + 0.3 * k) for k, b in enumerate(bx)] if idx is not None else []
     return doc(sc, t0, t1, f"{name}.jpg", r0, r1 if push else r0, hls=hls, cred=NEWSCRED.get(name))
 
@@ -466,7 +473,8 @@ def s08b(sc):
     def lang(xy, mid):
         x1, y1 = xy(*PLACES["WHITE HOUSE"]); x2, y2 = xy(*PLACES["LANGLEY AFB"])
         L = math.hypot(x2 - x1, y2 - y1); ang = math.degrees(math.atan2(y2 - y1, x2 - x1))
-        return f'<div id="{mid}-ln" style="position:absolute;left:{x1:.0f}px;top:{y1:.0f}px;width:{L:.0f}px;height:3px;background:repeating-linear-gradient(90deg,{CREAM} 0 18px,rgba(0,0,0,0) 18px 30px);transform-origin:0 50%;transform:rotate({ang:.1f}deg) scaleX(0)"></div>'
+        return (f'<div id="{mid}-ln" style="position:absolute;left:{x1:.0f}px;top:{y1:.0f}px;width:{L:.0f}px;height:3px;background:repeating-linear-gradient(90deg,{CREAM} 0 18px,rgba(0,0,0,0) 18px 30px);transform-origin:0 50%;transform:rotate({ang:.1f}deg) scaleX(0)"></div>'
+                f'<div class="tx" style="left:{(x1 + x2) / 2 + 40:.0f}px;top:{(y1 + y2) / 2 - 20:.0f}px;width:400px;font-family:\'Courier Prime\',monospace;font-weight:700;font-size:32px;color:{CREAM}">≈ 130 MILES</div>')
     _, xy, mid = vmap(sc, 0, end(1), center=(38.0, -76.75), mpp=0.16, labels=("WHITE HOUSE", "LANGLEY AFB"), push=(1.0, 1.15), extra_fn=lang)
     sc.js.append(f'tl.to("#{mid}-ln",{{scaleX:1,duration:1.6,ease:"power1.inOut"}},0.3);')
     fx(sc, "ring", 2.0)
@@ -483,7 +491,7 @@ def s09(sc):
     typecard(sc, 0, end(1), "July 28, 1952 · 10:00 a.m.", size=70)
     fx(sc, "ring", 0.6); fx(sc, "ring", 1.8)
     a = l(2) + (end(2) - l(2)) * 0.4
-    film(sc, l(2), a, "truman", 0.0, push=(1.0, 1.04))
+    film(sc, l(2), a, "truman", 1.5, push=(1.0, 1.04))
     doc(sc, a, end(2), "doc_d1_p4.jpg", (40, 150, 660, 130), (60, 170, 600, 90), hls=[(70, 188, 640, 26, 0.3), (70, 216, 470, 26, 0.7)], cred="Memorandum for Record, 26 July 1952 (item 7) · National Archives")
     a = l(3) + (end(3) - l(3)) * 0.42
     still(sc, l(3), a, "ruppelt_g.jpg", 0.5, 0.32, zoom=1.4, push=(1.06, 1.0), cred="Capt. Edward J. Ruppelt · Public domain")

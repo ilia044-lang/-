@@ -55,7 +55,7 @@ for i, e in enumerate(ev):
 filt.append("".join(labels) + f"amix=inputs={len(labels)}:normalize=0,apad=whole_dur={T:.2f},atrim=0:{T:.2f},alimiter=limit=0.7[o]")
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", ";".join(filt), "-map", "[o]", "-ar", "48000", "-ac", "2", str(OUT / "sfx.wav")], check=True)
 # music: dark underscore, silent under the 1952 bite (0 to bite end) and for 0.5 s at each "silence" marker; swell into the title
-bite_end = 5.6
+bite_end = 5.6 if (not P.get("only") or "s01" in P["only"]) else 0.0  # the 1952 bite opens s01 only
 sil = [e["t"] for e in P["fx"] if e["kind"] == "silence"]
 gate = f"if(lt(t,{bite_end}),0,1)" + "".join(f"*if(between(t,{s - 0.05:.2f},{s + 0.55:.2f}),0.08,1)" for s in sil)
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "-1", "-i", str(ROOT / "assets/audio/sfx/dark-suspense-underscore-2.wav"),

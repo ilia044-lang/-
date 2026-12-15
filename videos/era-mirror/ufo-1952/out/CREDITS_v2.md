@@ -33,3 +33,10 @@
 ## Sound
 - Narration: synthetic voice (Kokoro TTS), the same voice as v1.
 - Effects (radar ping, paper, jet, clicks) synthesized for this film. Music bed: an original synthesized underscore.
+
+## Part 2 additions (s05 to s09)
+- Evening Star, Washington, 28 July 1952, "Experts Study 'Objects' Seen In Skies Again": Library of Congress, Chronicling America (sn83045462). Public domain.
+- Memorandum for Record, 26 July 1952, pages 1, 3, 4: National Archives, NAID 596293.
+- Film: MATS terminal, Washington, 1951 (ADC-8620, NARA via archive.org, PD); President Truman, 1951 newsreel (PresidentTrumanCallsUpon, PD).
+- Stills: F-94B 59th FIS 1952; F-94B formation (4th FIS); F-94B 61st FIS; F-94B with afterburner, Korea 1953: U.S. Air Force, public domain.
+- Quotes: Edward J. Ruppelt, The Report on Unidentified Flying Objects (1956), chapter 12; Al Chop's recollection as reported in accounts of the 1952 sightings.
