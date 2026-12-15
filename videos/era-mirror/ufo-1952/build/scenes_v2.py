@@ -143,7 +143,7 @@ def vmap(sc, t0, t1, center=(38.875, -77.0), mpp=0.02, labels=("WHITE HOUSE", "C
     sc.js.append(f'tl.fromTo("#{mid}",{{scale:{push[0]},x:{dx[0]}}},{{scale:{push[1]},x:{dx[1]},duration:{r(t1 - t0 + 0.15)},ease:"sine.inOut"}},{r(t0)});')
     return sid, xy, mid
 
-USGS = "map_usgs_1951_g.jpg"
+USGS = "map_usgs_1951_full.jpg"
 USGS_PT = {"WH": (1267, 1793), "CAP": (1602, 1913)}
 def onpage(sc, html_):
     """Put overlay html inside the last doc() page wrapper so it moves with the document camera."""
@@ -203,9 +203,9 @@ def s01(sc):
     fx(sc, "silence", l(6))
     # 14-15: line 7 Ruppelt and his book
     d7 = end(7) - l(7); a = l(7) + d7 * 0.55
-    sc.plate(l(7), a, "ruppelt", side="center", name="CAPT. EDWARD J. RUPPELT", sub="Head of Project Blue Book, 1951 to 1953", era="a", tilt=(-4, 3), focus="50% 30%")
-    fx(sc, "key", l(7) + 0.4); fx(sc, "key", l(7) + 0.62); fx(sc, "key", l(7) + 0.85)
-    typecard(sc, a, end(7), "THE REPORT ON UNIDENTIFIED FLYING OBJECTS\nEdward J. Ruppelt · 1956", size=46, color=CREAM)
+    sc.plate(l(7), end(7), "ruppelt", side="center", name="CAPT. EDWARD J. RUPPELT", sub="Head of Project Blue Book, 1951 to 1953", era="a", tilt=(-4, 3), focus="50% 30%")
+    lower(sc, a, end(7), "The Report on Unidentified Flying Objects", "Edward J. Ruppelt · Doubleday, 1956")
+    fx(sc, "key", a + 0.1); fx(sc, "key", a + 0.32); fx(sc, "key", a + 0.55)
     # 16-17: line 8 the open loop, then the title
     sc.radar(l(8), e(8) + 0.1, blips=[{"lat": 38.899, "lon": -77.03, "t": 0.2}], miles=4, labels=("WHITE HOUSE", "CAPITOL"), zoom=(1.0, 1.12))
     fx(sc, "ping", l(8) + 0.25); fx(sc, "drone_up", l(8))
@@ -218,7 +218,8 @@ def s02(sc):
     l, e, end = sc.l, sc.e, sc.end
     # 18-19: line 1 the release date, then a real page
     a = l(1) + (end(1) - l(1)) * 0.42
-    card(sc, 0, a, "December 11, 2026", size=96, color=STEEL, sub="Release 09 · UAP records", font="'IBM Plex Mono',monospace")
+    filelist(sc, 0, a, ["DOW-UAP-PR171", "DOW-UAP-PR172", "DOW-UAP-PR173", "DOW-UAP-D214", "DOW-UAP-D215", "DOW-UAP-D265", "DOW-UAP-D267", "DOW-UAP-PR159", "DOW-UAP-PR160"], head="RELEASE 09 · POSTED ONLINE")
+    sc.over(0.2, a, f'<div class="tx mono" style="left:260px;top:880px;width:1400px;font-size:64px;color:{CREAM};letter-spacing:.04em">December 11, 2026</div>')
     fx(sc, "burn", 0.0)
     doc(sc, a, end(1), "doc_d1_p3.jpg", (40, 60, 640, 360), (60, 80, 560, 300), cred="Memorandum for Record, 26 July 1952 · National Archives", era_tint="rgba(143,179,217,.06)")
     fx(sc, "page", a)
@@ -254,7 +255,7 @@ def s03(sc):
     film(sc, b, end(1), "b47", 0.5, push=(1.0, 1.03))
     fx(sc, "jet", b + 0.3)
     d = end(2) - l(2); a = l(2) + d * 0.5
-    film(sc, l(2), a, "cockpit", 0.0, push=(1.0, 1.03))
+    film(sc, l(2), a, "cockpit2", 0.0, push=(1.0, 1.03))
     film(sc, a, end(2), "streetcar", 0.0, push=(1.0, 1.04))
     # 33: "midsummer madness", on the real page of Haines's 1997 CIA study
     doc(sc, l(3), end(3), "doc_haines_p2.png", (300, 400, 640, 300), (420, 470, 420, 180), hls=[(560, 522, 118, 22, 0.9), (458, 548, 80, 20, 1.25)],
@@ -294,7 +295,7 @@ def s04(sc):
     film(sc, a, end(5), "tech", 0.0, push=(1.0, 1.03))
     # 46-49: the tower, a light in the sky, Andrews across the river
     d = end(6) - l(6); a, b = l(6) + d * 0.3, l(6) + d * 0.62
-    film(sc, l(6), a, "airport", 2.5, push=(1.04, 1.08))
+    film(sc, l(6), a, "cockpit", 0.5, push=(1.0, 1.04))
     sky = sc.uid("y")
     sc.clip(a, b, f'<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 120%,#1b1a24 0%,#07080c 60%,#030305 100%)"></div>'
                   f'<div id="{sky}" style="position:absolute;left:1180px;top:330px;width:18px;height:18px;border-radius:50%;background:#fff3d6;box-shadow:0 0 30px 12px rgba(255,214,150,.55)"></div><div class="recon2">RECONSTRUCTION</div>')
@@ -319,9 +320,9 @@ def s04(sc):
     film(sc, a, end(7), "wh", 3.0, push=(1.02, 1.06))
     # 52-53: 7,000 mph, then one blip jumps across
     a = l(8) + (end(8) - l(8)) * 0.6
-    c = sc.counter(l(8) + 0.1, 0, 7000, 160, 360, 230, cls="serif a", w=1600, align="center", dur=1.3)
-    sc.clip(l(8), a, f'<div style="position:absolute;inset:0;background:#050505"></div>{c}<div class="tx mono" style="left:160px;top:660px;width:1600px;text-align:center;font-size:44px;color:{CREAM}">MILES AN HOUR · RADAR ESTIMATE</div>')
-    sc.radar(a, sc.dur, blips=[{"lat": 38.95, "lon": -77.25, "t": 0.0, "to": (38.75, -76.80, 0.35), "ease": "power3.in"}], miles=20, zoom=(1.0, 1.0))
+    c = sc.counter(l(8) + 0.1, 0, 7000, 1180, 330, 150, cls="serif a", w=640, align="right", dur=1.3)
+    sc.radar(l(8), sc.dur, blips=[{"lat": 38.95, "lon": -77.25, "t": a - l(8), "to": (38.75, -76.80, 0.35), "ease": "power3.in"}], miles=20, zoom=(1.0, 1.03),
+             extra=f'{c}<div class="tx mono" style="left:1180px;top:500px;width:640px;text-align:right;font-size:30px;color:{CREAM}">MPH · RADAR ESTIMATE</div>')
     fx(sc, "hit", a + 0.3); fx(sc, "silence", a + 0.5)
 
 # s01 is amber (1952) in the plan, s02 steel (2026), s03/s04 amber
