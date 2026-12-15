@@ -1,23 +1,33 @@
-{"scenes": [
- {"id": "sha", "lines": [
-  "A few fighter jets helped bring down a government.",
-  "December 10, 1976.",
-  "Israel's first F-15s arrive from America. A huge day for the air force.",
-  "There is a ceremony. And it runs too close to the start of the Sabbath.",
-  "A religious party in Rabin's coalition calls it a desecration. When a no-confidence vote comes, its ministers won't back him.",
-  "So Rabin dissolves his own government.",
-  "Months later, his party loses power for the first time in Israel's history.",
-  "Fifty years later, to the day, Israel swore in another former army chief.",
-  "Gadi Eisenkot. Fifty-eight votes to fifty. One lost vote can bring his government down."
- ]},
- {"id": "shb", "lines": [
-  "This hijacked plane links two Israeli prime ministers.",
-  "May 1972.",
-  "Hijackers force a Sabena airliner down near Tel Aviv. Commandos rush it, dressed as aircraft mechanics.",
-  "Their commander is Ehud Barak. In about ten minutes, the plane is retaken.",
-  "One of the officers under his command that day is a young Benjamin Netanyahu.",
-  "Twenty-seven years later, they meet again. In the race for prime minister.",
-  "The commander wins. Fifty-six percent to forty-four.",
-  "Today, Netanyahu leads the opposition again. Facing another former army chief."
- ]}
-]}
+{
+ "scenes": [
+  {
+   "id": "sha",
+   "lines": [
+    "A few fighter jets helped bring down a government.",
+    "December 10, 1976.",
+    "Israel's first F-15s arrive from America. A huge day for the air force.",
+    "There is a ceremony. And it runs too close to the start of the Sabbath.",
+    "A religious party in Rabin's coalition calls it a desecration. When a no-confidence vote comes, its ministers won't back him.",
+    "So Rabin dissolves his own government.",
+    "Months later, his party loses power for the first time in Israel's history.",
+    "Fifty years later, to the day, Israel swore in another former army chief.",
+    "Gadi Eisenkot. Fifty-eight votes to fifty. One lost vote can bring his government down.",
+    "Subscribe to Era Mirror."
+   ]
+  },
+  {
+   "id": "shb",
+   "lines": [
+    "This hijacked plane links two Israeli prime ministers.",
+    "May 1972.",
+    "Hijackers force a Sabena airliner down near Tel Aviv. Commandos rush it, dressed as aircraft mechanics.",
+    "Their commander is Ehud Barak. In about ten minutes, the plane is retaken.",
+    "One of the officers under his command that day is a young Benjamin Netanyahu.",
+    "Twenty-seven years later, they meet again. In the race for prime minister.",
+    "The commander wins. Fifty-six percent to forty-four.",
+    "Today, Netanyahu leads the opposition again. Facing another former army chief.",
+    "Subscribe to Era Mirror."
+   ]
+  }
+ ]
+}

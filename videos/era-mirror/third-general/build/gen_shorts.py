@@ -10,7 +10,7 @@ AMBER, CYAN, RED, INK, GROUND = "#e6a94e", "#56c8f5", "#ff4b3a", "#f3efe6", "#0a
 ERA = {"a": AMBER, "c": CYAN, "n": INK}
 esc = html.escape
 VO = ROOT / "assets/audio/vo_en"
-GAP, LEAD, TAIL = 0.22, 0.12, 1.4
+GAP, LEAD, TAIL = 0.22, 0.12, 0.6
 
 SHORTS = {
     "sha": {
@@ -25,7 +25,11 @@ SHORTS = {
             ("sha_06", "So Rabin dissolves his own government.", {"v": "paper", "era": "a", "tag": "WHAT CAME NEXT", "head": "ISRAEL · 1976 TO 1977", "lines": ["December 1976: government dissolved.", "May 1977: early elections.", "Labor: out of power, for the first time."]}),
             ("sha_07", "Months later, his party loses power for the first time in Israel's history.", None),
             ("sha_08", "Fifty years later, to the day, Israel swore in another former army chief.", {"v": "big", "big": "50", "sub": "YEARS · TO THE DAY", "era": "c", "tag": "10 DEC 1976 → 10 DEC 2026", "delay": 0.3}),
-            ("sha_09", "Gadi Eisenkot. Fifty-eight votes to fifty. One lost vote can bring his government down.", {"v": "photo", "slug": "eisenkot_portrait", "era": "c", "tag": "10 DECEMBER 2026", "name": "GADI EISENKOT · PRIME MINISTER", "cred": "Yahav Trudler · CC BY-SA 3.0", "pos": "55% 30%"}),
+            ("sha_09", "Gadi Eisenkot. Fifty-eight votes to fifty. One lost vote can bring his government down.", [
+                {"v": "photo", "slug": "eisenkot_portrait", "era": "c", "tag": "10 DECEMBER 2026", "name": "GADI EISENKOT · PRIME MINISTER", "cred": "Yahav Trudler · CC BY-SA 3.0", "pos": "55% 30%"},
+                {"off": 1.3, "v": "bigtext", "big": "58 TO 50", "sub": "KNESSET CONFIDENCE VOTE", "era": "c", "tag": "10 DECEMBER 2026", "size": 190},
+                {"off": 3.4, "v": "full", "slug": "eisenkot_portrait", "era": "c", "tag": "ONE VOTE", "cred": "Yahav Trudler · CC BY-SA 3.0", "origin": "55% 28%", "push": 1.05}]),
+            ("sha_10", "Subscribe to Era Mirror.", {"v": "full", "slug": "f15_sunset", "era": "a", "tag": "ISRAELI AIR FORCE", "cred": "F-15, 2019 · Davidi Vardi, PikiWiki · CC BY 2.5", "origin": "50% 50%", "rev": True, "pill": True, "cap1": True}),
         ],
     },
     "shb": {
@@ -39,7 +43,10 @@ SHORTS = {
             ("shb_05", "One of the officers under his command that day is a young Benjamin Netanyahu.", {"v": "paper", "era": "a", "tag": "THE TWIST", "head": "SABENA RAID · 9 MAY 1972", "lines": ["Commander: Ehud Barak.", "One of his officers: Benjamin Netanyahu."]}),
             ("shb_06", "Twenty-seven years later, they meet again. In the race for prime minister.", {"v": "split", "a": "barak_portrait_1999", "b": "knesset_1996_swearing", "posb": "28% 30%", "cols": ["#e6a94e", "#e6a94e"], "na": "BARAK · 1999", "nb": "NETANYAHU · 1996", "era": "a", "tag": "MAY 1999 · BARAK VS NETANYAHU", "cred": "Government Press Office (Israel) · CC BY-SA 3.0 | National Library of Israel, Dan Hadani / IPPA · CC BY 4.0"}),
             ("shb_07", "The commander wins. Fifty-six percent to forty-four.", {"v": "big", "big": "56", "sub": "PERCENT", "era": "a", "tag": "17 MAY 1999", "delay": 0.2}),
-            ("shb_08", "Today, Netanyahu leads the opposition again. Facing another former army chief.", {"v": "photo", "slug": "eisenkot_portrait", "era": "c", "tag": "DECEMBER 2026", "name": "GADI EISENKOT · PRIME MINISTER", "cred": "Yahav Trudler · CC BY-SA 3.0", "pos": "55% 30%"}),
+            ("shb_08", "Today, Netanyahu leads the opposition again. Facing another former army chief.", [
+                {"v": "photo", "slug": "knesset_hall", "era": "c", "tag": "THE KNESSET · TODAY", "name": "NETANYAHU: OPPOSITION LEADER", "cred": "Knesset hall · Beit HaShalom, Wikimedia Commons · attribution"},
+                {"off": 3.0, "v": "photo", "slug": "eisenkot_cos", "era": "c", "tag": "DECEMBER 2026", "name": "EISENKOT · IDF CHIEF OF STAFF 2015 TO 2019", "cred": "U.S. Embassy Tel Aviv, 2016 · CC BY 2.0", "pos": "50% 25%"}]),
+            ("shb_09", "Subscribe to Era Mirror.", {"v": "full", "slug": "sabena_2", "era": "a", "tag": "LOD AIRPORT", "cred": "Ron Ilan, IDF Spokesperson's Unit · CC BY-SA 3.0", "origin": "40% 30%", "rev": True, "pill": True, "cap1": True}),
         ],
     },
 }
@@ -108,14 +115,13 @@ def build(key):
             js.append(f'tl.fromTo("#{cid}-in",{{opacity:0}},{{opacity:1,duration:{fade},ease:"power2.out"}},{t0:.3f});')
         return cid
     # visual shots: a beat with vis=None keeps the previous visual
-    i = 0
-    while i < len(S["beats"]):
-        wid, text, vis = S["beats"][i]
-        j = i + 1
-        while j < len(S["beats"]) and S["beats"][j][2] is None:
-            j += 1
-        t0 = 0 if i == 0 else T[i][0] - 0.1
-        t1 = (T[j][0] - 0.1) if j < len(S["beats"]) else total
+    segs = []  # a beat may carry a list of visuals; "off" starts one that many seconds into its line
+    for bi, (wid, text, vis) in enumerate(S["beats"]):
+        if vis is None: continue
+        for v in (vis if isinstance(vis, list) else [vis]):
+            segs.append((0 if not segs else T[bi][0] + v.get("off", 0) - 0.1, v))
+    for i, (t0, vis) in enumerate(segs):
+        t1 = segs[i + 1][0] if i + 1 < len(segs) else total
         d = t1 - t0 + 0.3
         era = vis["era"]
         tag = f'<div class="tag" style="color:{ERA[era]}">{esc(vis["tag"])}</div>' + ('<div class="recon">3D RECONSTRUCTION</div>' if vis.get("recon") else "")
@@ -169,15 +175,18 @@ def build(key):
             inner = f'<div class="fill"></div>{cards}{tag}{bar}'
         elif vis["v"] == "full":
             inner = f'<img id="{uid}" src="assets/img/{vis["slug"]}_g.jpg" alt="" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;object-position:{vis.get("origin", "50% 50%")}"><div class="shade" style="background:linear-gradient(180deg, rgba(10,11,14,.35) 0%, rgba(10,11,14,0) 30%, rgba(10,11,14,0) 52%, rgba(10,11,14,.6) 70%, rgba(10,11,14,.9) 100%)"></div>{tag}{bar}'
-            js.append(f'tl.fromTo("#{uid}",{{scale:1.0,transformOrigin:"{vis.get("origin", "46% 50%")}"}},{{scale:1.12,duration:{d:.3f},ease:"none"}},{t0:.3f});')
+            s0, s1 = (1.04, 1.0) if vis.get("rev") else (1.0, vis.get("push", 1.12))  # "rev" ends on the opening frame so the loop is seamless
+            js.append(f'tl.fromTo("#{uid}",{{scale:{s0},transformOrigin:"{vis.get("origin", "46% 50%")}"}},{{scale:{s1},duration:{t1 - t0:.3f},ease:"none"}},{t0:.3f});')
         elif vis["v"] == "bigtext":
             inner = f'<div class="fill"></div><div class="hook" id="{uid}" style="top:430px;font-size:{vis.get("size", 300)}px;color:{ERA[era]}">{esc(vis["big"])}</div><div class="name" id="{uid}-s" style="top:820px;font-size:46px;color:{INK}">{esc(vis["sub"])}</div>{tag}{bar}'
             js.append(f'tl.fromTo("#{uid}",{{opacity:0,scale:1.25,filter:"blur(12px)"}},{{opacity:1,scale:1,filter:"blur(0px)",duration:0.55,ease:"power3.out"}},{t0 + 0.05:.3f});')
             js.append(f'tl.fromTo("#{uid}-s",{{opacity:0,y:20}},{{opacity:1,y:0,duration:0.4,ease:"power2.out"}},{t0 + 0.45:.3f});')
         if vis.get("cred"):
             inner += f'<div class="cred" data-layout-ignore>{esc(vis["cred"])}</div>'
+        if vis.get("pill"):
+            inner += f'<div id="{uid}-pill" style="position:absolute;left:0;top:1350px;width:1080px;text-align:center"><span style="display:inline-block;padding:16px 40px 14px;border-radius:48px;background:{AMBER};color:{GROUND};font-family:\'IBM Plex Mono\',monospace;font-weight:700;font-size:40px;letter-spacing:.14em">SUBSCRIBE</span></div>'
+            js.append(f'tl.fromTo("#{uid}-pill",{{opacity:0,y:16}},{{opacity:1,y:0,duration:0.3,ease:"power2.out"}},{t0 + 0.25:.3f});')
         clip(t0, t1, inner)
-        i = j
     # hook text: on frame 0, different words from the spoken line
     a, b = S["hook_text"]
     z[0] += 1
@@ -186,7 +195,7 @@ def build(key):
     # captions: one group at a time, inside the safe band
     for bi, (wid, text, vis) in enumerate(S["beats"]):
         t0, t1 = T[bi]
-        gs = groups(text)
+        gs = [text.replace("Era Mirror", "Era\u00a0Mirror")] if (vis or {}) and not isinstance(vis, list) and vis.get("cap1") else groups(text)
         tot = sum(len(g) for g in gs)
         cur = t0
         for gi, g in enumerate(gs):

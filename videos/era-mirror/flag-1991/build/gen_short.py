@@ -10,7 +10,7 @@ AMBER, CYAN, RED, INK, GROUND = "#e6a94e", "#56c8f5", "#ff4b3a", "#f3efe6", "#0a
 ERA = {"a": AMBER, "c": CYAN, "n": INK}
 esc = html.escape
 VO = ROOT / "assets/audio/vo_en"
-GAP, LEAD, TAIL = 0.22, 0.12, 1.4
+GAP, LEAD, TAIL = 0.22, 0.12, 0.6
 
 SHORTS = {
     "f": {
@@ -20,14 +20,15 @@ SHORTS = {
             ("f_01", "This flag comes down tonight.", {"v": "full", "slug": "flag_1991", "era": "a", "tag": "THE KREMLIN", "cred": "Photo: fdecomite, 1991 · CC BY 2.0"}),
             ("f_02", "Christmas Day, 1991.", {"v": "bigtext", "big": "1991", "sub": "25 DECEMBER · MOSCOW", "era": "a", "tag": "THE LAST NIGHT", "size": 330}),
             ("f_03", "At seven p.m., Mikhail Gorbachev goes on live TV and resigns.", {"v": "photo", "slug": "gorb_1991", "era": "a", "tag": "7:00 PM · MOSCOW TIME", "name": "MIKHAIL GORBACHEV · 1991", "cred": "Photo: Leo Medvedev · CC BY-SA 4.0"}),
-            ("f_04", "To sign it, his own pen won't write. So he borrows one.", {"v": "paper", "era": "a", "tag": "THE PEN", "head": "25 DECEMBER 1991 · THE KREMLIN", "lines": ["His own pen: would not write.", "Borrowed pen: Tom Johnson's.", "Tom Johnson: president of CNN."]}),
-            ("f_05", "From the president of CNN. An American TV network.", None),
+            ("f_04", "To sign it, his own pen won't write. So he borrows one.", {"off": 1.9, "v": "paper", "era": "a", "tag": "THE PEN", "head": "25 DECEMBER 1991 · THE KREMLIN", "lines": ["His own pen: would not write.", "Borrowed pen: Tom Johnson's.", "Tom Johnson: president of CNN."]}),
+            ("f_05", "From the president of CNN. An American TV network.", {"off": 0.9, "v": "bigtext", "big": "CNN", "sub": "AN AMERICAN TV NETWORK", "era": "c", "tag": "WHOSE PEN", "size": 300}),
             ("f_06", "At seven thirty-five, the red flag comes down over the Kremlin.", {"v": "doc", "slug": "doc_act", "era": "a", "tag": "THE KREMLIN'S OWN RECORD", "boxes": [(33.3, 18.8, 29.5, 2.9), (10.2, 29.6, 30.0, 2.9)], "focus": (36, 24), "cred": "Official record, 25 Dec 1991 · Public domain", "gap": 3.0}),
             ("f_07", "Ten minutes later, the Russian tricolor goes up.", None),
-            ("f_08", "And in Moscow, it wasn't even Christmas. Russian Christmas falls on January seventh.", {"v": "bigtext", "big": "7 JAN", "sub": "RUSSIAN ORTHODOX CHRISTMAS", "era": "a", "tag": "NOT CHRISTMAS IN MOSCOW", "size": 280}),
+            ("f_08", "And in Moscow, it wasn't even Christmas. Russian Christmas falls on January seventh.", [{"v": "photo", "slug": "kremlin_1991b", "era": "a", "tag": "MOSCOW · 1991", "name": "THE KREMLIN · 1991", "cred": "Photo: fdecomite, 1991 · CC BY 2.0"}, {"off": 3.0, "v": "bigtext", "big": "7 JAN", "sub": "RUSSIAN ORTHODOX CHRISTMAS", "era": "a", "tag": "NOT CHRISTMAS IN MOSCOW", "size": 280}]),
             ("f_09", "The Soviet Union never made it to sixty-nine.", {"v": "big", "big": "68", "sub": "YEARS · 361 DAYS", "era": "a", "tag": "30 DEC 1922 → 26 DEC 1991", "delay": 0.3}),
             ("f_10", "This year, its old rival, America, turned two hundred and fifty.", {"v": "big", "big": "250", "sub": "YEARS · 4 JULY 2026", "era": "c", "tag": "THE UNITED STATES", "delay": 0.3}),
             ("f_11", "Today, a different flag flies over the same dome.", {"v": "photo", "slug": "senate_today", "era": "c", "tag": "THE SAME DOME · TODAY", "name": "THE KREMLIN SENATE · 2021", "cred": "Photo: shakko · CC BY-SA 4.0", "pos": "62% 50%"}),
+            ("f_12", "Subscribe to Era Mirror.", {"v": "full", "slug": "flag_1991", "era": "a", "tag": "THE KREMLIN", "rev": True, "pill": True, "cap1": True}),
         ],
     },
 }
@@ -92,14 +93,13 @@ def build(key):
             js.append(f'tl.fromTo("#{cid}-in",{{opacity:0}},{{opacity:1,duration:{fade},ease:"power2.out"}},{t0:.3f});')
         return cid
     # visual shots: a beat with vis=None keeps the previous visual
-    i = 0
-    while i < len(S["beats"]):
-        wid, text, vis = S["beats"][i]
-        j = i + 1
-        while j < len(S["beats"]) and S["beats"][j][2] is None:
-            j += 1
-        t0 = 0 if i == 0 else T[i][0] - 0.1
-        t1 = (T[j][0] - 0.1) if j < len(S["beats"]) else total
+    segs = []  # a beat may carry a list of visuals; "off" starts one that many seconds into its line
+    for bi, (wid, text, vis) in enumerate(S["beats"]):
+        if vis is None: continue
+        for v in (vis if isinstance(vis, list) else [vis]):
+            segs.append((0 if not segs else T[bi][0] + v.get("off", 0) - 0.1, v))
+    for i, (t0, vis) in enumerate(segs):
+        t1 = segs[i + 1][0] if i + 1 < len(segs) else total
         d = t1 - t0 + 0.3
         era = vis["era"]
         tag = f'<div class="tag" style="color:{ERA[era]}">{esc(vis["tag"])}</div>' + ('<div class="recon">3D RECONSTRUCTION</div>' if vis.get("recon") else "")
@@ -149,15 +149,18 @@ def build(key):
             inner = f'<div class="fill"></div>{cards}{tag}{bar}'
         elif vis["v"] == "full":
             inner = f'<img id="{uid}" src="assets/img/{vis["slug"]}_g.jpg" alt="" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"><div class="shade" style="background:linear-gradient(180deg, rgba(10,11,14,.35) 0%, rgba(10,11,14,0) 30%, rgba(10,11,14,0) 52%, rgba(10,11,14,.6) 70%, rgba(10,11,14,.9) 100%)"></div>{tag}{bar}'
-            js.append(f'tl.fromTo("#{uid}",{{scale:1.0,transformOrigin:"46% 50%"}},{{scale:1.12,duration:{d:.3f},ease:"none"}},{t0:.3f});')
+            s0, s1 = (1.04, 1.0) if vis.get("rev") else (1.0, 1.12)  # "rev" ends on the opening frame so the loop is seamless
+            js.append(f'tl.fromTo("#{uid}",{{scale:{s0},transformOrigin:"46% 50%"}},{{scale:{s1},duration:{t1 - t0:.3f},ease:"none"}},{t0:.3f});')
         elif vis["v"] == "bigtext":
             inner = f'<div class="fill"></div><div class="hook" id="{uid}" style="top:430px;font-size:{vis.get("size", 300)}px;color:{ERA[era]}">{esc(vis["big"])}</div><div class="name" id="{uid}-s" style="top:820px;font-size:46px;color:{INK}">{esc(vis["sub"])}</div>{tag}{bar}'
             js.append(f'tl.fromTo("#{uid}",{{opacity:0,scale:1.25,filter:"blur(12px)"}},{{opacity:1,scale:1,filter:"blur(0px)",duration:0.55,ease:"power3.out"}},{t0 + 0.05:.3f});')
             js.append(f'tl.fromTo("#{uid}-s",{{opacity:0,y:20}},{{opacity:1,y:0,duration:0.4,ease:"power2.out"}},{t0 + 0.45:.3f});')
         if vis.get("cred"):
             inner += f'<div class="cred" data-layout-ignore>{esc(vis["cred"])}</div>'
+        if vis.get("pill"):
+            inner += f'<div id="{uid}-pill" style="position:absolute;left:0;top:1350px;width:1080px;text-align:center"><span style="display:inline-block;padding:16px 40px 14px;border-radius:48px;background:{AMBER};color:{GROUND};font-family:\'IBM Plex Mono\',monospace;font-weight:700;font-size:40px;letter-spacing:.14em">SUBSCRIBE</span></div>'
+            js.append(f'tl.fromTo("#{uid}-pill",{{opacity:0,y:16}},{{opacity:1,y:0,duration:0.3,ease:"power2.out"}},{t0 + 0.25:.3f});')
         clip(t0, t1, inner)
-        i = j
     # hook text: on frame 0, different words from the spoken line
     a, b = S["hook_text"]
     z[0] += 1
@@ -166,7 +169,7 @@ def build(key):
     # captions: one group at a time, inside the safe band
     for bi, (wid, text, vis) in enumerate(S["beats"]):
         t0, t1 = T[bi]
-        gs = groups(text)
+        gs = [text.replace("Era Mirror", "Era\u00a0Mirror")] if (vis or {}) and not isinstance(vis, list) and vis.get("cap1") else groups(text)
         tot = sum(len(g) for g in gs)
         cur = t0
         for gi, g in enumerate(gs):

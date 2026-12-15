@@ -1,6 +1,6 @@
 # Era Mirror: UFOs Over the White House, 1952
 
-Not uploaded. Ilia uploads. Files: `out/ufo_final.mp4` (9:00, 1080p, -14 LUFS) · `out/subtitles_en.srt`
+Not uploaded. Ilia uploads. Files: `ufo_1952_film_web.mp4` (9:00, 1080p, -14 LUFS; this is the file on the videos branch) · `subtitles_en.srt`
 
 ## Title
 UFOs Over the White House, 1952. The Files Are Out
@@ -39,4 +39,3 @@ Archival images and film (public domain unless noted): U.S. Air Force film, Nati
 
 ## Studio settings
 Altered or synthetic content: Yes (synthetic narration). Not made for kids. Captions: subtitles_en.srt.
-Note: the line "Fifty-seven years ago this week" (Blue Book closed 17 Dec 1969) is true if published 13 to 20 December.
