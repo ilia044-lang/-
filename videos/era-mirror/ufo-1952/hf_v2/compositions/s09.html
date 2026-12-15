@@ -1,0 +1,61 @@
+<template>
+  <style>
+#root { position:absolute; inset:0; background:#0a0b0e; overflow:hidden; font-family:'IBM Plex Mono',monospace; color:#f3efe6; }
+.shot { position:absolute; left:0; top:0; width:1920px; height:1080px; overflow:hidden; }
+.in { position:absolute; left:0; top:0; width:1920px; height:1080px; }
+.fill { position:absolute; left:0; top:0; width:1920px; height:1080px; background:radial-gradient(ellipse at 28% 18%, #20232b 0%, #111318 38%, #0a0b0e 78%); }
+.pbg { position:absolute; left:-120px; top:-70px; width:2160px; height:1220px; object-fit:cover; }
+.shade { position:absolute; left:0; top:0; width:1920px; height:1080px; background:radial-gradient(ellipse at 50% 45%, rgba(10,11,14,0) 30%, rgba(10,11,14,.82) 100%); }
+.pcard { position:absolute; box-shadow:0 40px 90px rgba(0,0,0,.65), 0 0 0 10px #efe8d8, 0 0 0 11px rgba(0,0,0,.4); background:#111; }
+.pcard img { display:block; width:100%; height:100%; object-fit:cover; }
+.cv { position:absolute; left:0; top:0; width:1920px; height:1080px; }
+.tx { position:absolute; line-height:1.12; }
+.tx .w { display:inline-block; white-space:pre; }
+.serif { font-family:'Playfair Display',serif; font-weight:700; letter-spacing:-.01em; }
+.mono { font-family:'IBM Plex Mono',monospace; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+.a { color:#e6a94e; } .c { color:#56c8f5; } .n { color:#f3efe6; } .r { color:#ff4b3a; } .dim { color:rgba(243,239,230,.62); }
+.hud { position:absolute; left:96px; top:64px; font-size:28px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; padding:10px 18px 9px; border-left:6px solid currentColor; background:rgba(10,11,14,.72); }
+.src { position:absolute; left:96px; top:980px; font-size:28px; letter-spacing:.06em; color:rgba(243,239,230,.78); padding:8px 14px; background:rgba(10,11,14,.72); }
+.src b { color:#f3efe6; font-weight:700; }
+.cred { position:absolute; right:96px; top:70px; font-size:17px; letter-spacing:.04em; color:rgba(243,239,230,.6); padding:6px 10px; background:rgba(10,11,14,.6); text-align:right; }
+.recon { position:absolute; right:96px; top:64px; font-size:28px; font-weight:700; letter-spacing:.16em; padding:9px 16px 8px; border:2px solid rgba(243,239,230,.7); color:#f3efe6; background:rgba(10,11,14,.6); }
+.recon2 { position:absolute; left:96px; bottom:60px; font-size:20px; font-weight:700; letter-spacing:.18em; padding:6px 12px; border:1.5px solid rgba(243,239,230,.55); color:rgba(243,239,230,.8); background:rgba(5,10,7,.6); text-transform:uppercase; }
+.flood { position:absolute; left:0; top:0; width:1920px; height:1080px; }
+.paper { position:absolute; background:#ece3cf; color:#1c1a16; box-shadow:0 50px 110px rgba(0,0,0,.7); padding:64px 72px; font-family:'IBM Plex Mono',monospace; font-weight:400; font-size:30px; line-height:1.5; }
+.paper .ph { font-size:28px; letter-spacing:.12em; text-transform:uppercase; color:#5a5346; border-bottom:2px solid #5a5346; padding-bottom:14px; margin-bottom:26px; font-weight:700; }
+.paper .pl { margin-bottom:14px; }
+.paper .hl { background-image:linear-gradient(rgba(255,75,58,.42),rgba(255,75,58,.42)); background-repeat:no-repeat; background-position:0 60%; background-size:0% 78%; font-weight:700; }
+.row { position:absolute; left:160px; width:1600px; height:108px; }
+.row .k { position:absolute; left:0; top:0; width:330px; font-size:28px; line-height:1.25; letter-spacing:.1em; color:rgba(243,239,230,.6); text-transform:uppercase; font-weight:700; padding-top:8px; }
+.row .l, .row .rr { position:absolute; top:0; width:610px; font-family:'Playfair Display',serif; font-weight:700; font-size:44px; line-height:1.14; }
+.row .l { left:360px; color:#e6a94e; } .row .rr { left:1010px; color:#56c8f5; }
+.rule { position:absolute; height:2px; background:rgba(243,239,230,.28); }
+.bar { position:absolute; }
+.sil { position:absolute; }
+</style>
+  <div id="root" data-composition-id="s09" data-width="1920" data-height="1080">
+    <div id="s09-s2" class="clip shot" data-start="0.000" data-duration="4.946" data-track-index="2" style="z-index:2"><div class="in" id="s09-s2-in"><div style="position:absolute;inset:0;background:#050505"></div><div id="s09-k1" class="tx" style="left:160px;top:498px;width:1600px;text-align:center;font-family:'Courier Prime',monospace;font-weight:700;font-size:70px;color:#e6a94e;white-space:pre"></div></div></div>
+    <div id="s09-s4" class="clip shot" data-start="4.796" data-duration="2.970" data-track-index="3" style="z-index:3"><div class="in" id="s09-s4-in"><video id="s09-v3" class="clip" src="assets/vid/truman.mp4" muted playsinline data-start="4.796" data-duration="3.120" data-media-start="0.00" data-playback-rate="1.0" data-track-index="102" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover;filter:contrast(1.06) saturate(.85);"></video><div class="flood" style="background:rgba(230,169,78,.10)"></div><div class="shade" style="opacity:.7"></div><div class="cred" data-layout-ignore>President Truman, 1951 · newsreel · NARA · PD</div></div></div>
+    <div id="s09-s6" class="clip shot" data-start="7.616" data-duration="4.380" data-track-index="4" style="z-index:4"><div class="in" id="s09-s6-in"><div style="position:absolute;inset:0;background:#0d0c0a"></div><div id="s09-d5" style="position:absolute;left:0;top:0;width:720px;height:929px;transform-origin:0 0;box-shadow:0 40px 120px rgba(0,0,0,.8)"><img src="assets/img/doc_d1_p4.jpg" style="position:absolute;left:0;top:0;width:720px;height:929px;filter:sepia(.18) contrast(1.05)"><div id="s09-d5-h0" style="position:absolute;left:70px;top:188px;width:640px;height:26px;background:rgba(230,169,78,.5);mix-blend-mode:multiply;transform-origin:0 50%;transform:scaleX(0)"></div><div id="s09-d5-h1" style="position:absolute;left:70px;top:216px;width:470px;height:26px;background:rgba(230,169,78,.5);mix-blend-mode:multiply;transform-origin:0 50%;transform:scaleX(0)"></div></div><div class="flood" style="background:rgba(230,169,78,.05)"></div><div class="shade" style="opacity:.6"></div><div class="cred">Memorandum for Record, 26 July 1952 (item 7) · National Archives</div></div></div>
+    <div id="s09-s8" class="clip shot" data-start="11.847" data-duration="2.521" data-track-index="5" style="z-index:5"><div class="in" id="s09-s8-in"><div id="s09-i7" style="position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:50.0% 32.0%"><img src="assets/img/ruppelt_g.jpg" style="position:absolute;left:-384px;top:-310px;width:2688px;height:2655px;filter:grayscale(1) contrast(1.08)"></div><div class="flood" style="background:rgba(230,169,78,.08)"></div><div class="shade" style="opacity:.55"></div><div class="cred">Capt. Edward J. Ruppelt · Public domain</div></div></div>
+    <div id="s09-s10" class="clip shot" data-start="14.218" data-duration="3.275" data-track-index="6" style="z-index:6"><div class="in" id="s09-s10-in"><div style="position:absolute;inset:0;background:#0d0c0a"></div><div id="s09-d9" style="position:absolute;left:0;top:0;width:506px;height:2598px;transform-origin:0 0;box-shadow:0 40px 120px rgba(0,0,0,.8)"><img src="assets/img/news_0728_p20.jpg" style="position:absolute;left:0;top:0;width:506px;height:2598px;filter:sepia(.18) contrast(1.05)"><div id="s09-d9-h0" style="position:absolute;left:133px;top:2442px;width:322px;height:26px;background:rgba(230,169,78,.5);mix-blend-mode:multiply;transform-origin:0 50%;transform:scaleX(0)"></div><div id="s09-d9-h1" style="position:absolute;left:50px;top:2467px;width:405px;height:29px;background:rgba(230,169,78,.5);mix-blend-mode:multiply;transform-origin:0 50%;transform:scaleX(0)"></div><div id="s09-d9-h2" style="position:absolute;left:52px;top:2501px;width:48px;height:20px;background:rgba(230,169,78,.5);mix-blend-mode:multiply;transform-origin:0 50%;transform:scaleX(0)"></div></div><div class="flood" style="background:rgba(230,169,78,.05)"></div><div class="shade" style="opacity:.6"></div><div class="cred">Evening Star, Washington, 28 July 1952 · Library of Congress, Chronicling America · Public domain</div></div></div>
+    
+  </div>
+  <script src="lib/em3d.js"></script>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      (function(){var el=document.getElementById("s09-k1"),s="July 28, 1952 \u00b7 10:00 a.m.",o={n:0};tl.fromTo(o,{n:0},{n:s.length,duration:1.44,ease:"none",onUpdate:function(){el.textContent=s.slice(0,Math.round(o.n));}},0.100);})();
+      tl.fromTo("#s09-v3",{scale:1.0},{scale:1.04,duration:3.120,ease:"none"},4.796);
+      tl.to("#s09-d5-h0",{scaleX:1,duration:0.4,ease:"power1.inOut"},7.916);
+      tl.to("#s09-d5-h1",{scaleX:1,duration:0.4,ease:"power1.inOut"},8.316);
+      tl.fromTo("#s09-d5",{x:119.1,y:51.4,scale:2.2727},{x:60.0,y:2.5,scale:2.5000,duration:4.380,ease:"sine.inOut"},7.616);
+      tl.fromTo("#s09-i7",{scale:1.06,x:0},{scale:1.0,x:0,duration:2.521,ease:"sine.inOut"},11.847);
+      tl.to("#s09-d9-h0",{scaleX:1,duration:0.4,ease:"power1.inOut"},14.568);
+      tl.to("#s09-d9-h1",{scaleX:1,duration:0.4,ease:"power1.inOut"},14.868);
+      tl.to("#s09-d9-h2",{scaleX:1,duration:0.4,ease:"power1.inOut"},15.168);
+      tl.fromTo("#s09-d9",{x:615.0,y:-2843.9,scale:1.3636},{x:360.8,y:-5337.2,scale:2.3684,duration:3.425,ease:"sine.inOut"},14.218);
+      window.__timelines["s09"] = tl;
+    })();
+  </script>
+</template>

@@ -222,7 +222,9 @@ class Scene:
         dx = (lon - c[1]) * 53.8; dy = (lat - c[0]) * 69.0
         k = R / miles
         return cx + dx * k, cy - dy * k
-    def radar(self, t0, t1, blips=(), labels=("WHITE HOUSE", "CAPITOL", "NATIONAL AIRPORT", "ANDREWS AFB"), miles=20, extra="", period=4.0, zoom=(1.0, 1.06), clock=None):
+    def radar(self, t0, t1, blips=(), labels=("WHITE HOUSE", "CAPITOL", "NATIONAL AIRPORT", "ANDREWS AFB"), miles=20, extra="", period=4.0, zoom=(1.0, 1.06), clock=None, focus=None, lock=None, ease="sine.inOut"):
+        """v2: focus=(lat,lon) puts the camera move on that point (push on a blip / pull back from it).
+        lock=(lat,lon,t_on,t_break or None): amber lock-on brackets over a point, optionally breaking."""
         """Green PPI scope. blips: dicts {lat,lon,t (sec from t0), out (optional), to:(lat,lon,dur) optional}."""
         R, cx, cy = 430, 960, 540
         rid = self.uid("r")
@@ -267,7 +269,21 @@ class Scene:
                  f'<div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 2px,rgba(0,0,0,0) 2px 4px);pointer-events:none"></div>'
                  f'<div class="recon2">RECONSTRUCTION</div>{extra}')
         sid = self.clip(t0, t1, inner)
-        self.js.append(f'tl.fromTo("#{gid}",{{scale:{zoom[0]},transformOrigin:"50% 50%"}},{{scale:{zoom[1]},duration:{r2(d)},ease:"sine.inOut"}},{r2(t0)});')
+        if focus:
+            fx_, fy_ = self.rxy(focus[0], focus[1], R, miles); org = f"{fx_ / 19.2:.1f}% {fy_ / 10.8:.1f}%"
+        else:
+            org = "50% 50%"
+        self.js.append(f'tl.fromTo("#{gid}",{{scale:{zoom[0]},transformOrigin:"{org}"}},{{scale:{zoom[1]},duration:{r2(d)},ease:"{ease}"}},{r2(t0)});')
+        if lock:
+            lx, ly = self.rxy(lock[0], lock[1], R, miles); lid = self.uid("L")
+            br = "".join(f'<div style="position:absolute;{a}:0;{b}:0;width:22px;height:22px;border-{a}:4px solid #e6a94e;border-{b}:4px solid #e6a94e"></div>' for a, b in (("top", "left"), ("top", "right"), ("bottom", "left"), ("bottom", "right")))
+            inner = inner.replace(f'<div id="{gid}" style="position:absolute;left:0;top:0;width:1920px;height:1080px">',
+                                  f'<div id="{gid}" style="position:absolute;left:0;top:0;width:1920px;height:1080px"><div id="{lid}" style="position:absolute;left:{lx - 45:.0f}px;top:{ly - 45:.0f}px;width:90px;height:90px;opacity:0">{br}</div>', 1)
+            self.h[-1] = self.h[-1].replace(f'<div id="{gid}" style="position:absolute;left:0;top:0;width:1920px;height:1080px">',
+                                            f'<div id="{gid}" style="position:absolute;left:0;top:0;width:1920px;height:1080px"><div id="{lid}" style="position:absolute;left:{lx - 45:.0f}px;top:{ly - 45:.0f}px;width:90px;height:90px;opacity:0">{br}</div>', 1)
+            self.js.append(f'tl.fromTo("#{lid}",{{opacity:0,scale:2.2}},{{opacity:1,scale:1,duration:0.35,ease:"power3.out"}},{r2(t0 + lock[2])});')
+            if lock[3] is not None:
+                self.js.append(f'tl.to("#{lid}",{{opacity:0,scale:1.6,duration:0.12,ease:"power1.in",repeat:3,yoyo:true}},{r2(t0 + lock[3])});tl.set("#{lid}",{{opacity:0}},{r2(t0 + lock[3] + 0.5)});')
         return sid
 
     def three(self, t0, t1, kind, cam, opts="{}", extra="", hold=0.3):

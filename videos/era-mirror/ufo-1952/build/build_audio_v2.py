@@ -33,10 +33,18 @@ save("jet", j)
 # clock tick, camera shutter, hit
 n = int(0.08 * SR); save("tick", bp_noise(n, 2000, 9000) * env(n, 0.0005, 0.01))
 n = int(0.12 * SR); save("shutter", bp_noise(n, 1500, 8000) * env(n, 0.0005, 0.02))
+# radio static: crackle bursts in band noise, 1.4 s
+n = int(1.4 * SR); st = bp_noise(n, 600, 4500) * 0.5 * np.hanning(n) ** 0.3
+cr = np.zeros(n); idx = rng.integers(0, n - 200, 60); cr[idx] = rng.uniform(-1, 1, 60); st += np.convolve(cr, np.hanning(120), "same")
+save("static", st)
+# telephone ring: 440+480 Hz, 1 s on
+n = int(1.1 * SR); t = np.arange(n) / SR; rg = (np.sin(2 * np.pi * 440 * t) + np.sin(2 * np.pi * 480 * t)) * (np.sin(2 * np.pi * 20 * t) > 0) * np.minimum(1, (n - np.arange(n)) / (0.05 * SR))
+save("ring", rg)
+"""Each effect kind is exactly one file in assets/audio/sfx_v2 (or sfx/): replace that file to swap the sound everywhere."""
 FILES = {"ping": ("ping.wav", 0.0, 0.32), "ping_low": ("ping_low.wav", 0.0, 0.3), "rustle": ("rustle.wav", 0.0, 0.22), "page": ("page.wav", 0.0, 0.22),
          "jet": ("jet.wav", 0.3, 0.30), "tick": ("tick.wav", 0.0, 0.35), "shutter": ("shutter.wav", 0.0, 0.3),
          "key": ("../sfx/mechanical-key-press.wav", 0.09, 0.40), "whoosh": ("../sfx/short-whoosh-transition.wav", 0.4, 0.14),
-         "hit": ("../sfx/deep-boom-hit.wav", 0.02, 0.45), "sting": ("../sfx/deep-bass-thump.wav", 0.06, 0.45)}
+         "hit": ("../sfx/deep-boom-hit.wav", 0.02, 0.45), "sting": ("../sfx/deep-bass-thump.wav", 0.06, 0.45), "static": ("static.wav", 0.0, 0.22), "ring": ("ring.wav", 0.0, 0.25)}
 ev = sorted([e for e in P["fx"] if e["kind"] in FILES], key=lambda e: e["t"])
 ins, filt, labels = [], [], []
 for i, e in enumerate(ev):

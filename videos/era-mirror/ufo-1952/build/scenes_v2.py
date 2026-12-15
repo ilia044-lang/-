@@ -171,7 +171,7 @@ def s01(sc):
     fx(sc, "hiss", 0.0)
     # 4-5: line 2 "July 1952. Something showed up on radar over the White House."
     m = l(2) + (e(2) - l(2)) * 0.5
-    sc.radar(l(2), m, blips=[{"lat": 38.905 + 0.006 * math.sin(k), "lon": -77.045 + 0.012 * k, "t": 0.25 + 0.12 * k} for k in range(7)], miles=12, zoom=(1.0, 1.05))
+    sc.radar(l(2), m, blips=[{"lat": 38.905 + 0.006 * math.sin(k), "lon": -77.045 + 0.012 * k, "t": 0.25 + 0.12 * k} for k in range(7)], miles=12, zoom=(1.7, 1.0), focus=(38.905, -77.01), ease="power2.inOut")
     fx(sc, "ping", l(2) + 0.3)
     film(sc, m, end(2), "wh", 0.0, push=(1.0, 1.03))
     # 6-8: line 3 the release, the files, the recordings
@@ -207,7 +207,7 @@ def s01(sc):
     lower(sc, a, end(7), "The Report on Unidentified Flying Objects", "Edward J. Ruppelt · Doubleday, 1956")
     fx(sc, "key", a + 0.1); fx(sc, "key", a + 0.32); fx(sc, "key", a + 0.55)
     # 16-17: line 8 the open loop, then the title
-    sc.radar(l(8), e(8) + 0.1, blips=[{"lat": 38.899, "lon": -77.03, "t": 0.2}], miles=4, labels=("WHITE HOUSE", "CAPITOL"), zoom=(1.0, 1.12))
+    sc.radar(l(8), e(8) + 0.1, blips=[{"lat": 38.899, "lon": -77.03, "t": 0.2}], miles=4, labels=("WHITE HOUSE", "CAPITOL"), zoom=(1.0, 1.35), focus=(38.899, -77.03), lock=(38.899, -77.03, 1.2, None))
     fx(sc, "ping", l(8) + 0.25); fx(sc, "drone_up", l(8))
     tid = sc.uid("t")
     sc.clip(e(8) + 0.1, sc.dur, f'<div style="position:absolute;inset:0;background:#050505"></div><div id="{tid}" class="tx" style="left:160px;top:430px;width:1600px;text-align:center;font-family:\'Bebas Neue\',sans-serif;font-size:150px;letter-spacing:.04em;color:{AMBER}">UFOs Over Washington · 1952</div>')
@@ -275,19 +275,19 @@ def s04(sc):
     # 38-40: Nugent at the long-range radar
     d = end(2) - l(2); a = l(2) + d * 0.5
     sc.plate(l(2), a, "dca_atc_1958", side="center", name="WASHINGTON NATIONAL AIR ROUTE TRAFFIC CONTROL", sub="Photographed in 1958 · Warren K. Leffler, Library of Congress", era="a", tilt=(-3, 3))
-    sc.radar(a, end(2), blips=[], miles=20, zoom=(1.0, 1.04))
+    sc.radar(a, end(2), blips=[], miles=20, zoom=(1.45, 1.0), focus=(38.8512, -77.0402), ease="power2.out")
     # 40-41: seven targets fade in one by one, counter
     bl = [{"lat": 38.82 + 0.01 * (k % 3), "lon": -76.86 + 0.012 * k, "t": 0.3 + 0.45 * k} for k in range(7)]
-    sid = sc.radar(l(3), end(3), blips=bl, miles=20, zoom=(1.04, 1.08))
+    sid = sc.radar(l(3), end(3), blips=bl, miles=20, zoom=(1.0, 1.4), focus=(38.83, -76.82))
     cid = sc.uid("q")
     sc.over(l(3) + 0.3, end(3), sc.counter(l(3) + 0.3, 0, 7, 1500, 120, 150, cls="serif a", w=300, align="right", dur=3.0))
     for k in range(7): fx(sc, "ping", l(3) + 0.3 + 0.45 * k)
     # 42-43: ~100 mph, then two streak off
     d = end(4) - l(4); a = l(4) + d * 0.55
-    sc.radar(l(4), a, blips=[{"lat": 38.82 + 0.01 * (k % 3), "lon": -76.86 + 0.012 * k, "t": 0.05, "to": (38.84 + 0.01 * (k % 3), -76.92 + 0.012 * k, 3.0)} for k in range(7)], miles=20, zoom=(1.08, 1.1),
+    sc.radar(l(4), a, blips=[{"lat": 38.82 + 0.01 * (k % 3), "lon": -76.86 + 0.012 * k, "t": 0.05, "to": (38.84 + 0.01 * (k % 3), -76.92 + 0.012 * k, 3.0)} for k in range(7)], miles=20, zoom=(1.4, 1.55), focus=(38.84, -76.90),
              extra=f'<div class="tx" style="left:1420px;top:140px;width:420px;font-family:\'Courier Prime\',monospace;font-weight:700;font-size:44px;color:{AMBER}">≈ 100 MPH</div>')
     sc.radar(a, end(4), blips=[{"lat": 38.83, "lon": -76.95, "t": 0.0, "to": (39.05, -77.35, 0.9), "ease": "power2.in"}, {"lat": 38.82, "lon": -76.90, "t": 0.0, "to": (38.70, -76.55, 0.9), "ease": "power2.in"}]
-             + [{"lat": 38.84 + 0.01 * (k % 3), "lon": -76.92 + 0.012 * k, "t": 0.0} for k in range(2, 7)], miles=20, zoom=(1.1, 1.1))
+             + [{"lat": 38.84 + 0.01 * (k % 3), "lon": -76.92 + 0.012 * k, "t": 0.0} for k in range(2, 7)], miles=20, zoom=(1.5, 1.0), focus=(38.84, -76.90), ease="power3.out")
     fx(sc, "whoosh", a + 0.35)
     # 44-45: supervisor Barnes has a technician check the set
     d = end(5) - l(5); a = l(5) + d * 0.5
@@ -321,12 +321,176 @@ def s04(sc):
     # 52-53: 7,000 mph, then one blip jumps across
     a = l(8) + (end(8) - l(8)) * 0.6
     c = sc.counter(l(8) + 0.1, 0, 7000, 1180, 330, 150, cls="serif a", w=640, align="right", dur=1.3)
-    sc.radar(l(8), sc.dur, blips=[{"lat": 38.95, "lon": -77.25, "t": a - l(8), "to": (38.75, -76.80, 0.35), "ease": "power3.in"}], miles=20, zoom=(1.0, 1.03),
+    sc.radar(l(8), sc.dur, blips=[{"lat": 38.95, "lon": -77.25, "t": a - l(8), "to": (38.75, -76.80, 0.35), "ease": "power3.in"}], miles=20, zoom=(1.0, 1.25), focus=(38.95, -77.25), lock=(38.95, -77.25, max(0.2, a - l(8) - 0.6), a - l(8) + 0.05),
              extra=f'{c}<div class="tx mono" style="left:1180px;top:500px;width:640px;text-align:right;font-size:30px;color:{CREAM}">MPH · RADAR ESTIMATE</div>')
     fx(sc, "hit", a + 0.3); fx(sc, "silence", a + 0.5)
 
+
+# ---------------------------------------------------------------- part 2 helpers
+PLACES.update({"LANGLEY AFB": (37.0832, -76.3605), "NEW CASTLE, DEL.": (39.6780, -75.6060)})
+NEWSCRED = {"news_0728_p20": "Evening Star, Washington, 28 July 1952 · Library of Congress, Chronicling America · Public domain"}
+def news(sc, t0, t1, name, idx, t_hl=0.45, push=True):
+    """T2 on a real 1952 newspaper page: camera on the exact lines, amber highlighter on the words the narrator says."""
+    d = json.load(open(ROOT / f"build/news/{name}.json")); W, H = d["size"]
+    bx = d["hl"][idx] if idx is not None else d["anchor"]
+    x0 = min(b[0] for b in bx); y0 = min(b[1] for b in bx); x1 = max(b[0] + b[2] for b in bx); y1 = max(b[1] + b[3] for b in bx)
+    cy = (y0 + y1) / 2
+    r0 = (0, max(0, cy - 330), W, 660); r1 = (20, max(0, cy - 190), W - 40, 380)
+    hls = [(b[0] - 3, b[1] - 3, b[2] + 6, b[3] + 6, t_hl + 0.3 * k) for k, b in enumerate(bx)] if idx is not None else []
+    return doc(sc, t0, t1, f"{name}.jpg", r0, r1 if push else r0, hls=hls, cred=NEWSCRED.get(name))
+
+def quote(sc, t0, t1, fn, text, attrib, cx=0.5, cy=0.5, zoom=1.0, size=58):
+    """A real still, darkened, with the quote typed on in Courier and its attribution."""
+    qid = sc.uid("q")
+    ex = (f'<div style="position:absolute;inset:0;background:rgba(5,5,6,.62)"></div>'
+          f'<div id="{qid}" class="tx" style="left:200px;top:{430 - size}px;width:1520px;font-family:\'Courier Prime\',monospace;font-weight:700;font-size:{size}px;line-height:1.25;color:{CREAM};white-space:pre-wrap"></div>'
+          f'<div class="tx mono" style="left:200px;top:760px;width:1520px;font-size:26px;color:{AMBER}">{esc(attrib)}</div>')
+    sid = still(sc, t0, t1, fn, cx, cy, zoom, push=(1.0, 1.03), extra=ex)
+    sc.js.append(f'(function(){{var el=document.getElementById("{qid}"),s={json.dumps(text)},o={{n:0}};tl.fromTo(o,{{n:0}},{{n:s.length,duration:{min(t1 - t0 - 0.6, len(text) / 22):.2f},ease:"none",onUpdate:function(){{el.textContent=s.slice(0,Math.round(o.n));}}}},{r(t0 + 0.15)});}})();')
+    return sid
+
+def sky(sc, t0, t1, lights=((1180, 330, 18, "#fff3d6"),), grow=1.15, orange=False, quote_txt=None, attrib=None):
+    """Night sky with light points (RECONSTRUCTION)."""
+    pts = ""; ids = []
+    for k, (x, y, sz, col) in enumerate(lights):
+        lid = sc.uid("y"); ids.append(lid)
+        glow = "rgba(255,140,40,.75)" if orange else "rgba(255,214,150,.55)"
+        pts += f'<div id="{lid}" style="position:absolute;left:{x - sz / 2}px;top:{y - sz / 2}px;width:{sz}px;height:{sz}px;border-radius:50%;background:{col};box-shadow:0 0 {sz * 2}px {sz * 0.8}px {glow}"></div>'
+    q = (f'<div class="tx" style="left:160px;top:760px;width:1600px;font-family:\'Courier Prime\',monospace;font-weight:700;font-size:54px;color:{CREAM}">{esc(quote_txt)}</div>'
+         f'<div class="tx mono" style="left:160px;top:840px;width:1600px;font-size:24px;color:{AMBER}">{esc(attrib)}</div>') if quote_txt else ""
+    sid = sc.clip(t0, t1, f'<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 120%,#1b1a24 0%,#07080c 60%,#030305 100%)"></div>{pts}{q}<div class="recon2">RECONSTRUCTION</div>')
+    for lid in ids:
+        sc.js.append(f'tl.fromTo("#{lid}",{{opacity:0.25,scale:0.6}},{{opacity:1,scale:{grow},duration:{r(t1 - t0)},ease:"sine.inOut"}},{r(t0)});')
+    return sid
+
+def clock(sc, t0, t1, name, ms, text, push=(1.0, 1.04)):
+    """Archive film with a big Courier time stamp (instead of a card on black)."""
+    return film(sc, t0, t1, name, ms, push=push, extra=f'<div class="tx" style="left:120px;top:120px;width:900px;font-family:\'Courier Prime\',monospace;font-weight:700;font-size:120px;color:{AMBER};text-shadow:0 4px 30px #000">{esc(text)}</div>')
+
+def dc_arc(n=12, r=0.07):
+    return [{"lat": 38.895 + r * math.sin(2 * math.pi * k / n) * 0.8, "lon": -77.02 + r * math.cos(2 * math.pi * k / n), "t": 0.15 + 0.08 * k} for k in range(n)]
+
+# ---------------------------------------------------------------- part 2 scenes
+def s05(sc):
+    l, e, end = sc.l, sc.e, sc.end
+    a = l(1) + (end(1) - l(1)) * 0.5
+    film(sc, 0, a, "f9_taxi", 0.0, push=(1.0, 1.03))
+    sky(sc, a, end(1))
+    quote(sc, l(2), end(2), "dca_1941_g.jpg", "“There's one, off to the right...\nand there it goes.”", "CAPITAL AIRLINES PILOT, JULY 20, 1952 · AS REPORTED BY EDWARD RUPPELT", cx=0.5, cy=0.4, zoom=1.2)
+    fx(sc, "static", l(2) + 0.2)
+    sc.radar(l(3), end(3), blips=[{"lat": 38.90, "lon": -77.0, "t": 0.1, "out": end(3) - l(3) - 0.9}, {"lat": 38.88, "lon": -77.08, "t": 0.1}], miles=12, zoom=(1.0, 1.5), focus=(38.90, -77.0), lock=(38.90, -77.0, 0.6, end(3) - l(3) - 1.0))
+    fx(sc, "ping", l(3) + 0.2)
+    sky(sc, l(4), end(4), lights=((960, 360, 46, "#ffb35c"),), grow=1.35, orange=True, quote_txt="“a huge fiery-orange sphere”", attrib="ANDREWS AFB TOWER CREW · AS REPORTED BY EDWARD RUPPELT")
+    a = l(5) + (end(5) - l(5)) * 0.5
+    still(sc, l(5), a, "f94_b_g.jpg", 0.5, 0.5, push=(1.0, 1.05), cred="F-94B, 59th Fighter-Interceptor Squadron, 1952 · U.S. Air Force · Public domain")
+    still(sc, a, end(5), "f94_d_g.jpg", 0.5, 0.5, push=(1.06, 1.0), cred="F-94Bs in formation · U.S. Air Force · Public domain")
+    fx(sc, "ring", l(5) + 0.4); fx(sc, "ring", l(5) + 1.6); fx(sc, "ring", l(5) + 2.6)
+    a = l(6) + (end(6) - l(6)) * 0.45
+    still(sc, l(6), a, "f94_c_g.jpg", 0.5, 0.5, push=(1.0, 1.04), cred="F-94B, 61st Fighter-Interceptor Squadron · U.S. Air Force · Public domain", tint="rgba(255,170,90,.14)")
+    sc.radar(a, sc.dur, blips=[], miles=20, zoom=(1.3, 1.0), focus=(38.8977, -77.0365), ease="power2.out")
+    fx(sc, "jet", l(6))
+
+def s06(sc):
+    l, e, end = sc.l, sc.e, sc.end
+    a = l(1) + (end(1) - l(1)) * 0.45
+    film(sc, 0, a, "f9_apron", 0.0, push=(1.0, 1.04))
+    doc(sc, a, end(1), "doc_d1_p1.jpg", (60, 120, 620, 260), (110, 150, 520, 170), hls=[(150, 183, 450, 26, 0.4)], cred="Memorandum for Record, 26 July 1952 · Project Blue Book · National Archives")
+    fx(sc, "rustle", a)
+    a = l(2) + (end(2) - l(2)) * 0.5
+    sc.plate(l(2), a, "ruppelt", side="center", name="CAPT. EDWARD J. RUPPELT", sub="Project Blue Book", era="a", tilt=(3, -3), focus="50% 25%")
+    film(sc, a, end(2), "f9_reporters", 0.0, push=(1.0, 1.04))
+    film(sc, l(3), end(3), "penn", 0.5, push=(1.0, 1.05))
+    clock(sc, l(4), end(4), "pentagon", 2.5, "5:00 P.M.")
+    fx(sc, "tick", l(4) + 0.2)
+    d = end(5) - l(5); a, b = l(5) + d * 0.28, l(5) + d * 0.75
+    still(sc, l(5), a, "ruppelt_g.jpg", 0.5, 0.3, zoom=1.5, push=(1.0, 1.05), cred="Capt. Edward J. Ruppelt · Public domain",
+          extra=f'<div class="tx" style="left:120px;top:120px;width:900px;font-family:\'Courier Prime\',monospace;font-weight:700;font-size:120px;color:{AMBER};text-shadow:0 4px 30px #000">5:01 P.M.</div>')
+    film(sc, a, b, "penn", 3.0, push=(1.04, 1.0), extra=f'<div class="tx" style="left:160px;top:700px;width:1600px;font-family:\'Courier Prime\',monospace;font-weight:700;font-size:46px;color:{CREAM};text-shadow:0 3px 20px #000">“...if saucers were buzzing Pennsylvania Avenue\nin formation I couldn\'t care less.”</div><div class="tx mono" style="left:160px;top:830px;width:1600px;font-size:24px;color:{AMBER}">EDWARD RUPPELT, THE REPORT ON UNIDENTIFIED FLYING OBJECTS, 1956</div>')
+    film(sc, b, sc.dur, "f9_props", 0.0, push=(1.0, 1.04))
+    fx(sc, "jet", b + 0.2)
+
+def s07(sc):
+    l, e, end = sc.l, sc.e, sc.end
+    typecard(sc, 0, end(1), "July 26, 1952 · Saturday night", size=70)
+    fx(sc, "tick", 0.2)
+    a = l(2) + (end(2) - l(2)) * 0.55
+    sc.radar(l(2), a, blips=dc_arc(), miles=12, zoom=(1.6, 1.0), focus=(38.895, -77.02), ease="power2.inOut")
+    fx(sc, "ping", l(2) + 0.3)
+    news(sc, a, end(2), "news_0728_p20", 1, t_hl=0.3)
+    mk = "".join(f'<div style="position:absolute;left:{x}px;top:{y}px;width:14px;height:14px;border-radius:50%;border:3px solid #f3efe6;opacity:.9"></div>' for x, y in ((1010, 420), (1120, 500), (880, 600), (1060, 640), (930, 470)))
+    sc.radar(l(3), end(3), blips=dc_arc(), miles=12, zoom=(1.0, 1.5), focus=(38.92, -77.0), extra=f'<div class="tx mono" style="left:1300px;top:130px;width:520px;font-size:24px;color:{CREAM}">PLASTIC MARKERS BESIDE EACH TARGET</div>')
+    d = end(4) - l(4); a, b = l(4) + d * 0.33, l(4) + d * 0.7
+    still(sc, l(4), a, "dca_atc_1958_g.jpg", 0.25, 0.45, zoom=1.5, push=(1.0, 1.06), cred="Washington National ATC, 1958 · Warren K. Leffler, Library of Congress · Public domain")
+    doc(sc, a, b, "doc_d1_p3.jpg", (40, 470, 640, 150), (60, 490, 560, 110), hls=[(108, 510, 480, 24, 0.3), (72, 538, 250, 24, 0.6)], cred="Memorandum for Record, 26 July 1952 · National Archives")
+    film(sc, b, end(4), "f9_press", 0.0, push=(1.0, 1.04))
+    fx(sc, "shutter", b + 0.3)
+    a = l(5) + (end(5) - l(5)) * 0.5
+    def nc(xy, mid):
+        x1, y1 = xy(*PLACES["NEW CASTLE, DEL."]); x2, y2 = xy(*PLACES["WHITE HOUSE"])
+        L = math.hypot(x2 - x1, y2 - y1); ang = math.degrees(math.atan2(y2 - y1, x2 - x1))
+        return (f'<div id="{mid}-ln" style="position:absolute;left:{x1:.0f}px;top:{y1:.0f}px;width:{L:.0f}px;height:4px;background:repeating-linear-gradient(90deg,{AMBER} 0 22px,rgba(0,0,0,0) 22px 34px);transform-origin:0 50%;transform:rotate({ang:.1f}deg) scaleX(0)"></div>'
+                f'<div class="tx" style="left:{x1 - 60:.0f}px;top:{y1 - 70:.0f}px;width:500px;font-family:\'Courier Prime\',monospace;font-weight:700;font-size:28px;color:{AMBER}">2 × F-94</div>')
+    _, xy, mid = vmap(sc, l(5), a, center=(39.28, -76.4), mpp=0.11, labels=("WHITE HOUSE", "NEW CASTLE, DEL.", "ANDREWS AFB"), push=(1.0, 1.0), dx=(-20, 20), extra_fn=nc)
+    sc.js.append(f'tl.to("#{mid}-ln",{{scaleX:1,duration:{r(a - l(5) - 0.4)},ease:"power1.inOut"}},{r(l(5) + 0.2)});')
+    fx(sc, "jet", l(5) + 0.3)
+    news(sc, a, end(5), "news_0728_p20", 2, t_hl=0.3)
+    jets = [{"lat": 39.15, "lon": -76.75, "t": 0.0, "to": (38.92, -77.0, 2.2)}, {"lat": 39.17, "lon": -76.70, "t": 0.0, "to": (38.94, -76.98, 2.2)}]
+    tg = [dict(b, out=1.4 + 0.12 * k) for k, b in enumerate(dc_arc())]
+    sc.radar(l(6), end(6), blips=tg + jets, miles=20, zoom=(1.0, 1.25), focus=(38.93, -76.95), extra=f'<div class="tx mono" style="left:1300px;top:130px;width:520px;font-size:24px;color:{AMBER}">JETS INBOUND FROM THE NORTH-EAST</div>')
+    sc.radar(l(7), sc.dur, blips=dc_arc(), miles=12, zoom=(1.0, 1.3), focus=(38.895, -77.02), lock=(38.895 + 0.056, -77.02, 0.5, None))
+    fx(sc, "ping", l(7) + 0.2)
+
+def s08(sc):
+    l, e, end = sc.l, sc.e, sc.end
+    a = l(1) + (end(1) - l(1)) * 0.5
+    still(sc, 0, a, "f94_d_g.jpg", 0.5, 0.5, zoom=1.3, push=(1.0, 1.06), dx=(30, -30), cred="F-94B formation · U.S. Air Force · Public domain")
+    sc.radar(a, end(1), blips=dc_arc(), miles=12, zoom=(1.2, 1.4), focus=(38.895, -77.02))
+    a = l(2) + (end(2) - l(2)) * 0.55
+    news(sc, l(2), a, "news_0728_p20", 3, t_hl=0.4)
+    still(sc, a, end(2), "f94_night_g.jpg", 0.5, 0.5, push=(1.0, 1.06), cred="F-94B with afterburner, Korea, 1953 · U.S. Air Force · Public domain")
+    fx(sc, "jet", a)
+    a = l(3) + (end(3) - l(3)) * 0.6
+    sky(sc, l(3), a, lights=((420, 300, 14, "#fff3d6"), (1500, 260, 12, "#fff3d6"), (980, 200, 16, "#fff3d6"), (1700, 640, 10, "#fff3d6")), grow=1.2,
+        quote_txt="“I saw several bright lights.”", attrib="LT. WILLIAM PATTERSON, TO REPORTERS · AS REPORTED BY EDWARD RUPPELT")
+    still(sc, a, end(3), "f94_a_g.jpg", 0.6, 0.5, zoom=1.4, push=(1.0, 1.08), cred="Lockheed F-94 · San Diego Air & Space Museum · Public domain")
+    a = l(4) + (end(4) - l(4)) * 0.68
+    quote(sc, l(4), a, "dca_atc_1958_g.jpg", "“I see them now and they're all around me.\nWhat should I do?”", "THE RADIO, AS AL CHOP LATER RECALLED IT · NOBODY ANSWERED", cx=0.5, cy=0.45, zoom=1.15, size=54)
+    fx(sc, "static", l(4) + 0.6)
+    still(sc, a, end(4), "dca_atc_1958_g.jpg", 0.75, 0.6, zoom=2.0, push=(1.0, 1.05), cred="Washington National ATC, 1958 · Warren K. Leffler, Library of Congress · Public domain")
+    fx(sc, "silence", a)
+    sc.radar(l(5), sc.dur, blips=[], miles=12, zoom=(1.35, 1.0), focus=(38.895, -77.02), ease="power2.out",
+             extra='<div class="flood" style="background:linear-gradient(0deg,rgba(255,150,70,.16),rgba(0,0,0,0) 60%)"></div>')
+
+def s08b(sc):
+    l, e, end = sc.l, sc.e, sc.end
+    def lang(xy, mid):
+        x1, y1 = xy(*PLACES["WHITE HOUSE"]); x2, y2 = xy(*PLACES["LANGLEY AFB"])
+        L = math.hypot(x2 - x1, y2 - y1); ang = math.degrees(math.atan2(y2 - y1, x2 - x1))
+        return f'<div id="{mid}-ln" style="position:absolute;left:{x1:.0f}px;top:{y1:.0f}px;width:{L:.0f}px;height:3px;background:repeating-linear-gradient(90deg,{CREAM} 0 18px,rgba(0,0,0,0) 18px 30px);transform-origin:0 50%;transform:rotate({ang:.1f}deg) scaleX(0)"></div>'
+    _, xy, mid = vmap(sc, 0, end(1), center=(38.0, -76.75), mpp=0.16, labels=("WHITE HOUSE", "LANGLEY AFB"), push=(1.0, 1.15), extra_fn=lang)
+    sc.js.append(f'tl.to("#{mid}-ln",{{scaleX:1,duration:1.6,ease:"power1.inOut"}},0.3);')
+    fx(sc, "ring", 2.0)
+    a = l(2) + (end(2) - l(2)) * 0.4
+    still(sc, l(2), a, "f94_c_g.jpg", 0.45, 0.5, zoom=1.3, push=(1.0, 1.05), cred="F-94B · U.S. Air Force · Public domain")
+    sc.radar(a, end(2), blips=[{"lat": 38.95, "lon": -76.95, "t": 0.1, "to": (38.85, -77.2, 1.6)}], miles=20, labels=("NATIONAL AIRPORT",), zoom=(1.2, 1.45), focus=(38.9, -77.05), lock=(38.95, -76.95, 0.3, 1.1))
+    fx(sc, "ping", a + 0.3)
+    c = sc.counter(l(3) + 0.3, 0, 2600, 1180, 330, 150, cls="serif a", w=640, align="right", dur=1.4)
+    sc.radar(l(3), sc.dur, blips=[{"lat": 38.9, "lon": -77.1, "t": 0.2, "to": (38.8, -76.9, 1.2)}], miles=20, labels=(), zoom=(1.0, 1.2), focus=(38.85, -77.0),
+             extra=f'{c}<div class="tx mono" style="left:1180px;top:500px;width:640px;text-align:right;font-size:30px;color:{CREAM}">MPH · LANGLEY, VIRGINIA</div><div class="tx mono" style="left:1180px;top:545px;width:640px;text-align:right;font-size:22px;color:rgba(243,239,230,.6)">RADAR ESTIMATE IN THE RELEASED FILE</div>')
+
+def s09(sc):
+    l, e, end = sc.l, sc.e, sc.end
+    typecard(sc, 0, end(1), "July 28, 1952 · 10:00 a.m.", size=70)
+    fx(sc, "ring", 0.6); fx(sc, "ring", 1.8)
+    a = l(2) + (end(2) - l(2)) * 0.4
+    film(sc, l(2), a, "truman", 0.0, push=(1.0, 1.04))
+    doc(sc, a, end(2), "doc_d1_p4.jpg", (40, 150, 660, 130), (60, 170, 600, 90), hls=[(70, 188, 640, 26, 0.3), (70, 216, 470, 26, 0.7)], cred="Memorandum for Record, 26 July 1952 (item 7) · National Archives")
+    a = l(3) + (end(3) - l(3)) * 0.42
+    still(sc, l(3), a, "ruppelt_g.jpg", 0.5, 0.32, zoom=1.4, push=(1.06, 1.0), cred="Capt. Edward J. Ruppelt · Public domain")
+    news(sc, a, sc.dur, "news_0728_p20", 4, t_hl=0.35)
+
 # s01 is amber (1952) in the plan, s02 steel (2026), s03/s04 amber
-SCENES = {"s01": ("a", s01), "s02": ("c", s02), "s03": ("a", s03), "s04": ("a", s04)}
-for k in ("s05", "s06", "s07", "s08", "s08b", "s09", "s10", "s11", "s12", "s13", "s14"):
+SCENES = {"s01": ("a", s01), "s02": ("c", s02), "s03": ("a", s03), "s04": ("a", s04), "s05": ("a", s05), "s06": ("a", s06), "s07": ("a", s07), "s08": ("a", s08), "s08b": ("a", s08b), "s09": ("a", s09)}
+for k in ("s10", "s11", "s12", "s13", "s14"):
     SCENES[k] = ("a", lambda sc: sc.clip(0, sc.dur, '<div class="fill"></div>'))
 SFX = {k: (lambda sc, k=k: [ev for ev in FX.get(k, [])]) for k in SCENES}
