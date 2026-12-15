@@ -1,12 +1,12 @@
 {
   "version": 1,
   "historyId": "d77d89e8-5016-4def-bc73-9b249d4ab3d4",
-  "currentRevision": null,
+  "currentRevision": "8fbc82c9-cf4a-495d-a1fa-860b7c25be78",
   "pendingChanges": false,
   "files": {
     "compositions/nx.html": {
-      "hash": "6adaf6a16b60eacffb6c21e017a43c2098c4982df1cdbc621c071869fc86060c",
-      "content": "/root/.cache/hyperframes/history/d77d89e8-5016-4def-bc73-9b249d4ab3d4/blobs/6a/6adaf6a16b60eacffb6c21e017a43c2098c4982df1cdbc621c071869fc86060c"
+      "hash": "76d163d45244aa53fa75b9537d7b9047a0edd02af5eb7c266341037518592098",
+      "content": "/root/.cache/hyperframes/history/d77d89e8-5016-4def-bc73-9b249d4ab3d4/blobs/76/76d163d45244aa53fa75b9537d7b9047a0edd02af5eb7c266341037518592098"
     },
     "hyperframes.json": {
       "hash": "35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7",
@@ -45,7 +45,38 @@
       "content": "/root/.cache/hyperframes/history/d77d89e8-5016-4def-bc73-9b249d4ab3d4/blobs/16/16f062c5c01d1316d72ad7f552836c0974570e7a671550bae73e60a7fc6d40ad"
     }
   },
-  "revisions": {},
+  "revisions": {
+    "990429ea-8f36-42d7-be4b-669e7a51e771": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797317863460,
+      "endedAt": 1797317863520,
+      "files": {
+        "compositions/nx.html": {
+          "before": "/root/.cache/hyperframes/history/d77d89e8-5016-4def-bc73-9b249d4ab3d4/blobs/6a/6adaf6a16b60eacffb6c21e017a43c2098c4982df1cdbc621c071869fc86060c",
+          "after": "/root/.cache/hyperframes/history/d77d89e8-5016-4def-bc73-9b249d4ab3d4/blobs/96/961c3b76945b7acf5a936067a01adb2a0755669ee52f543ad452594d3d5c0cfa"
+        }
+      }
+    },
+    "8fbc82c9-cf4a-495d-a1fa-860b7c25be78": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797317919590,
+      "endedAt": 1797317919631,
+      "files": {
+        "compositions/nx.html": {
+          "before": "/root/.cache/hyperframes/history/d77d89e8-5016-4def-bc73-9b249d4ab3d4/blobs/96/961c3b76945b7acf5a936067a01adb2a0755669ee52f543ad452594d3d5c0cfa",
+          "after": "/root/.cache/hyperframes/history/d77d89e8-5016-4def-bc73-9b249d4ab3d4/blobs/76/76d163d45244aa53fa75b9537d7b9047a0edd02af5eb7c266341037518592098"
+        }
+      }
+    }
+  },
   "checks": {
     "latest": null,
     "revisions": {},
@@ -55,5 +86,16 @@
     "latest": null,
     "revisions": {},
     "unversioned": []
-  }
+  },
+  "renders": {
+    "latest": {
+      "id": "dffd4c19-38cc-4221-bdb2-08ffb1848fb6",
+      "completedAt": 1797317829155,
+      "output": "/home/user/-/videos/era-mirror/nixon-fed/out/nx_raw.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
 }
