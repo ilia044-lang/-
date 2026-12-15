@@ -9,8 +9,9 @@ def voice():
     t = FIRST; segs = []
     for (sc, txt, hd), (p, d) in zip(LINES, res):
         segs.append(dict(t0=t, dur=d, wav=p, scene=sc)); t += d + GAP
-    json.dump(dict(segs=segs, end=t - GAP + TAIL), open(os.path.join(OUT, "timeline.json"), "w"), indent=1)
-    print("END", round(t - GAP + TAIL, 1))
+    end = t - GAP + (0.12 if LINES[-1][2] is None else TAIL)
+    json.dump(dict(segs=segs, end=end), open(os.path.join(OUT, "timeline.json"), "w"), indent=1)
+    print("END", round(end, 1))
 
 TL = json.load(open(os.path.join(OUT, "timeline.json"))) if os.path.exists(os.path.join(OUT, "timeline.json")) else None
 if TL:
@@ -76,11 +77,15 @@ def headline_img(cap, size=100):
     for im in ims: out.alpha_composite(im, (int((VW - im.width) / 2), int(y))); y += im.height - 4
     _c[key] = out; return out
 def sub_chunks(text, dur, maxw=6):
-    words = text.split(); chunks = []; cur = []
+    words = text.split(); phrases = []; cur = []
     for w in words:
         cur.append(w)
-        if len(cur) >= maxw or w[-1] in ".?!,": chunks.append(" ".join(cur)); cur = []
-    if cur: chunks.append(" ".join(cur))
+        if w[-1] in ".?!,": phrases.append(cur); cur = []
+    if cur: phrases.append(cur)
+    chunks = []
+    for ph in phrases:                                   # balanced split: no 1-2 word orphans
+        k = -(-len(ph) // maxw); n = len(ph)
+        for i in range(k): chunks.append(" ".join(ph[round(i * n / k):round((i + 1) * n / k)]))
     tot = sum(len(c) + 1 for c in chunks); acc = 0; out = []
     for c in chunks: out.append((acc / tot * dur, (acc + len(c) + 1) / tot * dur, c)); acc += len(c) + 1
     return out

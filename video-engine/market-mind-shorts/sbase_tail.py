@@ -19,11 +19,35 @@ def tr_bar(a, b, p, band=150, ink=22):
     out = A * (1 - m_all) + _HON * (m_all - m_ink) + _INKC * (m_ink - m_b) + B * m_b
     return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
 
+
+# ---------------- subscribe ending (channel rule since Dec 13, 2026) ----------------
+def sc_sub(t):
+    """Last ~2.5 s: Market Mind wordmark + Subscribe pill over the hook background, so the loop flows back to frame 0."""
+    im = photo_bg(0, 0.0); s = TL["segs"][-1]; a = s["t0"] - 0.05; e = TL["end"]
+    fade_out = clamp((e - t) / 0.22)                                    # elements leave before the loop point
+    p = ss(clamp((t - a) / (7 / FPS)))                                   # 7-frame slide + fade in
+    sc_a = 0.5 * min(p, fade_out)
+    if sc_a > 0.01:
+        scrim = Image.new("RGBA", (VW, VH), NAVY + (int(255 * sc_a),)); im.alpha_composite(scrim)
+    wm = big_num("MARKET MIND", 120, WHITE); y0 = 700
+    alpha_paste(im, wm, ((VW - wm.width) / 2, y0 + (1 - p) * 34), p * fade_out)
+    q = ss(clamp((t - a - 0.12) / (7 / FPS)))
+    pill = pill_img(SUB_PILL, HONEY, INK, size=54)
+    alpha_paste(im, pill, ((VW - pill.width) / 2, y0 + wm.height + 40 + (1 - q) * 34), q * fade_out)
+    return im
+
+if LINES[-1][2] is None and sc_sub not in SCENES: SCENES = SCENES + [sc_sub]
+
 def chrome(im, t, j, sc):
     # brand + date (top), headline, source, subtitles
     tag = pill_img("MARKET MIND", HONEY, INK, size=30); alpha_paste(im, tag, (40, 160))
     alpha_paste(im, small("DATA AS OF DEC 11, 2026 CLOSE", 26), (40 + tag.width + 16, 170))
     s = TL["segs"][j]; hd = LINES[j][2]
+    if hd is None:
+        for a, b, c in sub_chunks(LINES[j][1], s["dur"]):
+            if s["t0"] + a - 0.04 <= t < s["t0"] + b - (0.04 if b < s["dur"] - 0.01 else -0.3):
+                alpha_paste(im, sub_img(c), (0, 1410), min(1, (t - s["t0"] - a + 0.04) / 0.08))
+        return im
     ha = -1 if j == 0 else s["t0"] - GAP + 0.05
     if j > 0 and LINES[j - 1][2] == hd: ha = -1
     p = prog(t, ha, 0.2); him = headline_img(hd)
