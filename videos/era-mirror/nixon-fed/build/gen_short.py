@@ -10,22 +10,25 @@ AMBER, CYAN, RED, INK, GROUND = "#e6a94e", "#56c8f5", "#ff4b3a", "#f3efe6", "#0a
 ERA = {"a": AMBER, "c": CYAN, "n": INK}
 esc = html.escape
 VO = ROOT / "assets/audio/vo_en"
-GAP, LEAD, TAIL = 0.22, 0.12, 1.4
+GAP, LEAD, TAIL = 0.22, 0.12, 0.6
 
 SHORTS = {
     "nx": {
         "title": "Nixon Bullied the Fed in 1971",
-        "hook_text": ("THIS TAPE CAUGHT A PRESIDENT", "DECEMBER 1971"), "hook_size": 82, "hook_dur": 2.3,
+        "hook_text": ("NIXON AND THE FED.", "ON TAPE, 1971."), "hook_size": 104, "hook_dur": 2.3,
         "beats": [
-            ("nx_01", "This tape caught a president pressuring the Fed.", {"v": "full", "slug": "tape_recorder", "era": "a", "tag": "WHITE HOUSE TAPING SYSTEM", "cred": "Nixon Library recorder · see credits"}),
-            ("nx_02", "December 1971. Fed chair Arthur Burns calls Nixon. He has just cut a key interest rate.", {"v": "photo", "slug": "nixon_phone", "era": "a", "tag": "10 DEC 1971 · 4:36 PM", "name": "NIXON ON THE OVAL OFFICE PHONE, 6 DEC 1971", "cred": "White House photo · National Archives · Public domain"}),
+            ("nx_01", "This tape caught a president pressuring the Fed.", {"v": "full", "slug": "nixon_phone", "era": "a", "tag": "THE WHITE HOUSE TAPES", "cred": "Nixon on the Oval Office phone, 6 Dec 1971 · National Archives · Public domain", "origin": "50% 35%"}),
+            ("nx_02", "December 1971. Fed chair Arthur Burns calls Nixon. He has just cut a key interest rate.", [{"v": "photo", "slug": "nixon_portrait", "era": "a", "tag": "10 DEC 1971 · THE CALL", "name": "FED CHAIR ARTHUR BURNS CALLS NIXON", "cred": "Official portrait, July 1971 · Public domain"},
+                {"off": 4.4, "v": "bigtext", "big": "RATE CUT", "sub": "THE FED HAS JUST LOWERED A KEY RATE", "era": "a", "tag": "WHY BURNS CALLED", "size": 190}]),
             ("nx_03", "Nixon's answer, on the White House tape: just kick 'em in the rump a little.", {"v": "paper", "era": "a", "tag": "TAPE 16-82 · 10 DEC 1971", "head": "PHONE CALL · NIXON AND BURNS", "lines": ["BURNS: I want more aggressive steps", "taken by that committee.", "NIXON: “Just kick 'em in the rump a little.”"], "cred": "Transcript: Burton Abrams, Journal of Economic Perspectives, 2006"}),
-            ("nx_04", "Two months later, Nixon tells Burns he really doesn't care what the Fed does in April. The election is in November.", {"v": "paper", "era": "a", "tag": "TAPE 670-7 · 14 FEB 1972", "head": "OVAL OFFICE · NIXON TO BURNS", "lines": ["“I really don't care what you do", "in April…”", "Election day: 7 November 1972"], "cred": "Transcript: Burton Abrams, Journal of Economic Perspectives, 2006"}),
+            ("nx_04", "Two months later, Nixon tells Burns he really doesn't care what the Fed does in April. The election is in November.", [{"v": "paper", "era": "a", "tag": "TAPE 670-7 · 14 FEB 1972", "head": "OVAL OFFICE · NIXON TO BURNS", "lines": ["“I really don't care what you do", "in April…”"], "cred": "Transcript: Burton Abrams, Journal of Economic Perspectives, 2006"},
+                {"off": 5.9, "v": "bigtext", "big": "NOV 1972", "sub": "ELECTION DAY · 7 NOVEMBER", "era": "a", "tag": "THE DEADLINE", "size": 210}]),
             ("nx_05", "Money poured into the economy. Nixon won forty-nine states.", {"v": "big", "big": "49", "sub": "STATES · NOVEMBER 1972", "era": "a", "tag": "THE LANDSLIDE", "delay": 1.6}),
             ("nx_06", "Then came the bill. Inflation hit twelve percent in 1974. Almost fifteen in 1980.", {"v": "chart", "era": "a", "tag": "U.S. INFLATION · BLS CPI-U", "cred": "Data: U.S. Bureau of Labor Statistics, CPI-U"}),
             ("nx_07", "Oil shocks made it worse. It still took ten years to bring it back down.", {"v": "photo", "slug": "volcker_reagan", "era": "a", "tag": "1972 TO 1982", "name": "FED CHAIR PAUL VOLCKER AT THE WHITE HOUSE", "cred": "White House photo · National Archives · Public domain"}),
             ("nx_08", "Now the White House is trying to fire a Fed governor, Lisa Cook.", {"v": "photo", "slug": "lisa_cook", "era": "c", "tag": "DECEMBER 2026", "name": "FED GOVERNOR LISA COOK", "cred": "Federal Reserve photo"}),
             ("nx_09", "Fifty-five years on, the same question: who gets to lean on the Fed?", {"v": "split", "a": "nixon_portrait", "b": "lisa_cook", "era": "n", "tag": "1971 | 2026", "cols": ["#e6a94e", "#56c8f5"], "na": "NIXON · 1971", "nb": "THE FED · 2026"}),
+            ("nx_10", "Subscribe to Era Mirror.", {"v": "full", "slug": "nixon_phone", "era": "a", "tag": "THE WHITE HOUSE TAPES", "origin": "50% 35%", "rev": True, "pill": True, "cap1": True}),
         ],
     },
 }
@@ -94,14 +97,13 @@ def build(key):
             js.append(f'tl.fromTo("#{cid}-in",{{opacity:0}},{{opacity:1,duration:{fade},ease:"power2.out"}},{t0:.3f});')
         return cid
     # visual shots: a beat with vis=None keeps the previous visual
-    i = 0
-    while i < len(S["beats"]):
-        wid, text, vis = S["beats"][i]
-        j = i + 1
-        while j < len(S["beats"]) and S["beats"][j][2] is None:
-            j += 1
-        t0 = 0 if i == 0 else T[i][0] - 0.1
-        t1 = (T[j][0] - 0.1) if j < len(S["beats"]) else total
+    segs = []  # a beat may carry a list of visuals; "off" starts one that many seconds into its line
+    for bi, (wid, text, vis) in enumerate(S["beats"]):
+        if vis is None: continue
+        for v in (vis if isinstance(vis, list) else [vis]):
+            segs.append((0 if not segs else T[bi][0] + v.get("off", 0) - 0.1, v))
+    for i, (t0, vis) in enumerate(segs):
+        t1 = segs[i + 1][0] if i + 1 < len(segs) else total
         d = t1 - t0 + 0.3
         era = vis["era"]
         tag = f'<div class="tag" style="color:{ERA[era]}">{esc(vis["tag"])}</div>' + ('<div class="recon">3D RECONSTRUCTION</div>' if vis.get("recon") else "")
@@ -171,15 +173,18 @@ def build(key):
             inner = f'<div class="fill"></div>{cards}{tag}{bar}'
         elif vis["v"] == "full":
             inner = f'<img id="{uid}" src="assets/img/{vis["slug"]}_g.jpg" alt="" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;object-position:{vis.get("origin", "50% 50%")}"><div class="shade" style="background:linear-gradient(180deg, rgba(10,11,14,.35) 0%, rgba(10,11,14,0) 30%, rgba(10,11,14,0) 52%, rgba(10,11,14,.6) 70%, rgba(10,11,14,.9) 100%)"></div>{tag}{bar}'
-            js.append(f'tl.fromTo("#{uid}",{{scale:1.0,transformOrigin:"{vis.get("origin", "46% 50%")}"}},{{scale:1.12,duration:{d:.3f},ease:"none"}},{t0:.3f});')
+            s0, s1 = (1.04, 1.0) if vis.get("rev") else (1.0, vis.get("push", 1.12))  # "rev" ends on the opening frame so the loop is seamless
+            js.append(f'tl.fromTo("#{uid}",{{scale:{s0},transformOrigin:"{vis.get("origin", "46% 50%")}"}},{{scale:{s1},duration:{t1 - t0:.3f},ease:"none"}},{t0:.3f});')
         elif vis["v"] == "bigtext":
             inner = f'<div class="fill"></div><div class="hook" id="{uid}" style="top:430px;font-size:{vis.get("size", 300)}px;color:{ERA[era]}">{esc(vis["big"])}</div><div class="name" id="{uid}-s" style="top:820px;font-size:46px;color:{INK}">{esc(vis["sub"])}</div>{tag}{bar}'
             js.append(f'tl.fromTo("#{uid}",{{opacity:0,scale:1.25,filter:"blur(12px)"}},{{opacity:1,scale:1,filter:"blur(0px)",duration:0.55,ease:"power3.out"}},{t0 + 0.05:.3f});')
             js.append(f'tl.fromTo("#{uid}-s",{{opacity:0,y:20}},{{opacity:1,y:0,duration:0.4,ease:"power2.out"}},{t0 + 0.45:.3f});')
         if vis.get("cred"):
             inner += f'<div class="cred" data-layout-ignore>{esc(vis["cred"])}</div>'
+        if vis.get("pill"):
+            inner += f'<div id="{uid}-pill" style="position:absolute;left:0;top:1350px;width:1080px;text-align:center"><span style="display:inline-block;padding:16px 40px 14px;border-radius:48px;background:{AMBER};color:{GROUND};font-family:\'IBM Plex Mono\',monospace;font-weight:700;font-size:40px;letter-spacing:.14em">SUBSCRIBE</span></div>'
+            js.append(f'tl.fromTo("#{uid}-pill",{{opacity:0,y:16}},{{opacity:1,y:0,duration:0.3,ease:"power2.out"}},{t0 + 0.25:.3f});')
         clip(t0, t1, inner)
-        i = j
     # hook text: on frame 0, different words from the spoken line
     a, b = S["hook_text"]
     z[0] += 1
@@ -188,7 +193,7 @@ def build(key):
     # captions: one group at a time, inside the safe band
     for bi, (wid, text, vis) in enumerate(S["beats"]):
         t0, t1 = T[bi]
-        gs = groups(text)
+        gs = [text.replace("Era Mirror", "Era\u00a0Mirror")] if (vis or {}) and not isinstance(vis, list) and vis.get("cap1") else groups(text)
         tot = sum(len(g) for g in gs)
         cur = t0
         for gi, g in enumerate(gs):
