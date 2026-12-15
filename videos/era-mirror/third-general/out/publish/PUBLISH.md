@@ -2,6 +2,10 @@
 
 Files: `out/third_general_final.mp4` (9:43, 1080p, -14 LUFS) · `out/publish/thumbnail.jpg` (1280x720) · `out/subtitles_en.srt`
 
+**Status 15.12.2026:** published on YouTube on 13.12 (v1). The published video keeps `subtitles_en.srt` (v1 captions).
+
+**Fixed file (v2, for reference and for the next long films):** `out/third_general_film_web.mp4` is now v2 (9:46). The end screen is extended to 20.1 s (9:26 to 9:46). It adds the spoken line "Subscribe to Era Mirror." at 9:33.6 and an amber Subscribe pill on the right. True peak is -1.3 dBTP (v1: -0.9), integrated -14.3 LUFS. Captions for v2: `out/subtitles_en_v2.srt` (one extra cue for the subscribe line). v1 is kept as `out/third_general_film_web_v1.mp4`. Rule for the next long films: 20 s end screen with the subscribe line, true peak -1 dBTP max.
+
 **Recommended schedule:** Sunday 13 December 2026, 22:00 Israel time (15:00 New York). The swearing-in was on 10.12, so the news is still fresh.
 
 ## Title
