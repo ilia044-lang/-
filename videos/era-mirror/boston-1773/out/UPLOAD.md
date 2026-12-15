@@ -34,12 +34,12 @@ Altered or synthetic content: Yes (synthetic narration). Not made for kids. Rela
 | 9:16, 1080x1920, 30 fps | Yes |
 | About 47 s plus subscribe end | 52.3 s total (49.5 s of story + subscribe line). "In three hours" and "set in London" were cut from the narration, as the brief allows |
 | Chatterbox, flag-1991 narrator | Not possible here (HuggingFace blocked). Used the flag-1991 voice itself: Kokoro am_michael |
-| Real PD prints only, no AI | Yes: Currier 1846, Cooper 1789, Revere 1768 (facsimile), East India House 1802 |
+| Real PD prints only, no AI | Yes: Currier 1846, Cooper 1789, Revere 1768 (facsimile), East India House 1802. v2: Cooper full frame (plain upscale), faint greyed prints under the Tea Act and 3d cards, chart held about 3 s |
 | Tea Act scan | No scan reachable (Commons rate limit); the statute's title is typeset, labeled "reset in type" |
 | Moves 4 to 6%, hard cuts, one 4-frame dip to black before 2025 | Yes |
 | One real silence (water only) after "right to tax you" | Yes, 0.7 s at 31.1 s |
 | Grain 3 to 4%, vignette 10%, no sepia wash | Yes (3.5% grain) |
-| Captions 3 to 6 words, y=1180, numbers in amber | Yes (dark ink on parchment shots so they stay readable) |
+| Captions at y=1180, numbers in amber | Yes. v2: captions break only at a sentence or clause end, swap with a hard cut on the frame grid (no overlap frame), and spelled-out numbers ("forty-five tons", "three pence", "ten percent") are amber too. Dark ink on parchment shots |
 | 2025 card typed in steel blue, no logos | Yes |
 | No chest count, no Hancock, no costume close-ups | Yes. The opening crop is on floating crates, below the disguised figures |
 | Loop: last frame = first frame | Same crop as shot 1, with a small Subscribe pill on the final line |
