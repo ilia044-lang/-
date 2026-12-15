@@ -116,13 +116,14 @@
   },
   "renders": {
     "latest": {
-      "id": "687eb1f2-b3d6-4883-ac47-e58ed11feb7d",
-      "completedAt": 1797103697006,
-      "output": "/home/user/-/videos/era-mirror/third-general/out/short_b_raw.mp4",
+      "id": "acc62929-8a37-4b61-93fe-a653f9cec44c",
+      "completedAt": 1797317630692,
+      "output": "/home/user/-/videos/era-mirror/third-general/out/short_b_raw_v2.mp4",
       "status": "completed",
-      "revision": "a1d023be-7e0f-4e53-8440-ce3f09377c55"
+      "revision": "aec3a69b-d547-4133-a617-5ba4caf7d422"
     },
     "retainedRevisions": [
+      "aec3a69b-d547-4133-a617-5ba4caf7d422",
       "a1d023be-7e0f-4e53-8440-ce3f09377c55"
     ]
   },
