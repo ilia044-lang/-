@@ -7,3 +7,5 @@ out/work-*/
 out/.*transaction*/
 *.log
 hf/assets/audio/
+hf_u*/lib/
+hf_u*/assets/

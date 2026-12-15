@@ -1,0 +1,5 @@
+[INFO] [Compiler] Fetched 1 font face(s) for "Libre Caslon Display" from Google Fonts (cached to /root/.cache/hyperframes/fonts/libre-caslon-display)
+[INFO] [Compiler] Fetched 9 font face(s) for "IBM Plex Sans" from Google Fonts (cached to /root/.cache/hyperframes/fonts/ibm-plex-sans)
+[INFO] [Compiler] Fetched 9 font face(s) for "IBM Plex Mono" from Google Fonts (cached to /root/.cache/hyperframes/fonts/ibm-plex-mono)
+[INFO] [Compiler] Injected deterministic @font-face rules for 3 requested font families
+[hyperframes] browserGpuMode probe → software (WebGL unavailable)
