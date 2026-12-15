@@ -2,11 +2,11 @@
 
 **Do not upload automatically. Ilia uploads.** Suggested publish date: 25 December 2026 (35th anniversary).
 
-- Video: `era_mirror_flag_1991_short.mp4` (1080x1920, 45.3s, -14 LUFS)
+- Video: `era_mirror_flag_1991_short.mp4` (v2, 1080x1920, 46.4 s, -14 LUFS). v1 kept as `era_mirror_flag_1991_short_v1.mp4`
 - Cover: `era_mirror_flag_1991_cover.jpg` (1080x1920)
 
-## Title (68 characters)
-The Flag Came Down on Christmas Day. A Superpower Ended With It
+## Title (48 characters; v1 title was 68)
+The Soviet Flag Came Down on Christmas Day, 1991
 
 ## Description
 On December 25, 1991, Mikhail Gorbachev resigned on live TV. At 7:35 p.m. the red Soviet flag came down over the Kremlin, and ten minutes later the Russian tricolor went up. The Kremlin's own handwritten record notes both minutes.
@@ -20,7 +20,7 @@ The Soviet Union lasted 68 years and 361 days. This year, the United States turn
 Sources: RIA Novosti (25.12.2021), Rambler, the official act of 25.12.1991 (Wikimedia Commons), The Irish Times (Conor O'Clery), History.com, AP.
 
 Image credits:
-- Kremlin, 1991: fdecomite, CC BY 2.0 (Wikimedia Commons)
+- Kremlin, 1991 (two photos): fdecomite, CC BY 2.0 (Wikimedia Commons)
 - Mikhail Gorbachev, October 1991: Leo Medvedev, CC BY-SA 4.0
 - Act on lowering the USSR flag, 25.12.1991: official document, public domain
 - Kremlin Senate, 2021: shakko, CC BY-SA 4.0

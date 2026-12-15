@@ -11,7 +11,7 @@ Full story: [link to the long film]
 Credits: U.S. Air Force photos and film (National Archives), public domain. Radar screens are reconstructions. Narration: synthetic voice. Music: original.
 
 ## Short B: `ufo_short_ub.mp4` (50.1 s)
-Title: The Air Force's UFO Investigator Couldn't Get Cab Fare (1952)
+Title: The UFO Investigator Couldn't Get Cab Fare (1952)
 Description:
 July 1952: radar tracks unknown targets over Washington. The head of Project Blue Book, Captain Edward Ruppelt, flies in to investigate. He is denied a staff car, a rental car and cab fare, and flies home at 5:01 p.m. His own words, from his 1956 book. The Pentagon released 58 files on those nights on December 11, 2026.
 Full story: [link to the long film]
