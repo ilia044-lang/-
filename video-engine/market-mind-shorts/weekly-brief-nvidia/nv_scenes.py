@@ -1,0 +1,215 @@
+# ================= SCENES =================
+PX, PY, PW, PH = 30, 590, 1020, 760
+BTC_OR = (247, 147, 26)
+
+def candles(im, b, box, t_draw=1.0, lo=None, hi=None, hl=None, wick=3):
+    """Candles in box (x,y,w,h). Returns (X(i), Y(v)). hl = {index: outline colour}."""
+    x0, y0, bw, bh = box; n = len(b)
+    lo = min(x["l"] for x in b) if lo is None else lo; hi = max(x["h"] for x in b) if hi is None else hi
+    step = bw / n; X = lambda i: x0 + step * (i + 0.5); Y = lambda v: y0 + bh * (1 - (v - lo) / (hi - lo))
+    d = ImageDraw.Draw(im); m = int(math.ceil(n * clamp(t_draw)))
+    for i, x in enumerate(b[:m]):
+        col = GREEN if x["c"] >= x["o"] else RED; xc = X(i); w_ = step * 0.64
+        d.line([(xc, Y(x["h"])), (xc, Y(x["l"]))], fill=col, width=wick)
+        ya, yb = sorted((Y(x["o"]), Y(x["c"]))); d.rectangle([xc - w_ / 2, ya, xc + w_ / 2, max(yb, ya + 3)], fill=col)
+        if hl and i in hl: d.rectangle([xc - w_ / 2 - 9, Y(x["h"]) - 9, xc + w_ / 2 + 9, Y(x["l"]) + 9], outline=hl[i], width=5)
+    return X, Y
+
+def axis(im, Y, vals, x, fmt="${:.0f}"):
+    d = ImageDraw.Draw(im); f = font("semi", 24)
+    for v in vals: d.text((x, Y(v) - 13), fmt.format(v), font=f, fill=MUTED)
+
+def month_labels(im, ds, X, y, marks):
+    d = ImageDraw.Draw(im); f = font("semi", 24)
+    for lbl, dd in marks:
+        if dd in ds: d.text((X(ds.index(dd)), y), lbl, font=f, fill=MUTED, anchor="ma")
+
+def pop_pill(im, text, bgc, fg, xy, t, t0, size=32, anchor="l"):
+    if t < t0 - 0.02: return None
+    p = prog(t, t0, 0.3); pl = pill_img(text, bgc, fg, size=size); s = scaled(pl, lerp(0.6, 1, back(p)))
+    x = xy[0] - (s.width if anchor == "r" else s.width / 2 if anchor == "c" else 0)
+    paste_with_shadow(im, s, (x, xy[1] - (s.height - pl.height) / 2), alpha=min(1, p * 3), blur=8, off=(0, 4))
+    return pl
+
+# ---- 0: hook = cover (frame 1): NVIDIA -50% | $2.9 TRILLION over a falling chart ----
+def nv_line(w, h, col=RED):
+    key = ("nvline", w, h)
+    if key in _c: return _c[key]
+    b = bars("NVDA", "2026-09-15", STORY); ys = [x["c"] for x in b]; ds = [x["d"] for x in b]
+    im = rrect(w, h, 30, PANEL + (236,)); ImageDraw.Draw(im).rounded_rectangle([0, 0, w - 1, h - 1], 30, outline=(90, 40, 48, 255), width=3)
+    box = (40, 110, w - 80, h - 150); lo, hi = min(ys), max(ys)
+    pts = line_chart(im, None, ys, box, 1.0, col, w=9, ymin=lo, ymax=hi, labels=False)
+    d = ImageDraw.Draw(im); i0 = ds.index(REC_D)
+    for (x, y), lab, c_, up in ((pts[i0], f"OCT 6 · ${REC:.2f}", (60, 72, 100), True), (pts[-1], f"DEC 15 · ${LOWC:.2f}", RED, False)):
+        d.ellipse([x - 12, y - 12, x + 12, y + 12], fill=WHITE, outline=c_, width=5)
+        pl = pill_img(lab, c_, WHITE, size=30); px = min(max(10, x - pl.width / 2), w - pl.width - 10)
+        im.alpha_composite(pl, (int(x + 26), int(y - pl.height / 2 - 6)) if up else (int(w - pl.width - 16), int(y - pl.height - 26)))
+    d.text((40, 20), "NVDA · DAILY CLOSE", font=font("black", 30), fill=WHITE)
+    _c[key] = im; return im
+
+def sc0(t):
+    im = photo_bg(0, t)
+    nm = big_num("NVIDIA", 130, WHITE); alpha_paste(im, nm, ((VW - nm.width) / 2, 270))
+    pct = big_num("−50%", 330, RED); z = 1 + 0.03 * clamp(t / 3); p2 = scaled(pct, z)
+    paste_with_shadow(im, p2, ((VW - p2.width) / 2, 410 - (p2.height - pct.height) / 2), blur=30, off=(0, 18), op=0.8)
+    tr = big_num("$2.9 TRILLION", 118, HONEY); tr = scaled(tr, min(1, 1000 / tr.width)); alpha_paste(im, tr, ((VW - tr.width) / 2, 770))
+    ch = nv_line(1000, 440); paste_with_shadow(im, ch, ((VW - ch.width) / 2, 950), blur=24, off=(0, 12), op=0.7)
+    return im
+
+# ---- 1: record -> Dec 15, drawn from data ----
+def sc1(t):
+    im = photo_bg(1, t); alpha_paste(im, panel(PW, PH), (PX, PY)); a = scene_start(1)
+    b = bars("NVDA", "2026-09-15", STORY); ys = [x["c"] for x in b]; ds = [x["d"] for x in b]
+    alpha_paste(im, small("NVIDIA (NVDA) · DAILY CLOSE", 26, MUTED, "black"), (PX + 30, PY + 28))
+    box = (PX + 40, PY + 110, PW - 170, PH - 220); lo, hi = min(ys), max(ys)
+    pts = line_chart(im, None, ys, box, clamp((t - a + 0.2) / 2.2), RED, w=7, ymin=lo, ymax=hi, labels=False)
+    Y = lambda v: ymap(v, ys, box, lo, hi); axis(im, Y, (120, 160, 200, 240), box[0] + box[2] + 18)
+    month_labels(im, ds, lambda i: pts[i][0], box[1] + box[3] + 18, (("SEP 15", "2026-09-15"), ("OCT", "2026-10-01"), ("NOV", "2026-11-02"), ("DEC", "2026-12-01")))
+    i0 = ds.index(REC_D); x, y = pts[i0]
+    if t >= at_word(1, "October") - 0.05:
+        dashed(im, box[0], box[0] + box[2], Y(REC), (230, 236, 248, 200), w=3)
+        pop_pill(im, f"OCT 6 · RECORD ${REC:.2f}", HONEY, INK, (x + 20, y - 70), t, at_word(1, "October"), 32)
+    tt = at_word(1, "This Tuesday")
+    if t >= tt - 0.05:
+        x2, y2 = pts[-1]; pop_pill(im, f"DEC 15 · ${LOWC:.2f}", RED, WHITE, (x2 + 10, y2 + 24), t, tt, 32, "r")
+    th = TL["segs"][2]["t0"]
+    if t >= th - 0.05:
+        p = prog(t, th, 0.35); n = big_num(f"{DROP:.0f}%".replace("-", "−"), 140, WHITE)
+        paste_with_shadow(im, scaled(n, lerp(1.4, 1, back(p))), (PX + 60, PY + 300), alpha=min(1, p * 3), blur=14, off=(0, 6), op=0.8)
+        s = small(f"≈ ${LOST_T:.1f} TRILLION OF MARKET VALUE", 30, WHITE, "black"); paste_with_shadow(im, s, (PX + 66, PY + 300 + n.height + 6), alpha=min(1, p * 3), blur=8, off=(0, 3), op=0.9)
+    return im
+
+# ---- 2: the Dec 9 SEC filing, quoted ----
+def quote_card(kicker, quote, foot, w=940):
+    f = font("black", 36); lines = []; cur = ""
+    for wd in quote.split():
+        tt = (cur + " " + wd).strip()
+        if text_size(tt, f)[0] > w - 90 and cur: lines.append(cur); cur = wd
+        else: cur = tt
+    lines.append(cur); h = 110 + 48 * len(lines) + 56
+    im = rrect(w, h, 26, (245, 243, 236, 255)); d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, 14, h], fill=RED); d.text((44, 30), kicker, font=font("black", 26), fill=(150, 40, 40))
+    for k, ln in enumerate(lines): d.text((44, 78 + 48 * k), ln, font=f, fill=(20, 24, 34))
+    d.text((44, h - 52), foot, font=font("semi", 24), fill=(100, 108, 124)); return im
+
+def sc2(t):
+    im = photo_bg(2, t); a = scene_start(2)
+    hd = pill_img("FORM 10-Q · FILED DEC 9, 2026 · SEC EDGAR", (30, 38, 58), WHITE, size=30); alpha_paste(im, hd, ((VW - hd.width) / 2, PY - 10))
+    t1 = at_word(3, "independent"); t2 = TL["segs"][4]["t0"]
+    c1 = quote_card("BOARD INVESTIGATION", "“commenced an independent investigation of Jen-Hsun Huang” … also covers “Ajay K. Puri, our former Executive Vice President”", "NVIDIA FORM 10-Q · DEC 9, 2026")
+    c2 = quote_card("EXPORT CONTROLS", "“potential fines and penalties … are reasonably possible and could be material”", "NVIDIA FORM 10-Q · DEC 9, 2026")
+    for c, t0, y in ((c1, t1, PY + 50), (c2, t2, PY + 66 + c1.height)):
+        if t < t0 - 0.05: continue
+        p = eo(prog(t, t0 - 0.05, 0.4))
+        paste_with_shadow(im, c, ((VW - c.width) / 2, y + (1 - p) * 60), alpha=p, blur=20, off=(0, 10), op=0.6)
+    if t < t1 - 0.05:                                       # before the quote lands: the filing title card
+        c0 = quote_card("NVIDIA · SEC FILING", "Quarterly report, filed late on December 9, 2026", "SEC EDGAR · ACCESSION 0001045810-26-000101")
+        p = eo(prog(t, a, 0.4)); fo = clamp((t1 - t) / 0.2)
+        paste_with_shadow(im, c0, ((VW - c0.width) / 2, PY + 70 + (1 - p) * 60), alpha=p * fo, blur=20, off=(0, 10), op=0.6)
+        steps = (("NOV 8", "BOARD OPENS INVESTIGATION"), ("NOV 11", "HUANG RESIGNS AS CEO"), ("NOV 22", "BOARD REINSTATES HUANG"))
+        for k, (dd, txt) in enumerate(steps):                # what the same filing lays out, one step at a time
+            tk = a + 1.2 + k * 1.3
+            if t < tk - 0.02: continue
+            q = eo(prog(t, tk, 0.35)); y = PY + 350 + k * 122
+            row = rrect(940, 104, 20, (24, 31, 50, 240)); dr = ImageDraw.Draw(row)
+            dr.rounded_rectangle([0, 0, 939, 103], 20, outline=(70, 82, 112, 255), width=2)
+            dl_ = pill_img(dd, RED if k == 1 else HONEY, WHITE if k == 1 else INK, size=34); row.alpha_composite(dl_, (22, int((104 - dl_.height) / 2)))
+            dr.text((44 + dl_.width, 34), txt, font=font("black", 32), fill=WHITE)
+            paste_with_shadow(im, row, ((VW - 940) / 2 + (1 - q) * 80, y), alpha=q * fo, blur=12, off=(0, 6), op=0.6)
+    return im
+
+# ---- 3: the Nov 23 +31% candle, now erased ----
+def sc3(t):
+    im = photo_bg(3, t); alpha_paste(im, panel(PW, PH), (PX, PY)); a = scene_start(3)
+    b = bars("NVDA", "2026-11-03"); ds = [x["d"] for x in b]; i23 = ds.index("2026-11-23")
+    alpha_paste(im, small("NVDA · DAILY CANDLES", 26, MUTED, "black"), (PX + 30, PY + 28))
+    box = (PX + 40, PY + 140, PW - 190, PH - 250); lo = min(x["l"] for x in b) * 0.96; hi = max(x["h"] for x in b) * 1.02
+    X, Y = candles(im, b, box, clamp((t - a + 0.3) / 1.0), lo, hi, {i23: HONEY})
+    axis(im, Y, (120, 140, 160, 180), box[0] + box[2] + 22)
+    month_labels(im, ds, X, box[1] + box[3] + 20, (("NOV 3", "2026-11-03"), ("NOV 23", "2026-11-23"), ("DEC 15", "2026-12-15")))
+    pop_pill(im, f"NOV 23 · +{JUMP:.1f}%", HONEY, INK, (X(i23), Y(b[i23]["h"]) - 70), t, a + 0.5, 34, "c")
+    pop_pill(im, "1ST SESSION AFTER HUANG WAS REINSTATED", (30, 38, 58), WHITE, (VW / 2, PY + 74), t, a + 0.9, 26, "c")
+    te = at_word(5, "Every")
+    if t >= te - 0.05:
+        p = eo(prog(t, te, 0.5)); yv = Y(PRE_JUMP); dashed(im, box[0], box[0] + box[2] * p, yv, RED + (255,), w=5, dash=20)
+        pop_pill(im, f"BEFORE THE JUMP ${PRE_JUMP:.2f}", RED, WHITE, (box[0] + 10, yv + 14), t, te + 0.2, 28)
+        xl, yl = X(len(b) - 1), Y(b[-1]["c"])
+        pop_pill(im, f"{DAYNAME[:3].upper()} · ${LAT_C:.2f}", (60, 72, 100), WHITE, (xl + 30, yl + 40), t, te + 0.45, 28, "r")
+    return im
+
+# ---- 4: your index fund owns it + the Dow's 2026 gain gone ----
+def chip(txt, bgc, fg, size=64):
+    return pill_img(txt, bgc, fg, size=size)
+
+def sc4(t):
+    im = photo_bg(4, t); alpha_paste(im, panel(PW, PH), (PX, PY)); a = scene_start(4); t7 = TL["segs"][7]["t0"]
+    if t < t7 - 0.05:                                       # QQQ / S&P 500 fund -> NVDA
+        for k, (txt, tw) in enumerate((("QQQ", "QQQ"), ("S&P 500 FUND", "S and P"))):
+            ts = at_word(6, tw); p = back(prog(t, ts, 0.35))
+            if t >= ts - 0.05:
+                c = chip(txt, (40, 50, 76), WHITE); s = scaled(c, lerp(0.6, 1, p))
+                paste_with_shadow(im, s, ((PX + 250 if k == 0 else PX + 720) - s.width / 2, PY + 140 + (c.height - s.height) / 2), alpha=min(1, prog(t, ts, 0.3) * 3), blur=10, off=(0, 5))
+        tn = at_word(6, "you own")
+        if t >= tn - 0.05:
+            d = ImageDraw.Draw(im); p = eo(prog(t, tn, 0.4))
+            for x0 in (PX + 250, PX + 720):
+                d.line([(x0, PY + 250), (lerp(x0, VW / 2, p), lerp(PY + 250, PY + 420, p))], fill=HONEY, width=8)
+            c = chip("NVDA", GREEN, INK, 96); paste_with_shadow(im, scaled(c, lerp(0.6, 1, back(prog(t, tn + 0.15, 0.3)))), ((VW - c.width) / 2, PY + 430), alpha=min(1, prog(t, tn + 0.15, 0.2) * 3), blur=12, off=(0, 6))
+            s = small("NVIDIA IS A HOLDING IN BOTH", 30, WHITE, "black"); alpha_paste(im, s, ((VW - s.width) / 2, PY + 600), p)
+        return im
+    b = bars("^DJI", "2025-12-31", STORY); ys = [x["c"] for x in b]; ds = [x["d"] for x in b]
+    alpha_paste(im, small("DOW JONES INDUSTRIAL AVERAGE · DAILY CLOSE, 2026", 26, MUTED, "black"), (PX + 30, PY + 28))
+    box = (PX + 40, PY + 110, PW - 190, PH - 220); lo, hi = min(ys), max(ys)
+    pts = line_chart(im, None, ys, box, clamp((t - t7 + 0.4) / 1.4), BLUE, w=6, ymin=lo, ymax=hi, labels=False)
+    Y = lambda v: ymap(v, ys, box, lo, hi); axis(im, Y, (44000, 46000, 48000, 50000), box[0] + box[2] + 16, "{:,.0f}")
+    month_labels(im, ds, lambda i: pts[i][0], box[1] + box[3] + 18, (("JAN", "2026-01-02"), ("APR", "2026-04-01"), ("JUL", "2026-07-01"), ("OCT", "2026-10-01")))
+    dashed(im, box[0], box[0] + box[2], Y(DJI25), (230, 236, 248, 220), w=3)
+    alpha_paste(im, pill_img(f"2025 CLOSE {DJI25:,.0f}", (60, 72, 100), WHITE, size=26), (box[0] + 8, Y(DJI25) + 10))
+    tw = at_word(7, "wiped")
+    if t >= tw - 0.05:
+        x, y = pts[-1]; pop_pill(im, f"DEC 15 · {DJI_ST:,.2f}", RED, WHITE, (x + 10, y + 24), t, tw, 30, "r")
+        p = prog(t, tw + 0.2, 0.3); n = big_num(f"{DJI_YTD:.1f}% YTD".replace("-", "−"), 96, RED)
+        paste_with_shadow(im, scaled(n, lerp(1.3, 1, back(p))), (PX + 60, PY + 90), alpha=min(1, p * 3))
+    return im
+
+# ---- 5: the bounce (SWAP: LATEST) ----
+def sc5(t):
+    im = photo_bg(5, t); alpha_paste(im, panel(PW, PH), (PX, PY)); a = scene_start(5)
+    b = bars("NVDA", "2026-11-24"); ds = [x["d"] for x in b]; n = len(b)
+    alpha_paste(im, small("NVDA · DAILY CANDLES", 26, MUTED, "black"), (PX + 30, PY + 28))
+    box = (PX + 40, PY + 210, PW - 190, PH - 310); lo = min(x["l"] for x in b) * 0.98; hi = max(x["h"] for x in b) * 1.01
+    X, Y = candles(im, b, box, clamp((t - a + 0.3) / 0.8), lo, hi, {n - 1: GREEN if LAT_CH >= 0 else RED}, wick=4)
+    axis(im, Y, (120, 130, 140, 150), box[0] + box[2] + 22)
+    month_labels(im, ds, X, box[1] + box[3] + 20, (("NOV 24", "2026-11-24"), ("DEC 15", "2026-12-15")))
+    x, y = X(n - 1), Y(b[-1]["h"])
+    pop_pill(im, f"{DAYNAME[:3].upper()} {LAT_CH:+.1f}% · ${LAT_C:.2f}", GREEN if LAT_CH >= 0 else RED, INK if LAT_CH >= 0 else WHITE, (x + 20, y - 70), t, a + 0.4, 32, "r")
+    yl = Y(LOWC); dashed(im, box[0], box[0] + box[2], yl, (230, 236, 248, 160), w=3)
+    alpha_paste(im, pill_img(f"DEC 15 CLOSE ${LOWC:.2f}", (60, 72, 100), WHITE, size=26), (box[0] + 8, yl + 12))
+    tb = TL["segs"][9]["t0"]
+    if t >= tb - 0.05:
+        for k, (txt, col) in enumerate((("BOUNCE?", HONEY), ("BOTTOM?", WHITE))):
+            tk = at_word(9, "bottom") if k else tb
+            if t >= tk - 0.05:
+                p = back(prog(t, tk, 0.3)); c = big_num(txt, 92, col); s = scaled(c, lerp(0.6, 1, p))
+                paste_with_shadow(im, s, (PX + 60 + k * 470, PY + 70), alpha=min(1, prog(t, tk, 0.2) * 3), blur=10, off=(0, 5))
+    return im
+
+# ---- 6: the question + Saturday pointer ----
+def sc6(t):
+    im = photo_bg(6, t); a = scene_start(6)
+    for k, (txt, col) in enumerate((("BUY?", GREEN), ("STAY AWAY?", RED))):
+        tk = a + 0.2 if k == 0 else at_word(10, "stay")
+        p = eo(prog(t, tk, 0.35)); c = panel(470, 300, 26)
+        nm = big_num(txt, 92 if k else 120, col); nm = scaled(nm, min(1, 430 / nm.width)); alpha_paste(c, nm, ((470 - nm.width) / 2, 110))
+        s = small("NVIDIA AT HALF PRICE", 28, MUTED, "black"); alpha_paste(c, s, ((470 - s.width) / 2, 40))
+        if t >= tk - 0.05: paste_with_shadow(im, c, (PX + k * 550, PY + 60 + (1 - p) * 60), alpha=p, blur=18, off=(0, 12))
+    tq = at_word(10, "Tell")
+    if t >= tq: pop_pill(im, "TELL ME BELOW ↓", HONEY, INK, (VW / 2, PY + 430), t, tq, 50, "c")
+    tn = TL["segs"][11]["t0"] - 0.1
+    if t >= tn:
+        c = small("NOT FINANCIAL ADVICE · EDUCATIONAL ONLY", 32, WHITE, "black"); alpha_paste(im, c, ((VW - c.width) / 2, PY + 560), min(1, (t - tn) / 0.2))
+    ts = TL["segs"][12]["t0"]
+    if t >= ts - 0.05: pop_pill(im, "MARKET WEEK · SATURDAY, DEC 19", (40, 50, 76), WHITE, (VW / 2, PY + 640), t, ts, 40, "c")
+    return im
+
+SCENES = [sc0, sc1, sc2, sc3, sc4, sc5, sc6]
