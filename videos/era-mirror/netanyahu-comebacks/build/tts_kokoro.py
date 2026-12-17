@@ -10,7 +10,7 @@ SAY = {"Ra'am": "Ra-am", "Eisenkot": "Eisen-kot", "1999": "nineteen ninety-nine"
 out = ROOT / "assets/audio/vo_en"; out.mkdir(parents=True, exist_ok=True)
 man_p = out / "manifest.json"; man = json.load(open(man_p)) if man_p.exists() else {}
 k = Kokoro("/home/user/models/kokoro-v1.0.onnx", "/home/user/models/voices-v1.0.bin")
-for sc in json.load(open(ROOT / "script/script.json"))["scenes"]:
+for sc in json.load(open(ROOT / os.environ.get("SCRIPT", "script/script.json")))["scenes"]:
     if sys.argv[1:] and sc["id"] not in sys.argv[1:]: continue
     for i, line in enumerate(sc["lines"], 1):
         spoken = line
