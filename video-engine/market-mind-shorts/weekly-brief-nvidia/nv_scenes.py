@@ -143,19 +143,22 @@ def chip(txt, bgc, fg, size=64):
 
 def sc4(t):
     im = photo_bg(4, t); alpha_paste(im, panel(PW, PH), (PX, PY)); a = scene_start(4); t7 = TL["segs"][7]["t0"]
-    if t < t7 - 0.05:                                       # QQQ / S&P 500 fund -> NVDA
-        for k, (txt, tw) in enumerate((("QQQ", "QQQ"), ("S&P 500 FUND", "S and P"))):
-            ts = at_word(6, tw); p = back(prog(t, ts, 0.35))
-            if t >= ts - 0.05:
-                c = chip(txt, (40, 50, 76), WHITE); s = scaled(c, lerp(0.6, 1, p))
-                paste_with_shadow(im, s, ((PX + 250 if k == 0 else PX + 720) - s.width / 2, PY + 140 + (c.height - s.height) / 2), alpha=min(1, prog(t, ts, 0.3) * 3), blur=10, off=(0, 5))
-        tn = at_word(6, "you own")
-        if t >= tn - 0.05:
-            d = ImageDraw.Draw(im); p = eo(prog(t, tn, 0.4))
-            for x0 in (PX + 250, PX + 720):
-                d.line([(x0, PY + 250), (lerp(x0, VW / 2, p), lerp(PY + 250, PY + 420, p))], fill=HONEY, width=8)
-            c = chip("NVDA", GREEN, INK, 96); paste_with_shadow(im, scaled(c, lerp(0.6, 1, back(prog(t, tn + 0.15, 0.3)))), ((VW - c.width) / 2, PY + 430), alpha=min(1, prog(t, tn + 0.15, 0.2) * 3), blur=12, off=(0, 6))
-            s = small("NVIDIA IS A HOLDING IN BOTH", 30, WHITE, "black"); alpha_paste(im, s, ((VW - s.width) / 2, PY + 600), p)
+    if t < t7 - 0.05:                                       # QQQ + SPY top-5 weights (State Street holdings file, dated)
+        tq = at_word(6, "QQQ"); ts_ = at_word(6, "S and P"); tn = at_word(6, "you own")
+        q = eo(prog(t, a - 0.1, 0.35))
+        c = pill_img("QQQ", (40, 50, 76), WHITE, size=56); alpha_paste(im, c, (PX + 34, PY + 40 + (1 - q) * 20), q)
+        alpha_paste(im, small("TRACKS THE NASDAQ-100. NVIDIA IS ONE OF THE 100.", 28, WHITE, "black"), (PX + 50 + c.width, PY + 62), q * (1 if t >= tq - 0.1 else 0.55))
+        alpha_paste(im, small("SPY (S&P 500 FUND) · TOP 5 HOLDINGS BY WEIGHT", 26, MUTED, "black"), (PX + 34, PY + 170), q)
+        x0 = PX + 230; wmax = PW - 400; y0 = PY + 225
+        for k, (tk, wt) in enumerate(SPY_TOP5):
+            p = eo(prog(t, a + 0.1 + k * 0.12, 0.5)); y = y0 + k * 92; nv_ = tk == "NVDA"
+            col = GREEN if (nv_ and t >= tn - 0.1) else ((80, 92, 124) if not nv_ else HONEY)
+            dr = ImageDraw.Draw(im); dr.text((PX + 40, y + 10), tk, font=font("black", 44), fill=WHITE if nv_ else (200, 206, 220))
+            w_ = max(6, int(wmax * wt / SPY_TOP5[0][1] * p)); alpha_paste(im, rrect(w_, 60, 12, col + (255,)), (x0, y + 6))
+            alpha_paste(im, small(f"{wt:.2f}%", 36, WHITE, "black"), (x0 + w_ + 14, y + 12), p)
+        if t >= tn - 0.1:
+            pop_pill(im, "NVDA = #3 HOLDING IN SPY", GREEN, INK, (VW / 2, PY + 700), t, tn, 40, "c")
+        alpha_paste(im, small("SOURCE: STATE STREET SPY HOLDINGS, AS OF DEC 15, 2026", 24), (PX + 6, PY + PH + 14))
         return im
     b = bars("^DJI", "2025-12-31", STORY); ys = [x["c"] for x in b]; ds = [x["d"] for x in b]
     alpha_paste(im, small("DOW JONES INDUSTRIAL AVERAGE · DAILY CLOSE, 2026", 26, MUTED, "black"), (PX + 30, PY + 28))
@@ -164,6 +167,7 @@ def sc4(t):
     Y = lambda v: ymap(v, ys, box, lo, hi); axis(im, Y, (44000, 46000, 48000, 50000), box[0] + box[2] + 16, "{:,.0f}")
     month_labels(im, ds, lambda i: pts[i][0], box[1] + box[3] + 18, (("JAN", "2026-01-02"), ("APR", "2026-04-01"), ("JUL", "2026-07-01"), ("OCT", "2026-10-01")))
     dashed(im, box[0], box[0] + box[2], Y(DJI25), (230, 236, 248, 220), w=3)
+    alpha_paste(im, small("SOURCE: YAHOO FINANCE · DOW JONES (^DJI) DAILY CLOSES", 24), (PX + 6, PY + PH + 14))
     alpha_paste(im, pill_img(f"2025 CLOSE {DJI25:,.0f}", (60, 72, 100), WHITE, size=26), (box[0] + 8, Y(DJI25) + 10))
     tw = at_word(7, "wiped")
     if t >= tw - 0.05:

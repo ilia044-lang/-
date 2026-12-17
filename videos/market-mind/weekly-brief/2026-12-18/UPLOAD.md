@@ -2,7 +2,7 @@
 
 | File | What |
 |---|---|
-| `nvidia_weekly_brief_dec18_short.mp4` | 1080x1920, 58.3 s, -14.9 LUFS, 0 hard cuts, 9.4 MB |
+| `nvidia_weekly_brief_dec18_short.mp4` | 1080x1920, 58.3 s, -14.9 LUFS, 0 hard cuts, 9.4 MB (v2: index beat filled) |
 | `cover_nvidia_weekly_brief_dec18.png` | Cover, which is also frame 1 of the video: NVIDIA / -50% / $2.9 TRILLION over the NVDA chart from Sep 15 to Dec 15 |
 
 Data in this build: the daily close of **Wed Dec 16** (the bounce line). See "Friday swap" below.
@@ -13,7 +13,7 @@ Nvidia Lost $2.9 Trillion in 70 Days. Now What?
 ## Description
 Nvidia closed at a record $239.24 on Oct 6, 2026 and at $119.22 on Dec 15, down 50% and about $2.9 trillion in market value. Here's what drove it and why index investors feel it. Prices are daily closes. Not financial advice. #Nvidia #NVDA #StockMarket
 
-Sources: Yahoo Finance daily closes (NVDA, ^DJI); Nvidia Form 10-Q and Form 8-K filed Dec 9, 2026 (SEC EDGAR).
+Sources: Yahoo Finance daily closes (NVDA, ^DJI); Nvidia Form 10-Q and Form 8-K filed Dec 9, 2026 (SEC EDGAR); State Street SPY holdings, as of Dec 15, 2026.
 Voice: AI narration. Script and graphics made with AI assistance (Claude).
 Music: soundza.com (AI-generated track).
 Photos: Nvidia headquarters by Coolcaesar (CC BY-SA 4.0); Utah Data Center by Swilsonmc (CC BY-SA 3.0); Nasdaq Tower by Nielsoncaetanosalmeron (CC BY 4.0); Wall Street by Ajay Suresh (CC BY 4.0); NYSE by Jeffrey Zeldman (CC BY 2.0).
@@ -46,6 +46,13 @@ Nvidia at half price: buying, waiting, or staying away? 👇
    - ⚠️ This line promises a Saturday video. Make sure it really comes out.
 6. **Length.** 58.3 s instead of about 50 s, because of the more precise filing wording and the added disclaimer.
 7. **Filing timeline.** Added on screen during the filing line: NOV 8 investigation opens, NOV 11 Huang resigns, NOV 22 reinstated. All three dates are from the same 10-Q.
+8. **Index beat (0:31–0:37, fix approved Dec 17).** The panel used to be empty. It now shows SPY's top 5 holdings by weight, from State Street's SPY daily holdings file dated "As of 15-Dec-2026":
+   - AAPL 8.02%, MSFT 5.26%, **NVDA 4.84% (#3)**, AMZN 4.13%, AVGO 2.79%.
+   - The NVDA bar turns green on "and you own Nvidia", with the tag "NVDA = #3 HOLDING IN SPY".
+   - The QQQ row says "Tracks the Nasdaq-100. Nvidia is one of the 100." **It shows no QQQ weight.** Invesco's holdings page and fact sheet did not load from here, and the Nasdaq weighting page needs a login, so I had no dated QQQ number.
+   - If you have a dated QQQ weight (Invesco holdings as of a date), send it and I'll add it as a bar.
+   - The Dow chart stays for the Dow line, with its own source label.
+   - I checked the whole Short frame by frame at 2 fps: no other blank panel.
 
 ## Friday swap (Thursday's close; Micron reports Thu Dec 17 after the close)
 1. Refresh the data: `python3 fetch_nv.py`.
@@ -62,4 +69,5 @@ Nvidia at half price: buying, waiting, or staying away? 👇
 - Nvidia NT 10-Q, filed Dec 4, 2026: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm
 - Share count (dei:EntityCommonStockSharesOutstanding): https://data.sec.gov/api/xbrl/companyconcept/CIK0001045810/dei/EntityCommonStockSharesOutstanding.json
 - Yahoo Finance daily bars: https://query1.finance.yahoo.com/v8/finance/chart/NVDA and https://query1.finance.yahoo.com/v8/finance/chart/%5EDJI
+- State Street SPY daily holdings (file states "Holdings: As of 15-Dec-2026"): https://www.ssga.com/us/en/intermediary/library-content/products/fund-data/etfs/us/holdings-daily-us-en-spy.xlsx
 - Micron results date (Dec 17, after the close): https://investors.micron.com/

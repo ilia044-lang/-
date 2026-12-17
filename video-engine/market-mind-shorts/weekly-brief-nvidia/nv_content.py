@@ -27,6 +27,8 @@ SWAP_LINE = "Wednesday it bounced three point four percent."           # Dec 16:
 SWAP_HEAD = "WEDNESDAY: {+3.4%}"
 assert LATEST != "2026-12-16" or round(LAT_CH, 1) == 3.4
 ASOF = {"2026-12-16": "DEC 16, 2026", "2026-12-17": "DEC 17, 2026"}[LATEST]
+# SPY holdings file (State Street, "Holdings: As of 15-Dec-2026"), top 5 by weight
+SPY_TOP5 = [("AAPL", 8.023515), ("MSFT", 5.260891), ("NVDA", 4.84112), ("AMZN", 4.1313), ("AVGO", 2.793791)]
 DISCLAIMER = "EDUCATIONAL, NOT FINANCIAL ADVICE"; CAPW = 4; CAPSIZE = 70
 
 def report():
@@ -57,7 +59,7 @@ LINES = [
  (7, "Subscribe so you don't miss it.", None),
 ]
 SRC = {1: "YAHOO FINANCE · NVDA DAILY CLOSES", 2: None,
-       3: "YAHOO FINANCE · NVDA DAILY OHLC", 4: "DOW: YAHOO FINANCE (^DJI) DAILY CLOSES",
+       3: "YAHOO FINANCE · NVDA DAILY OHLC", 4: None,
        5: "YAHOO FINANCE · NVDA DAILY OHLC", 6: None}
 PH_DIR = os.path.join(HERE, "photos")
 PHOTOS = {0: ("nvda.jpg", "PHOTO: COOLCAESAR · CC BY-SA 4.0", 0.50), 1: ("nvda.jpg", "PHOTO: COOLCAESAR · CC BY-SA 4.0", 0.70),
