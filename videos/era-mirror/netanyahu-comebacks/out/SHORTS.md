@@ -1,5 +1,14 @@
 # Netanyahu comebacks: 2 Shorts (9:16, -14 LUFS, loop-safe last frame)
 
+Files (each under 10 MB):
+| Short | Plain | Cover as frame 1 | Cover |
+|---|---|---|---|
+| A | `short_na.mp4` (6.6 MB) | `short_na_coverframe.mp4` (6.6 MB) | `../thumb/short_na_cover.jpg` ("29,457 / VOTES · 1996") |
+| B | `short_nb.mp4` (8.2 MB) | `short_nb_coverframe.mp4` (8.1 MB) | `../thumb/short_nb_cover.jpg` ("28 BEAT 27 / STILL PM · 2009") |
+
+Both are vertical re-edits of the long film's beats: the same facts, photos and voice, re-laid out for 9:16 instead of cropped from 16:9.
+The pinned comment for both is: "This channel covers history, not sides. Sources are in the description."
+
 Only Ilia uploads. Post them after the long video goes live, and link the long video as the related video.
 
 ## Short A · `short_na.mp4` (37.9 s)

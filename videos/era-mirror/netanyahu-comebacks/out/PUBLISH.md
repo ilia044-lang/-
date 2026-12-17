@@ -11,6 +11,12 @@ Only Ilia uploads. Nothing here has been sent to YouTube.
 - **Captions:** upload `subtitles_en.srt` (English).
 - **End screen (last 20 s, from about 8:55):** left slot = "Israel Just Elected Its Third General" (dlkZ5vH7qjk), right slot = Subscribe element, or the 1972 Short (uPQbk-QNFOQ). Both slots are left empty on screen for YouTube's own elements.
 
+## Thumbnails (folder `thumb/`)
+- **A, "THEN / NOW" (the launch pick in the brief): NOT MADE YET.** It needs a free-licence photo of Netanyahu from 2026. Wikimedia Commons, the only source of one, has refused every download from this machine (HTTP 429) since about 06:00 UTC on 17.12. I'll make it as soon as the block lifts. Until then, use B.
+- **B, "THE SCORECARD":** `netanyahu_thumb_b.jpg` ("COMEBACK #3?" with 1999 BACK, 2021 BACK, 2026 ?). Photo: Netanyahu on 18 June 1996, National Library of Israel, Dan Hadani / IPPA, CC BY 4.0.
+- **C, "THE FACE-OFF":** `netanyahu_thumb_c.jpg` ("HE'LL BE BACK?", Netanyahu in 1996 in front, Eisenkot in 2026 smaller at the right). Eisenkot photo: Yahav Trudler, CC BY-SA 3.0.
+- `preview_b.jpg` and `preview_c.jpg` show each one at full size, 320 px and 160 px.
+
 ## Description
 
 Benjamin Netanyahu has lost power three times: in 1999, in 2021 and on 10 December 2026. Twice before, he came back, each time through a different door. In 2009 he became prime minister with fewer seats than the winning party. In 2022 he returned after the coalition that replaced him fell apart.
