@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="lib/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #0a0b0e; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="555.678" data-width="1920" data-height="1080">
+      <div id="n01" data-composition-id="n01" data-composition-src="compositions/n01.html" data-start="0.000" data-duration="29.129" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:1"></div>
+      <div id="n02" data-composition-id="n02" data-composition-src="compositions/n02.html" data-start="29.129" data-duration="19.279" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:2"></div>
+      <div id="n03" data-composition-id="n03" data-composition-src="compositions/n03.html" data-start="48.408" data-duration="43.484" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:3"></div>
+      <div id="n04" data-composition-id="n04" data-composition-src="compositions/n04.html" data-start="91.893" data-duration="60.227" data-track-index="4" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:4"></div>
+      <div id="n05" data-composition-id="n05" data-composition-src="compositions/n05.html" data-start="152.120" data-duration="49.863" data-track-index="5" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:5"></div>
+      <div id="n06" data-composition-id="n06" data-composition-src="compositions/n06.html" data-start="201.983" data-duration="54.299" data-track-index="6" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:6"></div>
+      <div id="n07" data-composition-id="n07" data-composition-src="compositions/n07.html" data-start="256.282" data-duration="55.443" data-track-index="7" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:7"></div>
+      <div id="n08" data-composition-id="n08" data-composition-src="compositions/n08.html" data-start="311.724" data-duration="48.099" data-track-index="8" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:8"></div>
+      <div id="n09" data-composition-id="n09" data-composition-src="compositions/n09.html" data-start="359.824" data-duration="60.515" data-track-index="9" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:9"></div>
+      <div id="n10" data-composition-id="n10" data-composition-src="compositions/n10.html" data-start="420.339" data-duration="68.123" data-track-index="10" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:10"></div>
+      <div id="n11" data-composition-id="n11" data-composition-src="compositions/n11.html" data-start="488.462" data-duration="46.184" data-track-index="11" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:11"></div>
+      <div id="n12" data-composition-id="n12" data-composition-src="compositions/n12.html" data-start="534.645" data-duration="21.033" data-track-index="12" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:12"></div>
+      <audio id="vo_en" class="clip" src="assets/audio/vo_en.wav" data-start="0" data-duration="555.678" data-track-index="40" data-volume="1"></audio>
+      <audio id="music" class="clip" src="assets/audio/music.wav" data-start="0" data-duration="555.678" data-track-index="41" data-volume="1"></audio>
+      <audio id="sfx" class="clip" src="assets/audio/sfx.wav" data-start="0" data-duration="555.678" data-track-index="42" data-volume="1"></audio>
+      <div id="grain" style="position:absolute;left:-60px;top:-60px;width:2040px;height:1200px;background:url(assets/img/grain.png);opacity:.06;mix-blend-mode:overlay;z-index:990;pointer-events:none"></div>
+      <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 60%,rgba(0,0,0,.28) 100%);z-index:991;pointer-events:none"></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      (function(){ var tl = gsap.timeline({ paused: true }); tl.to("#grain",{x:43,y:-29,duration:555.678,ease:"steps(6668)"},0); window.__timelines["main"] = tl; })();
+    </script>
+  </body>
+</html>

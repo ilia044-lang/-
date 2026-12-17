@@ -27,3 +27,8 @@ videos/era-mirror/**/out/.*hf-transaction*/
 videos/era-mirror/**/.hyperframes/video-state.json
 videos/era-mirror/ufo-1952/assets/audio/vo_en_v1/
 videos/era-mirror/ufo-1952/research/raw/docs/D4.html
+# Netanyahu film: generated render inputs and checks
+videos/era-mirror/netanyahu-comebacks/hf/assets/audio/
+videos/era-mirror/netanyahu-comebacks/hf/assets/img/*_bg.jpg
+videos/era-mirror/netanyahu-comebacks/.snap*/
+videos/era-mirror/netanyahu-comebacks/out/*.log
