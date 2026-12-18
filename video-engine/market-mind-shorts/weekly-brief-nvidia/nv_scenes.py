@@ -31,7 +31,7 @@ def pop_pill(im, text, bgc, fg, xy, t, t0, size=32, anchor="l"):
     paste_with_shadow(im, s, (x, xy[1] - (s.height - pl.height) / 2), alpha=min(1, p * 3), blur=8, off=(0, 4))
     return pl
 
-# ---- 0: hook = cover (frame 1): NVIDIA -50% | $2.9 TRILLION over a falling chart ----
+# ---- 0: hook = cover (frame 1): NVIDIA -50% +16% over the V (record -> low -> Thu close) ----
 def nv_line(w, h, col=RED):
     key = ("nvline", w, h)
     if key in _c: return _c[key]
@@ -47,13 +47,46 @@ def nv_line(w, h, col=RED):
     d.text((40, 20), "NVDA · DAILY CLOSE", font=font("black", 30), fill=WHITE)
     _c[key] = im; return im
 
+def nv_v(w, h):
+    """NVDA daily close, Oct 6 record -> LATEST: red fall to Dec 15, green bounce to the last close."""
+    key = ("nvv", w, h)
+    if key in _c: return _c[key]
+    b = bars("NVDA", REC_D, LATEST); ys = [x["c"] for x in b]; ds = [x["d"] for x in b]
+    assert ds[0] == REC_D and abs(ys[0] - REC) < 0.01 and abs(ys[-1] - LAT_C) < 0.01
+    il = ds.index(STORY); assert abs(ys[il] - LOWC) < 0.01 and min(ys) == ys[il]
+    im = rrect(w, h, 30, PANEL + (236,)); ImageDraw.Draw(im).rounded_rectangle([0, 0, w - 1, h - 1], 30, outline=(60, 74, 104, 255), width=3)
+    box = (50, 150, w - 110, h - 250); lo, hi = min(ys), max(ys)
+    x0, y0, bw, bh = box; pad = (hi - lo) * 0.12; L, H = lo - pad, hi + pad
+    P = [(x0 + bw * j / (len(ys) - 1), y0 + bh * (1 - (v - L) / (H - L))) for j, v in enumerate(ys)]
+    lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    d.polygon(P[:il + 1] + [(P[il][0], y0 + bh), (P[0][0], y0 + bh)], fill=RED + (46,))
+    d.polygon(P[il:] + [(P[-1][0], y0 + bh), (P[il][0], y0 + bh)], fill=GREEN + (70,))
+    d.line(P[:il + 1], fill=RED + (255,), width=10, joint="curve")
+    d.line(P[il:], fill=GREEN + (255,), width=14, joint="curve")
+    im.alpha_composite(lay); d = ImageDraw.Draw(im)
+    f = font("semi", 26)
+    gl = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(gl).ellipse([P[-1][0] - 40, P[-1][1] - 40, P[-1][0] + 40, P[-1][1] + 40], fill=GREEN + (150,))
+    im.alpha_composite(gl.filter(ImageFilter.GaussianBlur(14))); d = ImageDraw.Draw(im)
+    for (x, y), c_, r in ((P[0], (230, 236, 248), 12), (P[il], RED, 13), (P[-1], GREEN, 17)):
+        d.ellipse([x - r, y - r, x + r, y + r], fill=WHITE, outline=c_, width=6)
+    pl = pill_img(f"OCT 6 · RECORD ${REC:.0f}", (60, 72, 100), WHITE, size=30); im.alpha_composite(pl, (int(P[0][0] + 26), int(P[0][1] - pl.height / 2)))
+    pl = pill_img(f"DEC 15 · ${LOWC:.2f}", RED, WHITE, size=30); im.alpha_composite(pl, (int(P[il][0] - pl.width + 30), int(P[il][1] + 28)))
+    pl = pill_img(f"DEC 17 · ${LAT_C:.2f}", GREEN, INK, size=38); py_ = int(P[-1][1] - 190)
+    d.line([(P[-1][0], P[-1][1] - 20), (P[-1][0], py_ + pl.height)], fill=GREEN, width=5)
+    im.alpha_composite(pl, (int(min(P[-1][0] - pl.width / 2, w - pl.width - 16)), py_))
+    d.text((44, 26), "NVDA · DAILY CLOSE", font=font("black", 30), fill=WHITE)
+    _c[key] = im; return im
+
 def sc0(t):
     im = photo_bg(0, t)
-    nm = big_num("NVIDIA", 130, WHITE); alpha_paste(im, nm, ((VW - nm.width) / 2, 270))
-    pct = big_num("−50%", 330, RED); z = 1 + 0.03 * clamp(t / 3); p2 = scaled(pct, z)
-    paste_with_shadow(im, p2, ((VW - p2.width) / 2, 410 - (p2.height - pct.height) / 2), blur=30, off=(0, 18), op=0.8)
-    tr = big_num("$2.9 TRILLION", 118, HONEY); tr = scaled(tr, min(1, 1000 / tr.width)); alpha_paste(im, tr, ((VW - tr.width) / 2, 770))
-    ch = nv_line(1000, 440); paste_with_shadow(im, ch, ((VW - ch.width) / 2, 950), blur=24, off=(0, 12), op=0.7)
+    nm = big_num("NVIDIA", 130, WHITE); alpha_paste(im, nm, ((VW - nm.width) / 2, 250))
+    z = 1 + 0.03 * clamp(t / 3)
+    dn = big_num(f"{DROP:.0f}%".replace("-", "−"), 230, RED); up = big_num(f"+{BOUNCE:.0f}%", 230, GREEN)
+    gap = 50; k = min(1, 990 / (dn.width + up.width + gap)) * z; dn, up = scaled(dn, k), scaled(up, k); gap *= k
+    x0 = (VW - dn.width - up.width - gap) / 2
+    paste_with_shadow(im, dn, (x0, 430), blur=26, off=(0, 16), op=0.8)
+    paste_with_shadow(im, up, (x0 + dn.width + gap, 430), blur=26, off=(0, 16), op=0.8)
+    ch = nv_v(1020, 640); paste_with_shadow(im, ch, ((VW - ch.width) / 2, 740), blur=24, off=(0, 12), op=0.7)
     return im
 
 # ---- 1: record -> Dec 15, drawn from data ----

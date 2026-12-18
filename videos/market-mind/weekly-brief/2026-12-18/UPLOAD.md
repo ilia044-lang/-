@@ -3,7 +3,7 @@
 | File | What |
 |---|---|
 | `nvidia_weekly_brief_dec18_short.mp4` | 1080x1920, 68.2 s, -14.8 LUFS, 0 hard cuts, 9.7 MB (v3: Thursday Dec 17 close) |
-| `cover_nvidia_weekly_brief_dec18.png` | Cover, which is also frame 1 of the video: NVIDIA / -50% / $2.9 TRILLION over the NVDA chart from Sep 15 to Dec 15 |
+| `cover_nvidia_weekly_brief_dec18.png` | Cover, which is also frame 1 of the video: NVIDIA / red -50% / green +16% over the NVDA daily close from the Oct 6 record to Dec 17. The line is red down to Dec 15 ($119.22), then green up to Dec 17 ($137.77) |
 
 Data in this build: the daily close of **Thu Dec 17** (the Friday swap is done, see below).
 
@@ -66,10 +66,18 @@ Thursday close checked against Yahoo daily bars: NVDA $137.77, up 11.75% from $1
 - **Question line:** "Would you buy this bounce, or stay away? Tell me below." "Half price" was removed. No buy or sell advice.
 - **Kept:**
   - the Dow line, which stays true for Dec 15 (the Dow has since recovered to 48,973.79 on Dec 17);
-  - the hook and cover ($2.9 trillion lost in 70 days, which matches the title);
+  - the hook ($2.9 trillion lost in 70 days, which matches the title);
   - the subscribe ending, 2.2 s.
 - **Not added: a reason for Thursday's jump.** Micron set its results call for Dec 17 after the close, so Thursday's +11.8% came before Micron's numbers were out. I did not verify the Lutnick testimony. "After Micron's results" would be wrong, so the video gives no cause.
 - **Length** is now 68.2 s because of the new bounce beat.
+
+## New cover, done Dec 18
+The old cover showed only the crash. The video now ends on the bounce, so the cover shows both, and it doesn't repeat the title.
+- Big type is two numbers only: red "-50%" (record $239.24 to the Dec 15 close of $119.22, -50.2%) and green "+16%" (Dec 15 close to Thursday's close of $137.77, +15.6%).
+- Chart: NVDA daily closes from Oct 6 to Dec 17, at an even daily spacing (the time axis isn't stretched). The fall is red, the last two days are green, and Dec 17 is marked with a pill. The Nov 23 spike in the middle is the real +31% day.
+- "$2.9 TRILLION" came off the cover, because the title already says it.
+- Checked at 270x480 (phone list size): NVIDIA, -50% and +16% are readable, and so is the green Dec 17 point.
+- Still frame 1 of the video. The subscribe ending loops back to it.
 
 ## Sources
 - Nvidia Form 10-Q, filed Dec 9, 2026: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm
