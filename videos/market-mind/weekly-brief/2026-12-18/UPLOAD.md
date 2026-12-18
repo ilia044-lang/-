@@ -2,16 +2,16 @@
 
 | File | What |
 |---|---|
-| `nvidia_weekly_brief_dec18_short.mp4` | 1080x1920, 58.3 s, -14.9 LUFS, 0 hard cuts, 9.4 MB (v2: index beat filled) |
+| `nvidia_weekly_brief_dec18_short.mp4` | 1080x1920, 68.2 s, -14.8 LUFS, 0 hard cuts, 9.7 MB (v3: Thursday Dec 17 close) |
 | `cover_nvidia_weekly_brief_dec18.png` | Cover, which is also frame 1 of the video: NVIDIA / -50% / $2.9 TRILLION over the NVDA chart from Sep 15 to Dec 15 |
 
-Data in this build: the daily close of **Wed Dec 16** (the bounce line). See "Friday swap" below.
+Data in this build: the daily close of **Thu Dec 17** (the Friday swap is done, see below).
 
 ## Title
 Nvidia Lost $2.9 Trillion in 70 Days. Now What?
 
 ## Description
-Nvidia closed at a record $239.24 on Oct 6, 2026 and at $119.22 on Dec 15, down 50% and about $2.9 trillion in market value. Here's what drove it and why index investors feel it. Prices are daily closes. Not financial advice. #Nvidia #NVDA #StockMarket
+Nvidia closed at a record $239.24 on Oct 6, 2026 and at $119.22 on Dec 15, down 50% and about $2.9 trillion in market value. Then it bounced: up 3.4% on Wednesday and 11.8% on Thursday, to $137.77. Here's what drove the fall, why index investors feel it, and the question now: does the bounce hold? Prices are daily closes. Not financial advice. #Nvidia #NVDA #StockMarket
 
 Sources: Yahoo Finance daily closes (NVDA, ^DJI); Nvidia Form 10-Q and Form 8-K filed Dec 9, 2026 (SEC EDGAR); State Street SPY holdings, as of Dec 15, 2026.
 Voice: AI narration. Script and graphics made with AI assistance (Claude).
@@ -21,7 +21,9 @@ Photos: Nvidia headquarters by Coolcaesar (CC BY-SA 4.0); Utah Data Center by Sw
 Subscribe to Market Mind for a weekly market breakdown.
 
 ## Pinned comment
-Nvidia at half price: buying, waiting, or staying away? 👇
+Nvidia is up almost 16% off the low but still 42% below the record. Buying, waiting, or staying away? 👇
+
+(The old pinned comment said "half price". That stopped being true after Thursday.)
 
 ## Checks (all against daily closes, Yahoo Finance)
 - Record close Oct 6, 2026: $239.24, the highest close in the past year.
@@ -54,14 +56,20 @@ Nvidia at half price: buying, waiting, or staying away? 👇
    - The Dow chart stays for the Dow line, with its own source label.
    - I checked the whole Short frame by frame at 2 fps: no other blank panel.
 
-## Friday swap (Thursday's close; Micron reports Thu Dec 17 after the close)
-1. Refresh the data: `python3 fetch_nv.py`.
-2. Run `LATEST=2026-12-17 python3 nv.py report`.
-3. In `nv_content.py`, rewrite `SWAP_LINE` and `SWAP_HEAD` to match Thursday. Example: "Thursday it rose/fell X percent." The `LATEST` mapping already includes 2026-12-17.
-4. Two lines must still hold, and the asserts stop the build if they don't:
-   - Thursday's close must be under $125.53, or "every cent is gone" is false.
-   - Dec 15 must still be the lowest close.
-5. Then: `python3 build.py && LATEST=2026-12-17 python3 nv.py voice && ... render && audio && cover`, then the 2-pass encode to under 10 MB (b:v 1150k).
+## Friday swap, done Dec 18 (Ilia approved: "כן לעדכן")
+Thursday close checked against Yahoo daily bars: NVDA $137.77, up 11.75% from $123.28. High $138.46, low $130.35, open $130.41. It matches the Alpha Vantage numbers the coordinator sent.
+- **"Every cent of it is gone" is false now**, because $137.77 is above $125.53. It became "By Tuesday, every cent of it was gone." That is still true: the Dec 15 close was $119.22, under $125.53. The Nov 23 chart now ends on Dec 15.
+- **New bounce beat:**
+  - "Then it turned. Wednesday, up three point four percent. Thursday, up almost twelve."
+  - "That's almost sixteen percent off the low in two days. Still forty-two percent below the record." The math: $119.22 to $137.77 is +15.6%, and $137.77 vs $239.24 is -42.4%.
+- **New "now what" beat:** "So, now what? The last big jump, in November, didn't hold. Will this one?" The chart marks the Nov 23 candle. It fell the next day, Nov 24, to $155.38, and was below its starting point by Dec 15.
+- **Question line:** "Would you buy this bounce, or stay away? Tell me below." "Half price" was removed. No buy or sell advice.
+- **Kept:**
+  - the Dow line, which stays true for Dec 15 (the Dow has since recovered to 48,973.79 on Dec 17);
+  - the hook and cover ($2.9 trillion lost in 70 days, which matches the title);
+  - the subscribe ending, 2.2 s.
+- **Not added: a reason for Thursday's jump.** Micron set its results call for Dec 17 after the close, so Thursday's +11.8% came before Micron's numbers were out. I did not verify the Lutnick testimony. "After Micron's results" would be wrong, so the video gives no cause.
+- **Length** is now 68.2 s because of the new bounce beat.
 
 ## Sources
 - Nvidia Form 10-Q, filed Dec 9, 2026: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm

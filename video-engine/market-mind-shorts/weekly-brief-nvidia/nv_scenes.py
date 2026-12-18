@@ -121,20 +121,20 @@ def sc2(t):
 # ---- 3: the Nov 23 +31% candle, now erased ----
 def sc3(t):
     im = photo_bg(3, t); alpha_paste(im, panel(PW, PH), (PX, PY)); a = scene_start(3)
-    b = bars("NVDA", "2026-11-03"); ds = [x["d"] for x in b]; i23 = ds.index("2026-11-23")
+    b = bars("NVDA", "2026-11-03", STORY); ds = [x["d"] for x in b]; i23 = ds.index("2026-11-23")
     alpha_paste(im, small("NVDA · DAILY CANDLES", 26, MUTED, "black"), (PX + 30, PY + 28))
     box = (PX + 40, PY + 140, PW - 190, PH - 250); lo = min(x["l"] for x in b) * 0.96; hi = max(x["h"] for x in b) * 1.02
     X, Y = candles(im, b, box, clamp((t - a + 0.3) / 1.0), lo, hi, {i23: HONEY})
     axis(im, Y, (120, 140, 160, 180), box[0] + box[2] + 22)
-    month_labels(im, ds, X, box[1] + box[3] + 20, (("NOV 3", "2026-11-03"), ("NOV 23", "2026-11-23"), ("DEC 15", "2026-12-15")))
+    month_labels(im, ds, X, box[1] + box[3] + 20, (("NOV 3", "2026-11-03"), ("NOV 23", "2026-11-23")))
     pop_pill(im, f"NOV 23 · +{JUMP:.1f}%", HONEY, INK, (X(i23), Y(b[i23]["h"]) - 70), t, a + 0.5, 34, "c")
     pop_pill(im, "1ST SESSION AFTER HUANG WAS REINSTATED", (30, 38, 58), WHITE, (VW / 2, PY + 74), t, a + 0.9, 26, "c")
-    te = at_word(5, "Every")
+    te = at_word(5, "every")
     if t >= te - 0.05:
         p = eo(prog(t, te, 0.5)); yv = Y(PRE_JUMP); dashed(im, box[0], box[0] + box[2] * p, yv, RED + (255,), w=5, dash=20)
         pop_pill(im, f"BEFORE THE JUMP ${PRE_JUMP:.2f}", RED, WHITE, (box[0] + 10, yv + 14), t, te + 0.2, 28)
         xl, yl = X(len(b) - 1), Y(b[-1]["c"])
-        pop_pill(im, f"{DAYNAME[:3].upper()} · ${LAT_C:.2f}", (60, 72, 100), WHITE, (xl + 30, yl + 40), t, te + 0.45, 28, "r")
+        pop_pill(im, f"TUE DEC 15 · ${LOWC:.2f}", (60, 72, 100), WHITE, (xl + 30, yl + 40), t, te + 0.45, 28, "r")
     return im
 
 # ---- 4: your index fund owns it + the Dow's 2026 gain gone ----
@@ -177,42 +177,56 @@ def sc4(t):
     return im
 
 # ---- 5: the bounce (SWAP: LATEST) ----
-def sc5(t):
+def sc5(t):        # the turn: Wed +3.4%, Thu +11.8%; the Nov 23 jump as the precedent
     im = photo_bg(5, t); alpha_paste(im, panel(PW, PH), (PX, PY)); a = scene_start(5)
-    b = bars("NVDA", "2026-11-24"); ds = [x["d"] for x in b]; n = len(b)
+    b = bars("NVDA", "2026-11-17"); ds = [x["d"] for x in b]; n = len(b); i23 = ds.index("2026-11-23")
     alpha_paste(im, small("NVDA · DAILY CANDLES", 26, MUTED, "black"), (PX + 30, PY + 28))
-    box = (PX + 40, PY + 210, PW - 190, PH - 310); lo = min(x["l"] for x in b) * 0.98; hi = max(x["h"] for x in b) * 1.01
-    X, Y = candles(im, b, box, clamp((t - a + 0.3) / 0.8), lo, hi, {n - 1: GREEN if LAT_CH >= 0 else RED}, wick=4)
-    axis(im, Y, (120, 130, 140, 150), box[0] + box[2] + 22)
-    month_labels(im, ds, X, box[1] + box[3] + 20, (("NOV 24", "2026-11-24"), ("DEC 15", "2026-12-15")))
-    x, y = X(n - 1), Y(b[-1]["h"])
-    pop_pill(im, f"{DAYNAME[:3].upper()} {LAT_CH:+.1f}% · ${LAT_C:.2f}", GREEN if LAT_CH >= 0 else RED, INK if LAT_CH >= 0 else WHITE, (x + 20, y - 70), t, a + 0.4, 32, "r")
+    box = (PX + 40, PY + 270, PW - 190, PH - 360); lo = min(x["l"] for x in b) * 0.97; hi = max(x["h"] for x in b) * 1.02
+    t10 = TL["segs"][10]["t0"]
+    hl = {n - 2: GREEN, n - 1: GREEN}
+    if t >= at_word(10, "November") - 0.05: hl[i23] = HONEY
+    X, Y = candles(im, b, box, clamp((t - a + 0.3) / 0.8), lo, hi, hl, wick=4)
+    axis(im, Y, (120, 140, 160), box[0] + box[2] + 22)
+    month_labels(im, ds, X, box[1] + box[3] + 20, (("NOV 17", "2026-11-17"), ("NOV 23", "2026-11-23"), ("DEC 1", "2026-12-01")))
     yl = Y(LOWC); dashed(im, box[0], box[0] + box[2], yl, (230, 236, 248, 160), w=3)
-    alpha_paste(im, pill_img(f"DEC 15 CLOSE ${LOWC:.2f}", (60, 72, 100), WHITE, size=26), (box[0] + 8, yl + 12))
-    tb = TL["segs"][9]["t0"]
-    if t >= tb - 0.05:
-        for k, (txt, col) in enumerate((("BOUNCE?", HONEY), ("BOTTOM?", WHITE))):
-            tk = at_word(9, "bottom") if k else tb
-            if t >= tk - 0.05:
-                p = back(prog(t, tk, 0.3)); c = big_num(txt, 92, col); s = scaled(c, lerp(0.6, 1, p))
-                paste_with_shadow(im, s, (PX + 60 + k * 470, PY + 70), alpha=min(1, prog(t, tk, 0.2) * 3), blur=10, off=(0, 5))
+    alpha_paste(im, pill_img(f"DEC 15 LOW CLOSE ${LOWC:.2f}", (60, 72, 100), WHITE, size=26), (box[0] + 8, yl + 12))
+    tw = at_word(8, "Wednesday"); tt = at_word(8, "Thursday")
+    pop_pill(im, f"WED +{WED_CH:.1f}%", GREEN, INK, (X(n - 2) - 20, Y(b[-2]["l"]) + 60), t, tw, 28, "r")
+    pop_pill(im, f"THU +{LAT_CH:.1f}% · ${LAT_C:.2f}", GREEN, INK, (PX + PW - 30, PY + 180), t, tt, 32, "r")
+    if t >= tt: ImageDraw.Draw(im).line([(X(n - 1), PY + 230), (X(n - 1), Y(b[-1]["h"]) - 12)], fill=GREEN, width=4)
+    t9 = TL["segs"][9]["t0"]
+    if t >= t9 - 0.05 and t < t10 - 0.05:
+        p = back(prog(t, t9, 0.3)); c = big_num(f"+{BOUNCE:.0f}% IN 2 DAYS", 76, GREEN); s_ = scaled(c, lerp(0.6, 1, p))
+        paste_with_shadow(im, s_, (PX + 50, PY + 74), alpha=min(1, prog(t, t9, 0.2) * 3), blur=10, off=(0, 5))
+        ts2 = at_word(9, "Still")
+        if t >= ts2 - 0.05: pop_pill(im, f"STILL {FROM_REC:.0f}% FROM THE RECORD".replace("-", "−"), RED, WHITE, (PX + 54, PY + 196), t, ts2, 30)
+    if t >= t10 - 0.05:
+        tj = at_word(10, "November")
+        if t >= tj - 0.05:
+            pop_pill(im, f"LAST JUMP: NOV 23 +{JUMP:.1f}%", HONEY, INK, (X(i23) + 34, Y(b[i23]["h"]) + 6), t, tj, 28, "l")
+        th = at_word(10, "didn't hold")
+        if t >= th - 0.05: pop_pill(im, "NEXT DAY: DOWN. BY DEC 15: ALL GONE", (40, 50, 76), WHITE, (PX + 54, PY + 82), t, th, 28)
+        tq = at_word(10, "Will")
+        if t >= tq - 0.05:
+            p = back(prog(t, tq, 0.3)); c = big_num("AND THIS ONE?", 76, HONEY); s_ = scaled(c, lerp(0.6, 1, p))
+            paste_with_shadow(im, s_, (PX + 50, PY + 136), alpha=min(1, prog(t, tq, 0.2) * 3), blur=10, off=(0, 5))
     return im
 
 # ---- 6: the question + Saturday pointer ----
 def sc6(t):
     im = photo_bg(6, t); a = scene_start(6)
     for k, (txt, col) in enumerate((("BUY?", GREEN), ("STAY AWAY?", RED))):
-        tk = a + 0.2 if k == 0 else at_word(10, "stay")
+        tk = a + 0.2 if k == 0 else at_word(11, "stay")
         p = eo(prog(t, tk, 0.35)); c = panel(470, 300, 26)
         nm = big_num(txt, 92 if k else 120, col); nm = scaled(nm, min(1, 430 / nm.width)); alpha_paste(c, nm, ((470 - nm.width) / 2, 110))
-        s = small("NVIDIA AT HALF PRICE", 28, MUTED, "black"); alpha_paste(c, s, ((470 - s.width) / 2, 40))
+        s = small("AFTER THE BOUNCE", 28, MUTED, "black"); alpha_paste(c, s, ((470 - s.width) / 2, 40))
         if t >= tk - 0.05: paste_with_shadow(im, c, (PX + k * 550, PY + 60 + (1 - p) * 60), alpha=p, blur=18, off=(0, 12))
-    tq = at_word(10, "Tell")
+    tq = at_word(11, "Tell")
     if t >= tq: pop_pill(im, "TELL ME BELOW ↓", HONEY, INK, (VW / 2, PY + 430), t, tq, 50, "c")
-    tn = TL["segs"][11]["t0"] - 0.1
+    tn = TL["segs"][12]["t0"] - 0.1
     if t >= tn:
         c = small("NOT FINANCIAL ADVICE · EDUCATIONAL ONLY", 32, WHITE, "black"); alpha_paste(im, c, ((VW - c.width) / 2, PY + 560), min(1, (t - tn) / 0.2))
-    ts = TL["segs"][12]["t0"]
+    ts = TL["segs"][13]["t0"]
     if t >= ts - 0.05: pop_pill(im, "MARKET WEEK · SATURDAY, DEC 19", (40, 50, 76), WHITE, (VW / 2, PY + 640), t, ts, 40, "c")
     return im
 
