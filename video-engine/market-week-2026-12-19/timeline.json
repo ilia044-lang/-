@@ -1,0 +1,664 @@
+{
+ "lines": [
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw/vo/line0.wav",
+   "dur": 9.088,
+   "text": "On Tuesday, the S and P five hundred closed at six thousand, eight hundred ninety-three. On Friday, seven thousand, three hundred and one.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 5.4967741935483865,
+     "cap": "TUESDAY | {6,893}"
+    },
+    {
+     "a": 5.4967741935483865,
+     "b": 9.088,
+     "cap": "FRIDAY | {7,301}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw/vo/line1.wav",
+   "dur": 11.882666666666667,
+   "text": "That's almost six percent in three days. The fastest three-day run since April twenty twenty-five. And it happened while two big central banks raised rates, and a third came within one vote of it.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 5.97180170940171,
+     "cap": "{+5.9%} IN 3 DAYS"
+    },
+    {
+     "a": 5.97180170940171,
+     "b": 11.882666666666667,
+     "cap": "WHILE RATES | WENT {UP}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw/vo/line2.wav",
+   "dur": 11.221333333333334,
+   "text": "So was Tuesday the bottom, or is this a trap? I'll take you through the three stories that moved your money this week. Then next week, day by day, including the one morning that could decide it.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 2.616373056994819,
+     "cap": "{BOTTOM} | OR {TRAP}?"
+    },
+    {
+     "a": 2.616373056994819,
+     "b": 11.221333333333334,
+     "cap": "3 STORIES + | {NEXT WEEK}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw/vo/line3.wav",
+   "dur": 10.090666666666667,
+   "text": "Here's the scoreboard. The S and P five hundred, up three point three percent. The Nasdaq 100, up five point eight, its best week since late November.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 1.6323137254901963,
+     "cap": ""
+    },
+    {
+     "a": 1.6323137254901963,
+     "b": 10.090666666666667,
+     "cap": "S&P {+3.3%} \u00b7 NASDAQ 100 {+5.8%}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw/vo/line4.wav",
+   "dur": 11.264,
+   "text": "The Dow, up one point two. Small caps, up one point six. And the fear gauge, the V I X, fell from twenty-three to seventeen. A twenty-six percent drop in one week.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 3.9423999999999997,
+     "cap": "DOW {+1.2%} \u00b7 SMALL CAPS {+1.6%}"
+    },
+    {
+     "a": 3.9423999999999997,
+     "b": 11.264,
+     "cap": "VIX {23 \u2192 17}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw/vo/line5.wav",
+   "dur": 17.749333333333333,
+   "text": "But the week didn't start that way. Monday and Tuesday, the S and P lost almost two and a half percent, and Tuesday's close was the lowest since April. Wednesday, it bounced. Thursday, it ripped: up three point two percent, its second best day of the year. Friday added another one and a half.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 2.1721212121212123,
+     "cap": ""
+    },
+    {
+     "a": 2.1721212121212123,
+     "b": 9.060848484848485,
+     "cap": "TUESDAY: | LOWEST {SINCE APRIL}"
+    },
+    {
+     "a": 9.060848484848485,
+     "b": 15.515151515151516,
+     "cap": "THU {+3.2%}"
+    },
+    {
+     "a": 15.515151515151516,
+     "b": 17.749333333333333,
+     "cap": "FRI {+1.5%}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw/vo/line6.wav",
+   "dur": 11.434666666666667,
+   "text": "Under the hood, this was a chip rally. The semiconductor E T F jumped ten percent. Tech, almost eight. Only three sectors fell: materials, health care and consumer staples.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 6.766074950690336,
+     "cap": "CHIPS {+10.2%} \u00b7 TECH {+7.8%}"
+    },
+    {
+     "a": 6.766074950690336,
+     "b": 11.434666666666667,
+     "cap": "3 SECTORS {DOWN}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw/vo/line7.wav",
+   "dur": 6.592,
+   "text": "Where the money didn't go: bitcoin fell three percent, to about forty-five and a half thousand. Gold lost two.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 6.592,
+     "cap": "BITCOIN {\u22123%} \u00b7 GOLD {\u22122%}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw/vo/line8.wav",
+   "dur": 10.389333333333333,
+   "text": "Now zoom out. The S and P is still six point six percent below its October record. December is still slightly red. For the year, it's up six point seven.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 0.9125765765765766,
+     "cap": ""
+    },
+    {
+     "a": 0.9125765765765766,
+     "b": 10.389333333333333,
+     "cap": "{\u22126.6%} FROM RECORD | 2026: {+6.7%}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw/vo/line9.wav",
+   "dur": 15.68,
+   "text": "Here's my read. Rallies this fast are often fueled by short covering: traders who bet on a drop, buying back in a hurry. That can mark a bottom. It also shows up in plenty of rallies that fail. One week can't tell you which. Next week can.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 0.9924050632911393,
+     "cap": "MY {READ}"
+    },
+    {
+     "a": 0.9924050632911393,
+     "b": 7.8730801687763705,
+     "cap": "SHORT {COVERING}"
+    },
+    {
+     "a": 7.8730801687763705,
+     "b": 15.68,
+     "cap": "ONE WEEK | {CAN'T TELL}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw/vo/line10.wav",
+   "dur": 3.541333333333333,
+   "text": "Because while stocks rallied, the rest of the world kept tightening.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 3.541333333333333,
+     "cap": "THE WORLD KEPT | {TIGHTENING}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw/vo/line11.wav",
+   "dur": 12.394666666666666,
+   "text": "Thursday, the European Central Bank raised its deposit rate by a quarter point, to two point seven five percent. In its own words, the energy shock that started in March has proved more persistent.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 7.0826666666666656,
+     "cap": "ECB {+0.25} \u2192 {2.75%}"
+    },
+    {
+     "a": 7.0826666666666656,
+     "b": 12.394666666666666,
+     "cap": "ENERGY SHOCK: | MORE {PERSISTENT}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw/vo/line12.wav",
+   "dur": 6.933333333333334,
+   "text": "The same day, the Bank of England held at four percent. But the vote was five to four. Four members wanted a hike.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 6.933333333333334,
+     "cap": "BOE HOLDS | VOTE {5\u20134}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw/vo/line13.wav",
+   "dur": 12.522666666666666,
+   "text": "Then on Friday, the Bank of Japan raised its rate to one and a half percent, by a seven to two vote. And our own Fed, under Kevin Warsh, already hiked on December ninth, to four to four and a quarter.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 6.292797319932998,
+     "cap": "BOJ {1.5%} | VOTE 7\u20132"
+    },
+    {
+     "a": 6.292797319932998,
+     "b": 12.522666666666666,
+     "cap": "FED {4.00\u20134.25%}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw/vo/line14.wav",
+   "dur": 8.746666666666666,
+   "text": "Inflation isn't helping either. Producer prices dipped a tenth of a percent in November, but they're up five point seven percent from a year ago.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 8.746666666666666,
+     "cap": "PRODUCER PRICES | {+5.7%} Y/Y"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw/vo/line15.wav",
+   "dur": 12.949333333333334,
+   "text": "Then came a jobs number that makes a rate cut even harder to argue for. First-time jobless claims: one hundred eighty-one thousand. CNBC says that ties the lowest since nineteen sixty-nine.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 4.890439716312057,
+     "cap": ""
+    },
+    {
+     "a": 4.890439716312057,
+     "b": 12.949333333333334,
+     "cap": "CLAIMS {181K}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw/vo/line16.wav",
+   "dur": 14.4,
+   "text": "So the bond market did what you'd expect. The ten-year Treasury yield closed the week at four point nine eight percent. It touched five percent on December eighth. And oil rose almost five percent this week, to eighty-one dollars.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 7.482969432314411,
+     "cap": "10-YEAR {4.98%}"
+    },
+    {
+     "a": 7.482969432314411,
+     "b": 14.4,
+     "cap": "OIL {$81}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw/vo/line17.wav",
+   "dur": 14.058666666666667,
+   "text": "Here's why that matters for your money. When a Treasury pays almost five percent with no risk, stocks have to work harder to be worth owning. This rally happened with yields going up, not down. That's the part I don't trust yet.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 2.426053097345133,
+     "cap": ""
+    },
+    {
+     "a": 2.426053097345133,
+     "b": 8.708908554572272,
+     "cap": "SAFE {~5%} | VS STOCKS"
+    },
+    {
+     "a": 8.708908554572272,
+     "b": 14.058666666666667,
+     "cap": "RALLY + {YIELDS UP}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw/vo/line18.wav",
+   "dur": 1.8773333333333333,
+   "text": "Now, the stocks behind the move.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 1.8773333333333333,
+     "cap": ""
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw/vo/line19.wav",
+   "dur": 16.896,
+   "text": "Nvidia did the heavy lifting: up almost twelve percent on Thursday, and almost eleven for the week. The trigger was in Washington. Commerce Secretary Howard Lutnick spent more than three hours before the Senate Banking Committee, answering for Nvidia chips smuggled into China.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 6.060521739130435,
+     "cap": "NVDA {+10.7%} WEEK"
+    },
+    {
+     "a": 6.060521739130435,
+     "b": 16.896,
+     "cap": "LUTNICK | {SENATE HEARING}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw/vo/line20.wav",
+   "dur": 16.256,
+   "text": "He said the smuggling is certain, and compared enforcement to whack-a-mole. Investors read the hearing as pressure easing on Nvidia. Yahoo Finance also cited a report that Anthropic is in talks to buy about seventeen billion dollars of Nvidia chips.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 4.916129032258064,
+     "cap": "\"{WHACK-A-MOLE}\""
+    },
+    {
+     "a": 4.916129032258064,
+     "b": 16.256,
+     "cap": "REPORT: {$17B} | CHIP TALKS"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw/vo/line21.wav",
+   "dur": 11.690666666666667,
+   "text": "One more detail from this week. In a letter to Senator Cory Booker, reported by Yahoo Finance, Nvidia's board said it had no other choice but to bring Jensen Huang back as C E O.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 11.690666666666667,
+     "cap": "\"{NO OTHER CHOICE}\""
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw/vo/line22.wav",
+   "dur": 5.290666666666667,
+   "text": "Still, at one forty-one, Nvidia is forty-one percent below its October record.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 5.290666666666667,
+     "cap": "{\u221241%} FROM RECORD"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw/vo_fix/fix23_0.wav",
+   "dur": 16.469333333333335,
+   "text": "Then Micron showed what high expectations do. Revenue: sixty-three point six billion dollars, up from thirteen point six a year ago, and above Wall Street's estimates. Next quarter's forecast: sixty-eight billion. The stock fell six percent on Friday.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 2.976385542168675,
+     "cap": ""
+    },
+    {
+     "a": 2.976385542168675,
+     "b": 14.022082998661315,
+     "cap": "{$63.6B} REVENUE | NEXT: {$68B}"
+    },
+    {
+     "a": 14.022082998661315,
+     "b": 16.469333333333335,
+     "cap": "MICRON {\u22126.2%}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw/vo/line24.wav",
+   "dur": 7.8293333333333335,
+   "text": "That's the lesson of the week. When a stock has already run, good news isn't enough. It has to beat the hope, not just the forecast.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 7.8293333333333335,
+     "cap": "GOOD {ISN'T ENOUGH}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw/vo/line25.wav",
+   "dur": 15.018666666666666,
+   "text": "Oracle went the other way. Its cloud infrastructure revenue rose one hundred forty-six percent, to ten billion dollars. Its backlog of signed contracts: six hundred thirty-eight billion. The stock gained twenty-four percent this week.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 7.67047782546495,
+     "cap": "ORACLE CLOUD {+146%}"
+    },
+    {
+     "a": 7.67047782546495,
+     "b": 15.018666666666666,
+     "cap": "ORACLE {+24%} WEEK"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw/vo/line26.wav",
+   "dur": 11.328,
+   "text": "Anthropic jumped twenty-seven percent ahead of Monday, when it officially joins the Nasdaq 100. And CoreWeave, the stock being kicked out, rallied thirty-six percent anyway.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 6.256744186046511,
+     "cap": "ANTHROPIC {+27%}"
+    },
+    {
+     "a": 6.256744186046511,
+     "b": 11.328,
+     "cap": "COREWEAVE {+36%} | ON ITS WAY OUT"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw/vo/line27.wav",
+   "dur": 18.730666666666668,
+   "text": "The losers came from the real economy. Lennar, the home builder, fell almost sixteen percent after its results and guidance disappointed. The same week, the government said housing starts fell seven percent in November. Nike fell six and a half percent on Friday, after revenue dropped eleven percent.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 2.388474272930649,
+     "cap": ""
+    },
+    {
+     "a": 2.388474272930649,
+     "b": 8.548223713646534,
+     "cap": "LENNAR {\u221216%}"
+    },
+    {
+     "a": 8.548223713646534,
+     "b": 13.6394451901566,
+     "cap": "HOUSING STARTS {\u22127%}"
+    },
+    {
+     "a": 13.6394451901566,
+     "b": 18.730666666666668,
+     "cap": "NIKE {\u22126.5%}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw/vo/line28.wav",
+   "dur": 9.301333333333334,
+   "text": "Put it together and you get a split market. Chips and A I are bouncing. Housing and the shopper are struggling. And next week's data is all about the shopper.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 9.301333333333334,
+     "cap": "CHIPS {UP} \u00b7 | HOUSING {DOWN}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw/vo/line29.wav",
+   "dur": 5.333333333333333,
+   "text": "Next week is short: three and a half trading days. But one morning carries most of the risk.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 5.333333333333333,
+     "cap": "{3\u00bd} TRADING DAYS"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw/vo/line30.wav",
+   "dur": 12.544,
+   "text": "Monday: the Nasdaq 100 changes take effect. Anthropic, GM, Hilton, Kimberly-Clark and Medline are in. CoreWeave, Alnylam, DexCom, Microchip and Old Dominion are out.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 7.725268292682927,
+     "cap": "MON | NASDAQ 100 {SHAKE-UP}"
+    },
+    {
+     "a": 7.725268292682927,
+     "b": 12.544,
+     "cap": ""
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw/vo/line31.wav",
+   "dur": 12.48,
+   "text": "Tuesday: consumer confidence at ten a.m. Eastern. Paychex reports before the open, and KB Home after the close. After Lennar's miss, KB Home is the next test for housing.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 8.196923076923078,
+     "cap": "TUE | CONFIDENCE \u00b7 {KB HOME}"
+    },
+    {
+     "a": 8.196923076923078,
+     "b": 12.48,
+     "cap": ""
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw/vo/line32.wav",
+   "dur": 17.152,
+   "text": "Wednesday is the big one. At eight thirty Eastern, three reports land together. Third-quarter G D P. November income and spending, which includes P C E, the inflation gauge the Fed watches most. And durable goods orders. Then new home sales at ten.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 5.553311475409837,
+     "cap": "WED {8:30 ET}"
+    },
+    {
+     "a": 5.553311475409837,
+     "b": 15.254032786885247,
+     "cap": "GDP \u00b7 {PCE} \u00b7 DURABLES"
+    },
+    {
+     "a": 15.254032786885247,
+     "b": 17.152,
+     "cap": ""
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw/vo/line33.wav",
+   "dur": 11.157333333333334,
+   "text": "Watch core P C E. Oxford Economics expects two tenths of a percent for the month. A hotter number backs the two hikes the Fed already penciled in for twenty twenty-seven.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 5.347597633136095,
+     "cap": "CORE PCE | {+0.2%}?"
+    },
+    {
+     "a": 5.347597633136095,
+     "b": 11.157333333333334,
+     "cap": "HOT = MORE {HIKES}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw/vo/line34.wav",
+   "dur": 7.381333333333333,
+   "text": "Thursday, Christmas Eve, stocks close early, at one p.m. Eastern. Friday, Christmas Day, markets are closed.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 7.381333333333333,
+     "cap": "THU {1 PM} \u00b7 FRI {CLOSED}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw/vo/line35.wav",
+   "dur": 14.186666666666667,
+   "text": "Thursday also opens the Santa Claus window: the last five trading days of the year, plus the first two of January. By our count, the S and P rose in that window in seventy-six percent of years since nineteen fifty.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 7.738181818181818,
+     "cap": "SANTA {WINDOW}"
+    },
+    {
+     "a": 7.738181818181818,
+     "b": 14.186666666666667,
+     "cap": "{76%} OF YEARS UP"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw/vo/line36.wav",
+   "dur": 6.1226666666666665,
+   "text": "No Fed speeches are on the Fed's calendar next week. So Wednesday's data has the stage to itself.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 6.1226666666666665,
+     "cap": "NO FED {SPEAKERS}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw/vo/line37.wav",
+   "dur": 20.138666666666666,
+   "text": "My plan: I'm not chasing a six percent bounce into thin holiday trading. I'm watching two things on Wednesday. Core P C E, and the ten-year yield. If P C E runs hot and the ten-year breaks above five, this bounce has a problem. If inflation cools and yields slip, the Santa window has room to run.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 4.9152,
+     "cap": "NOT {CHASING}"
+    },
+    {
+     "a": 4.9152,
+     "b": 9.898666666666667,
+     "cap": "PCE + {10-YEAR}"
+    },
+    {
+     "a": 9.898666666666667,
+     "b": 20.138666666666666,
+     "cap": "HOT + 5% = {PROBLEM}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw/vo/line38.wav",
+   "dur": 5.696,
+   "text": "So, bottom or trap? Tell me in one word in the comments. This is not financial advice.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 3.7526588235294116,
+     "cap": "{BOTTOM} OR {TRAP}?"
+    },
+    {
+     "a": 3.7526588235294116,
+     "b": 5.696,
+     "cap": "NOT FINANCIAL ADVICE"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw/vo/line39.wav",
+   "dur": 3.584,
+   "text": "Subscribe to Market Mind for a weekly market breakdown.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 3.584,
+     "cap": ""
+    }
+   ]
+  }
+ ]
+}
