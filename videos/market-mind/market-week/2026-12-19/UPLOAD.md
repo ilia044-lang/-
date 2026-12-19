@@ -4,7 +4,8 @@
 
 | File | What |
 |---|---|
-| `market_week_dec19_2026_v2.mp4` | **Upload this one.** The Nvidia version + visual pass (Dec 19): logos and ticker badges by every number, people cards, news cards. Same script, voice and timing. 1920x1080, 8:53 (533 s), 60 MB, -14.9 LUFS, 0 hard cuts, cover A (Huang +18% TRAP?) in the first 1.8 s, last 20 s clean. Images and licences: `IMAGES.md` |
+| `market_week_dec19_2026_v3.mp4` | **Upload this one.** Same as v2, only the first 1.8 s changed: cover D (Howard Lutnick, Nvidia +12%, "WHACK-A-MOLE"). 1920x1080, 8:53 (533 s), 61 MB, -14.9 LUFS, 0 hard cuts, frame 1 = `covers/thumbnail_D.png` (mean pixel diff 1.8). Suggested title: "Stocks Ripped Nearly 6% in 3 Days. Bottom or Trap?" See `covers/COVERS.md` |
+| `market_week_dec19_2026_v2.mp4` | Previous version, cover A (Huang). The Nvidia version + visual pass (Dec 19): logos and ticker badges by every number, people cards, news cards. Same script, voice and timing. 1920x1080, 8:53 (533 s), 60 MB, -14.9 LUFS, 0 hard cuts, cover A (Huang +18% TRAP?) in the first 1.8 s, last 20 s clean. Images and licences: `IMAGES.md` |
 | `market_week_dec19_2026_nvidia.mp4` | Nvidia version without the visual pass (backup). 1920x1080, 30 fps. 8:53 (533 s), 60 MB, -14.9 LUFS integrated, 0 hard cuts (ffmpeg scene check), last 20 s = clean end screen. Frame 1 = thumbnail (mean pixel diff 1.5) |
 | `market_week_dec19_2026.mp4` | First version, 8:28, without the full Nvidia story. Replaced by the file above |
 | `thumbnail_market_week_dec19.png` | Thumbnail, 1280x720: big green "+5.9%" and "BOTTOM?" next to the real S&P 500 closes from Dec 1 to Dec 18 (red down to Tue Dec 15, green up to Fri). It is also the first 1.8 s of the video |
@@ -59,7 +60,7 @@ Santa Claus window: our calculation from S&P 500 daily closes, 1950 to 2025.
 
 Voice: AI narration. Script and graphics made with AI assistance (Claude).
 Music: soundza.com (AI-generated track).
-Photos: NYSE by Jeffrey Zeldman (CC BY 2.0); Wall Street by Ajay Suresh (CC BY 4.0); Nasdaq Tower by Nielsoncaetanosalmeron (CC BY 4.0); Bank of England by acediscovery (CC BY 4.0); Bank of Japan by Wiiii (CC BY-SA 3.0); US Capitol by Martin Falbisoner (CC BY-SA 3.0); Nvidia HQ by Coolcaesar (CC BY-SA 4.0); Jensen Huang by Anderseidesvik (CC BY-SA 4.0); Micron by Malaysia Skyline (CC BY 4.0); Oracle HQ by Håkan Dahlström (CC BY 2.0); Rockefeller Center tree by Praneeth Thalla (CC BY-SA 4.0); supermarket by NYC Guru (CC BY-SA 4.0); Federal Reserve building, Kevin Warsh portrait (Federal Reserve) and Howard Lutnick portrait (Daniel Torok, The White House): public domain.
+Photos: NYSE by Jeffrey Zeldman (CC BY 2.0); Wall Street by Ajay Suresh (CC BY 4.0); Nasdaq Tower by Nielsoncaetanosalmeron (CC BY 4.0); Bank of England by acediscovery (CC BY 4.0); Bank of Japan by Wiiii (CC BY-SA 3.0); US Capitol by Martin Falbisoner (CC BY-SA 3.0); Nvidia HQ by Coolcaesar (CC BY-SA 4.0); Jensen Huang by Anderseidesvik (CC BY-SA 4.0); Micron by Malaysia Skyline (CC BY 4.0); Oracle HQ by Håkan Dahlström (CC BY 2.0); Rockefeller Center tree by Praneeth Thalla (CC BY-SA 4.0); supermarket by NYC Guru (CC BY-SA 4.0); Federal Reserve building, Kevin Warsh portrait (Federal Reserve) and Howard Lutnick portrait (Daniel Torok, The White House): public domain. Cover D uses the same Lutnick portrait over the US Capitol photo.
 
 #StockMarket #WeekAhead #Nvidia
 

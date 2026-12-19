@@ -1,0 +1,11 @@
+import sys; sys.argv = ["x"]
+exec(open("thumbs3.py").read().split("# ---- A:")[0])
+b = R.photo_bg("capitol", 0, 0, 1, dark=0.5, blur=6, tint=(8, 12, 28), left=False).convert("RGBA")
+b.alpha_composite(R.hgrad(0, 1150, 0.9, 0.0))
+lu = R.cutout("lutnick", 1650, fade=0); R.rim_paste(b, lu, (2080 - lu.width, 30), col=(255, 214, 70), a=0.9)
+arrow(b, 60, 70, 200, 330, GREEN)
+lg = R.logo("NVDA", 190); paste_with_shadow(b, lg, (290, 140))
+outline_text(b, "+12%", 510, 50, 300, (120, 255, 150))
+outline_text(b, "WHACK-", 60, 480, 215, (255, 214, 70))
+outline_text(b, "A-MOLE", 60, 700, 215, (255, 214, 70))
+save(b, "D"); print("ok")
