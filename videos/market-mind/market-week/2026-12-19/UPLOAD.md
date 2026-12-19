@@ -2,7 +2,8 @@
 
 | File | What |
 |---|---|
-| `market_week_dec19_2026_nvidia.mp4` | **Nvidia version (Ilia's Dec 18 request), use this one.** 1920x1080, 30 fps. 8:53 (533 s), 60 MB, -14.9 LUFS integrated, 0 hard cuts (ffmpeg scene check), last 20 s = clean end screen. Frame 1 = thumbnail (mean pixel diff 1.5) |
+| `market_week_dec19_2026_v2.mp4` | **Upload this one.** The Nvidia version + visual pass (Dec 19): logos and ticker badges by every number, people cards, news cards. Same script, voice and timing. 1920x1080, 8:53 (533 s), 60 MB, -14.9 LUFS, 0 hard cuts, thumbnail in the first 1.8 s, last 20 s clean. Images and licences: `IMAGES.md` |
+| `market_week_dec19_2026_nvidia.mp4` | Nvidia version without the visual pass (backup). 1920x1080, 30 fps. 8:53 (533 s), 60 MB, -14.9 LUFS integrated, 0 hard cuts (ffmpeg scene check), last 20 s = clean end screen. Frame 1 = thumbnail (mean pixel diff 1.5) |
 | `market_week_dec19_2026.mp4` | First version, 8:28, without the full Nvidia story. Replaced by the file above |
 | `thumbnail_market_week_dec19.png` | Thumbnail, 1280x720: big green "+5.9%" and "BOTTOM?" next to the real S&P 500 closes from Dec 1 to Dec 18 (red down to Tue Dec 15, green up to Fri). It is also the first 1.8 s of the video |
 | `cover_1080.png` | Same thumbnail at 1920x1080 |

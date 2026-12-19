@@ -160,6 +160,7 @@ def overlays(base, g, i, src=None, src_t=None, cred=None, caps=True, cap_y=800, 
 # ---------------- scenes ----------------
 EXTRA_CUES = []
 exec(open(os.path.join(HERE, "mw_body.py")).read())
+if os.environ.get("MW_V1") != "1": exec(open(os.path.join(HERE, "mw_extra.py")).read())
 SCENES = BODY
 assert len(SCENES) == len(TL["lines"]), (len(SCENES), len(TL["lines"]))
 
