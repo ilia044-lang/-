@@ -418,16 +418,34 @@ def sc18(g):
     overlays(base, g, i, src="YAHOO FINANCE · FRI → FRI CLOSE", cap_y=CAPY)
     return base
 NVW = ser("NVDA", "2026-11-30", "2026-12-18")
+NVO = ser("NVDA", "2026-10-01", "2026-12-18")
 def sc19(g):
-    i = 19; t2 = cap(i, 1)[0]
+    i = 19; t2 = cap(i, 4)[0]
     if g < t2 - 0.05:
-        base = navy(g)
-        ch = LChart("nvw", NVW, box=(150, 230, 1800, 730), yticks=[120, 130, 140], yfmt=lambda v: f"${v:.0f}", xlab=[("NOV 30", "2026-11-30"), ("DEC 7", "2026-12-07"), ("DEC 14", "2026-12-14"), ("DEC 18", "2026-12-18")])
-        lay, P = ch.render(g, S0(i) + 0.1, 1.4, col=GREEN, fill_from=110)
-        dot_label(lay, ch.pt("2026-12-17"), "THU +11.8%", GREEN, dx=-200, dy=-80, size=34, g=g, t0=at_word(i, "twelve percent"))
-        dot_label(lay, ch.pt("2026-12-18"), "$141.22 · WEEK +10.7%", GREEN, dx=-260, dy=60, g=g, t0=at_word(i, "eleven for the week"))
+        base = navy(g); tb = cap(i, 2)[0]
+        ch = LChart("nvo", NVO, box=(150, 230, 1800, 730), yr=(255, 105), yticks=[120, 160, 200, 240], yfmt=lambda v: f"${v:.0f}",
+                    xlab=[("OCT 6", "2026-10-06"), ("NOV 2", "2026-11-02"), ("DEC 1", "2026-12-01"), ("DEC 15", "2026-12-15")])
+        lay = ch.static().copy(); k15 = ch.j("2026-12-15"); n = ch.n
+        pa = eio(prog(g, S0(i) + 0.2, max(1.0, at_word(i, "one nineteen") - S0(i) - 0.2)))
+        PA = ch.pts(n)[:max(2, int(1 + k15 * pa + 0.999))]
+        draw_line(lay, PA, RED, w=7)
+        pb = eio(prog(g, at_word(i, "Wednesday") - 0.1, at_word(i, "to one forty-one") - at_word(i, "Wednesday") + 0.3))
+        if pb > 0:
+            PB = ch.pts(n)[k15:]; m = max(2, int(1 + (len(PB) - 1) * pb + 0.999)); draw_line(lay, PB[:m], GREEN, w=8)
+        dot_label(lay, ch.pt("2026-10-06"), "RECORD $239.24 · OCT 6", HONEY, dx=210, dy=-40, g=g, t0=at_word(i, "record") - 0.1)
+        dot_label(lay, ch.pt("2026-12-15"), "DEC 15 · $119.22", RED, dx=-230, dy=50, g=g, t0=at_word(i, "one nineteen"))
+        if g >= at_word(i, "Wednesday") - 0.2:
+            box = ledger(520, 250, GREEN); d = ImageDraw.Draw(box)
+            for r, (w_, tx, wd) in enumerate([("WED", "+3.4%", "Wednesday"), ("THU", "+11.8%", "Thursday"), ("FRI", "+2.5%  $141.22", "Friday")]):
+                if g >= at_word(i, wd) - 0.05:
+                    d.text((30, 30 + r * 68), w_, font=font("black", 40), fill=IVORY); d.text((130, 30 + r * 68), tx, font=font("black", 40), fill=GREEN)
+            alpha_paste(lay, box, (1270, 250))
         base = compose(base, lay); label(base, "NVIDIA · DAILY CLOSE", 140, 185, 30, MUTED, "black")
-        overlays(base, g, i, src="YAHOO FINANCE · NVDA", cap_y=CAPY)
+        if cap(i, 1)[0] - 0.1 <= g < tb - 0.1:
+            slam(base, stamp_img("−50%", "$2.9 TRILLION · 70 DAYS", RED, size=150), 560, 590, g, cap(i, 1)[0] - 0.05, rot=-4)
+        if g >= cap(i, 3)[0] - 0.1:
+            slam(base, stamp_img("+18%", "OFF THE LOW · 3 DAYS", GREEN, size=150), 560, 590, g, cap(i, 3)[0] - 0.05, rot=-4)
+        overlays(base, g, i, src="YAHOO FINANCE · NVDA DAILY CLOSES · NVIDIA 10-Q (SHARE COUNT)", cap_y=CAPY)
         return base
     base = fade_bg("capitol", g, i, dark=0.6, blur=4, fy=0.4)
     lu = cutout("lutnick", 960, fade=260); s = lerp(1.0, 1.04, eio(clamp((g - t2) / 6)))
@@ -466,6 +484,7 @@ def sc22(g):
     if p > 0: d.line([(xe + 30, yr), (xe + 30, yr + (ye - yr) * p)], fill=RED + (255,), width=6)
     if p >= 1: dot_label(lay, (xe, ye), "$141.22 · −41%", RED, dx=-170, dy=40, size=34)
     base = compose(base, lay); label(base, "NVIDIA · DAILY CLOSE", 140, 185, 30, MUTED, "black")
+    pill(base, "WON BACK 18% OF THE DROP", 230, 600, at_word(i, "won back") - 0.05, g, bg=HONEY, fg=INK, size=36)
     overlays(base, g, i, src="YAHOO FINANCE · NVDA", cap_y=CAPY)
     return base
 def sc23(g):

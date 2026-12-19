@@ -319,18 +319,33 @@
    ]
   },
   {
-   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw/vo/line19.wav",
-   "dur": 16.896,
-   "text": "Nvidia did the heavy lifting: up almost twelve percent on Thursday, and almost eleven for the week. The trigger was in Washington. Commerce Secretary Howard Lutnick spent more than three hours before the Senate Banking Committee, answering for Nvidia chips smuggled into China.",
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw/vo_fix/fix19_0.wav",
+   "dur": 37.199333333333335,
+   "text": "Start with Nvidia. On October sixth, it closed at a record: two hundred thirty-nine dollars. By Tuesday, December fifteenth, it was at one nineteen. That's half its value, about two point nine trillion dollars, gone in seventy days. Then it turned. Wednesday, up three point four percent. Thursday, up almost twelve. Friday, another two and a half, to one forty-one. Eighteen percent off the low in three days. The trigger was in Washington. Commerce Secretary Howard Lutnick spent more than three hours before the Senate Banking Committee, answering for Nvidia chips smuggled into China.",
    "caps": [
     {
      "a": 0.0,
-     "b": 6.060521739130435,
-     "cap": "NVDA {+10.7%} WEEK"
+     "b": 9.427228310502285,
+     "cap": "NVIDIA | {$239 \u2192 $119}"
     },
     {
-     "a": 6.060521739130435,
-     "b": 16.896,
+     "a": 9.427228310502285,
+     "b": 14.7141198630137,
+     "cap": "{\u221250%} IN 70 DAYS"
+    },
+    {
+     "a": 14.7141198630137,
+     "b": 23.18588584474886,
+     "cap": "THU {+11.8%} \u00b7 FRI {$141}"
+    },
+    {
+     "a": 23.18588584474886,
+     "b": 25.924877853881277,
+     "cap": "{+18%} IN 3 DAYS"
+    },
+    {
+     "a": 25.924877853881277,
+     "b": 37.199333333333335,
      "cap": "LUTNICK | {SENATE HEARING}"
     }
    ]
@@ -365,13 +380,18 @@
    ]
   },
   {
-   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw/vo/line22.wav",
-   "dur": 5.290666666666667,
-   "text": "Still, at one forty-one, Nvidia is forty-one percent below its October record.",
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw/vo_fix/fix22_0.wav",
+   "dur": 9.216,
+   "text": "Even after that bounce, Nvidia has won back less than a fifth of what it lost. At one forty-one, it's still forty-one percent below its record.",
    "caps": [
     {
      "a": 0.0,
-     "b": 5.290666666666667,
+     "b": 5.062309859154929,
+     "cap": "WON BACK {<1/5}"
+    },
+    {
+     "a": 5.062309859154929,
+     "b": 9.216,
      "cap": "{\u221241%} FROM RECORD"
     }
    ]
