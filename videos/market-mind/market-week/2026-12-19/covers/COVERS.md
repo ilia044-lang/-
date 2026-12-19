@@ -1,5 +1,7 @@
 # Market Week Dec 19: cover options
 
+## Chosen: E1 "BOTTOM OR TRAP?" (first 1.8 s of v4), title "2 Central Banks Hiked. Stocks Rallied Anyway. Why?"
+
 ## E1-E5: designed covers (Dec 19, Ilia said D's text looked AI-made). Ilia picks one, then v4 gets it as the first 1.8 s.
 One look for all five: dark navy, Capitol photo dimmed and desaturated, soft light behind Lutnick's head (no coloured rim), light grain, a small "MARKET WEEK · DEC 19" masthead. No outlines, no drop shadows, no glow. Type: Anton or Playfair Display for the big line, Barlow Condensed for the small line (all three are SIL Open Font License, Google Fonts). Nothing over his face. All checked at 168x94 (`contact_sheet_E.jpg` shows each with its phone-size test).
 - **E1 "BOTTOM OR TRAP?"**: the video's own question (line 2 and the close).
@@ -10,7 +12,7 @@ One look for all five: dark navy, Capitol photo dimmed and desaturated, soft lig
 Left out on purpose: "THE FED LOST" (nothing in the video supports it) and "+12%" (the exact figure is +11.8%).
 Title note: if the title is "Stocks Ripped Nearly 6% in 3 Days. Bottom or Trap?", E1 repeats it. Pair E1 with "2 Central Banks Hiked. Stocks Rallied Anyway. Why?" instead.
 
-## D, the cover now in use (Dec 19, replaces A): `thumbnail_D.png`
+## D (Dec 19, replaced by E1): `thumbnail_D.png`
 Ilia's call: Huang was already on last week's cover, so this one uses Howard Lutnick, the Commerce Secretary whose Senate hearing on Thursday came right before chip stocks jumped.
 - Lutnick big on the right (cut out, yellow rim, Capitol behind him). Nvidia logo, green arrow, "+12%" and "WHACK-A-MOLE". That's 3 words. No text over his face. Readable at 168x94.
 - +12%: Nvidia closed at $123.28 on Wed Dec 16 and $137.77 on Thu Dec 17 (+11.75%, Yahoo Finance and Alpha Vantage).

@@ -4,7 +4,8 @@
 
 | File | What |
 |---|---|
-| `market_week_dec19_2026_v3.mp4` | **Upload this one.** Same as v2, only the first 1.8 s changed: cover D (Howard Lutnick, Nvidia +12%, "WHACK-A-MOLE"). 1920x1080, 8:53 (533 s), 61 MB, -14.9 LUFS, 0 hard cuts, frame 1 = `covers/thumbnail_D.png` (mean pixel diff 1.8). Suggested title: "Stocks Ripped Nearly 6% in 3 Days. Bottom or Trap?" See `covers/COVERS.md` |
+| `market_week_dec19_2026_v4.mp4` | **Upload this one.** Same as v3, only the first 1.8 s changed: cover E1 "BOTTOM OR TRAP?" (Lutnick, designed type), Ilia's pick on Dec 19. 1920x1080, 8:53 (533 s), 62 MB, -14.9 LUFS, 0 hard cuts, frame 1 = `covers/thumbnail_E1.png` (mean pixel diff 2.3). **Title: "2 Central Banks Hiked. Stocks Rallied Anyway. Why?"** (the cover already says "Bottom or Trap?", so the title doesn't repeat it) |
+| `market_week_dec19_2026_v3.mp4` | Previous version, cover D (WHACK-A-MOLE). Same as v2, only the first 1.8 s changed: cover D (Howard Lutnick, Nvidia +12%, "WHACK-A-MOLE"). 1920x1080, 8:53 (533 s), 61 MB, -14.9 LUFS, 0 hard cuts, frame 1 = `covers/thumbnail_D.png` (mean pixel diff 1.8). See `covers/COVERS.md` |
 | `market_week_dec19_2026_v2.mp4` | Previous version, cover A (Huang). The Nvidia version + visual pass (Dec 19): logos and ticker badges by every number, people cards, news cards. Same script, voice and timing. 1920x1080, 8:53 (533 s), 60 MB, -14.9 LUFS, 0 hard cuts, cover A (Huang +18% TRAP?) in the first 1.8 s, last 20 s clean. Images and licences: `IMAGES.md` |
 | `market_week_dec19_2026_nvidia.mp4` | Nvidia version without the visual pass (backup). 1920x1080, 30 fps. 8:53 (533 s), 60 MB, -14.9 LUFS integrated, 0 hard cuts (ffmpeg scene check), last 20 s = clean end screen. Frame 1 = thumbnail (mean pixel diff 1.5) |
 | `market_week_dec19_2026.mp4` | First version, 8:28, without the full Nvidia story. Replaced by the file above |
