@@ -335,7 +335,9 @@ def s04(sc):
 
 # ---------------------------------------------------------------- part 2 helpers
 PLACES.update({"LANGLEY AFB": (37.0832, -76.3605), "NEW CASTLE, DEL.": (39.6780, -75.6060)})
-NEWSCRED = {"news_0728_p20": "Evening Star, Washington, 28 July 1952 · Library of Congress, Chronicling America · Public domain"}
+NEWSCRED = {"news_0728_p20": "Evening Star, Washington, 28 July 1952 · Library of Congress, Chronicling America · Public domain",
+            "news_0730_p1": "Evening Star, Washington, 30 July 1952 · Library of Congress, Chronicling America · Public domain",
+            "news_0729_p1": "Evening Star, Washington, 29 July 1952 · Library of Congress, Chronicling America · Public domain"}
 def news(sc, t0, t1, name, idx, t_hl=0.45, push=True):
     """T2 on a real 1952 newspaper page: camera on the exact lines, amber highlighter on the words the narrator says."""
     d = json.load(open(ROOT / f"build/news/{name}.json")); W, H = d["size"]
@@ -372,7 +374,7 @@ def sky(sc, t0, t1, lights=((1180, 330, 18, "#fff3d6"),), grow=1.15, orange=Fals
 
 def clock(sc, t0, t1, name, ms, text, push=(1.0, 1.04)):
     """Archive film with a big Courier time stamp (instead of a card on black)."""
-    return film(sc, t0, t1, name, ms, push=push, extra=f'<div class="tx" style="left:120px;top:120px;width:900px;font-family:\'Courier Prime\',monospace;font-weight:700;font-size:120px;color:{AMBER};text-shadow:0 4px 30px #000">{esc(text)}</div>')
+    return film(sc, t0, t1, name, ms, push=push, extra=f'<div class="tx" style="left:120px;top:120px;width:1700px;white-space:nowrap;font-family:\'Courier Prime\',monospace;font-weight:700;font-size:120px;color:{AMBER};text-shadow:0 4px 30px #000">{esc(text)}</div>')
 
 def dc_arc(n=12, r=0.07):
     return [{"lat": 38.895 + r * math.sin(2 * math.pi * k / n) * 0.8, "lon": -77.02 + r * math.cos(2 * math.pi * k / n), "t": 0.15 + 0.08 * k} for k in range(n)]
@@ -497,8 +499,189 @@ def s09(sc):
     still(sc, l(3), a, "ruppelt_g.jpg", 0.5, 0.32, zoom=1.4, push=(1.06, 1.0), cred="Capt. Edward J. Ruppelt · Public domain")
     news(sc, a, sc.dur, "news_0728_p20", 4, t_hl=0.35)
 
+# ---------------------------------------------------------------- part 3 scenes
+BITES = ROOT / "assets/audio/bites"
+REC = "U.S. AIR FORCE RECORDING"
+def bite(sc, t0, t1, i, l1, l2, under):
+    """A real 1952 voice: the picture underneath (list of callables), amber waveform strip bottom third, lower-third. No SFX here."""
+    _, wid = wave(sc, t0, t1, VO / f"{sc.id}_{i:02d}.wav", y=735, h=90, x=1080, w=740)
+    wave_sync(sc, wid, sc.l(i), sc.e(i) - sc.l(i), x=1080, w=740)
+    lower(sc, t0 + 0.2, t1, l1, l2)
+
+def quote_film(sc, t0, t1, name, ms, text, attrib, size=54, top=380):
+    """Archive film, darkened, with a quote typed on in Courier and its attribution."""
+    qid = sc.uid("q")
+    ex = (f'<div style="position:absolute;inset:0;background:rgba(5,5,6,.6)"></div>'
+          f'<div id="{qid}" class="tx" style="left:200px;top:{top}px;width:1520px;font-family:\'Courier Prime\',monospace;font-weight:700;font-size:{size}px;line-height:1.25;color:{CREAM};white-space:pre-wrap"></div>'
+          f'<div class="tx mono" style="left:200px;top:{top + 330}px;width:1520px;font-size:26px;color:{AMBER}">{esc(attrib)}</div>')
+    sid = film(sc, t0, t1, name, ms, push=(1.0, 1.03), extra=ex)
+    sc.js.append(f'(function(){{var el=document.getElementById("{qid}"),s={json.dumps(text)},o={{n:0}};tl.fromTo(o,{{n:0}},{{n:s.length,duration:{min(t1 - t0 - 0.6, len(text) / 22):.2f},ease:"none",onUpdate:function(){{el.textContent=s.slice(0,Math.round(o.n));}}}},{r(t0 + 0.15)});}})();')
+    return sid
+
+def inversion(sc, t0, t1):
+    """Diagram: warm air over cool air bends the radar beam back to the ground (labelled DIAGRAM)."""
+    did = sc.uid("g")
+    svg = (f'<svg style="position:absolute;left:0;top:0" width="1920" height="1080">'
+           f'<rect x="0" y="250" width="1920" height="260" fill="rgba(230,169,78,.16)"/>'
+           f'<rect x="0" y="510" width="1920" height="380" fill="rgba(143,179,217,.12)"/>'
+           f'<line x1="0" y1="890" x2="1920" y2="890" stroke="rgba(243,239,230,.5)" stroke-width="3"/>'
+           f'<path id="{did}-b" d="M 300 860 C 700 600, 1050 470, 1300 560 S 1620 820, 1700 890" fill="none" stroke="#39FF7A" stroke-width="6" stroke-linecap="round" stroke-dasharray="1700" stroke-dashoffset="1700"/>'
+           f'<path d="M 270 890 L 300 846 L 330 890 Z" fill="{CREAM}"/>'
+           f'<circle id="{did}-p" cx="1700" cy="884" r="16" fill="#eaffef" opacity="0"/></svg>')
+    lab = (f'<div class="tx mono" style="left:120px;top:290px;width:800px;font-size:34px;color:{AMBER}">WARM AIR</div>'
+           f'<div class="tx mono" style="left:120px;top:560px;width:800px;font-size:34px;color:{STEEL}">COOL AIR</div>'
+           f'<div class="tx mono" style="left:200px;top:910px;width:600px;font-size:22px;color:rgba(243,239,230,.7)">RADAR</div>'
+           f'<div class="tx mono" style="left:1520px;top:910px;width:400px;font-size:22px;color:rgba(243,239,230,.7)">GROUND</div>'
+           f'<div class="recon2">DIAGRAM</div>')
+    sid = sc.clip(t0, t1, f'<div style="position:absolute;inset:0;background:#0b0c0f"></div>{svg}{lab}')
+    sc.js.append(f'tl.to("#{did}-b",{{strokeDashoffset:0,duration:{r(min(2.6, t1 - t0 - 0.8))},ease:"power1.inOut"}},{r(t0 + 0.3)});')
+    sc.js.append(f'tl.to("#{did}-p",{{opacity:1,duration:0.3}},{r(t0 + min(2.9, t1 - t0 - 0.5))});')
+    return sid
+
+def calendar(sc, t0, t1):
+    """July 1952 (Tue 1 July). Every night shaded: Ruppelt, an inversion almost every summer night. Green blips on the nights he lists radar targets."""
+    blips = {19, 23, 26, 27, 29}
+    cells = ""
+    for d in range(1, 32):
+        k = d + 1  # 1 July 1952 was a Tuesday (column 2 of a Sunday-first week)
+        x = 300 + (k % 7) * 190; y = 260 + (k // 7) * 120
+        cid = f"{sc.id}-cal{d}"
+        cells += (f'<div style="position:absolute;left:{x}px;top:{y}px;width:176px;height:106px;border:1px solid rgba(243,239,230,.18);background:rgba(230,169,78,.10)"></div>'
+                  f'<div class="tx mono" style="left:{x + 10}px;top:{y + 8}px;width:60px;font-size:24px;color:{CREAM}">{d}</div>')
+        if d in blips:
+            cells += f'<div id="{cid}" style="position:absolute;left:{x + 120}px;top:{y + 52}px;opacity:0">{blip(0, 0, 44)}</div>'
+            sc.js.append(f'tl.to("#{cid}",{{opacity:1,duration:0.25}},{r(t0 + 1.3 + 0.25 * sorted(blips).index(d))});')
+    head = "".join(f'<div class="tx mono" style="left:{300 + i * 190 + 10}px;top:220px;width:170px;font-size:20px;color:rgba(243,239,230,.55)">{w}</div>' for i, w in enumerate(("SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT")))
+    leg = (f'<div class="tx mono" style="left:300px;top:110px;width:1400px;font-size:44px;color:{CREAM}">JULY 1952</div>'
+           f'<div class="tx mono" style="left:300px;top:930px;width:1400px;font-size:22px;color:{AMBER}">SHADED: AN INVERSION ALMOST EVERY NIGHT · GREEN: NIGHTS WITH TARGETS OVER WASHINGTON</div>'
+           f'<div class="tx mono" style="left:300px;top:968px;width:1400px;font-size:18px;color:rgba(243,239,230,.6)">AFTER EDWARD RUPPELT, THE REPORT ON UNIDENTIFIED FLYING OBJECTS, 1956</div>')
+    gid = sc.uid("cal")
+    sid = sc.clip(t0, t1, f'<div style="position:absolute;inset:0;background:#0d0c0a"></div><div id="{gid}" style="position:absolute;inset:0">{head}{cells}{leg}</div>')
+    sc.js.append(f'tl.fromTo("#{gid}",{{scale:1.0}},{{scale:1.04,duration:{r(t1 - t0 + 0.15)},ease:"sine.inOut"}},{r(t0)});')
+    return sid
+
+def memo2026(sc, t0, t1, rows, hi):
+    """2026: what the release says, set as a plain file card (steel on night), the quoted words in amber."""
+    fid = sc.uid("m")
+    body = "".join(f'<div id="{fid}-r{k}" style="font-size:40px;line-height:1.35;color:{AMBER if k == hi else STEEL};margin-bottom:22px;opacity:0">{esc(t)}</div>' for k, t in enumerate(rows))
+    inner = (f'<div style="position:absolute;inset:0;background:{NIGHT}"></div>'
+             f'<div class="tx mono" style="left:260px;top:150px;width:1400px;font-size:24px;color:rgba(143,179,217,.7)">RELEASE 09 · 2026 · AS REPORTED</div>'
+             f'<div id="{fid}" class="mono" style="position:absolute;left:260px;top:240px;width:1400px">{body}</div>')
+    sid = sc.clip(t0, t1, inner)
+    for k in range(len(rows)):
+        sc.js.append(f'tl.to("#{fid}-r{k}",{{opacity:1,duration:0.3}},{r(t0 + 0.2 + k * (t1 - t0 - 0.8) / len(rows))});')
+    sc.js.append(f'tl.fromTo("#{fid}",{{y:10}},{{y:-10,duration:{r(t1 - t0)},ease:"sine.inOut"}},{r(t0)});')
+    return sid
+
+def s10(sc):
+    l, e, end = sc.l, sc.e, sc.end
+    a = l(1) + (end(1) - l(1)) * 0.5
+    clock(sc, 0, a, "pentagon", 0.0, "JULY 29 · 4:00 P.M.", push=(1.0, 1.04))
+    sc.over(0.3, a, f'<div class="tx mono" style="left:120px;top:270px;width:900px;font-size:30px;color:{CREAM};text-shadow:0 3px 18px #000">ROOM 3E-869, THE PENTAGON</div>')
+    fx(sc, "tick", 0.3)
+    film(sc, a, end(1), "aerial", 0.0, push=(1.0, 1.04))
+    a = l(2) + (end(2) - l(2)) * 0.5
+    still(sc, l(2), a, "samford_portrait_g.jpg", 0.5, 0.33, push=(1.0, 1.05), cred="H. A. Skelton, U.S. Air Force · Public domain")
+    fx(sc, "shutter", l(2) + 0.3); fx(sc, "shutter", l(2) + 0.7)
+    film(sc, a, end(2), "studio", 0.0, push=(1.0, 1.03))
+    fx(sc, "hiss", end(2) - 0.6)
+    # B2: the inversion answer, real voice (speaker not confirmed on the tape: no name)
+    a = l(3) + (end(3) - l(3)) * 0.52
+    news(sc, end(2), a, "news_0729_p1", None)
+    sc.over(end(2) + 0.2, a, f'<div class="tx mono" style="left:96px;top:930px;width:auto;font-size:24px;color:{CREAM};padding:10px 16px;border-left:6px solid {AMBER};background:rgba(8,9,12,.72);display:inline-block">EVENING STAR, WASHINGTON · JULY 29, 1952</div>')
+    film(sc, a, end(3), "balloon", 0.0, push=(1.04, 1.0))
+    bite(sc, end(2), end(3), 3, "Pentagon press conference · July 29, 1952", "Answer on radar and temperature inversions · U.S. Air Force recording", None)
+    inversion(sc, l(4), end(4))
+    # the headline: Ruppelt's words for it, then the real Evening Star line
+    a = l(5) + (end(5) - l(5)) * 0.42
+    quote_film(sc, l(5), a, "wxmap", 0.5, "“AIR FORCE DEBUNKS SAUCERS\nAS JUST NATURAL PHENOMENA”", "THE HEADLINES, AS EDWARD RUPPELT RECALLED THEM", size=56)
+    news(sc, a, end(5), "news_0730_p1", 0, t_hl=0.25)
+    sc.over(a + 0.2, end(5), f'<div class="tx mono" style="left:96px;top:930px;width:auto;font-size:24px;color:{CREAM};padding:10px 16px;border-left:6px solid {AMBER};background:rgba(8,9,12,.72);display:inline-block">EVENING STAR, WASHINGTON · JULY 30, 1952 · FRONT PAGE</div>')
+    fx(sc, "page", a)
+    # B3: Ramey on scrambles
+    a = l(6) + (end(6) - l(6)) * 0.5
+    still(sc, end(5), a, "f94_d_g.jpg", 0.5, 0.5, push=(1.0, 1.05), cred="F-94Bs in formation · U.S. Air Force · Public domain")
+    still(sc, a, end(6), "f94_b_g.jpg", 0.5, 0.5, push=(1.0, 1.05), cred="F-94B, 59th Fighter-Interceptor Squadron, 1952 · U.S. Air Force · Public domain")
+    bite(sc, end(5), end(6), 6, "Maj. Gen. Roger M. Ramey · Director of Operations, U.S. Air Force", "Pentagon press conference · July 29, 1952 · U.S. Air Force recording", None)
+    film(sc, l(7), end(7), "f1_wide", 1.0, push=(1.0, 1.04))
+    # F1: Samford on camera, his own sound, picture in sync with the voice
+    ms8 = 118.12 - 104.0
+    film(sc, end(7), end(8), "f1_close", ms8 - (l(8) - end(7)), push=(1.0, 1.03))
+    lower(sc, end(7) + 0.2, end(8), "Maj. Gen. John A. Samford · Director of Intelligence", "Air Force film · July 31, 1952 · National Archives")
+    ms9 = 201.36 - 176.0
+    film(sc, end(8), end(9), "f1_wide2", ms9 - (l(9) - end(8)), push=(1.0, 1.05))
+    sc.over(l(9) + 0.3, end(9), f'<div class="tx" style="left:200px;top:870px;width:1520px;text-align:center;font-family:\'Courier Prime\',monospace;font-weight:700;font-size:38px;color:{CREAM};text-shadow:0 3px 16px #000">“...in no way connected with any secret development<br>by any department of the United States.”</div>')
+    film(sc, end(9), sc.dur, "f1_keyhoe", 2.0, push=(1.0, 1.05))
+    lower(sc, l(10) + (end(10) - l(10)) * 0.35, sc.dur, "Donald Keyhoe · author", "His claim, on the record · same Air Force reel, July 31, 1952")
+
+def s11(sc):
+    l, e, end = sc.l, sc.e, sc.end
+    doc(sc, 0, end(1), "doc_d1_p1.jpg", (40, 20, 660, 420), (80, 40, 560, 300), cred="Memorandum for Record, 26 July 1952 · Project Blue Book · National Archives")
+    fx(sc, "page", 0.1); fx(sc, "silence", 0.2)
+    a = l(2) + (end(2) - l(2)) * 0.45
+    still(sc, l(2), a, "ruppelt_g.jpg", 0.5, 0.3, zoom=1.3, push=(1.0, 1.05), cred="Capt. Edward J. Ruppelt · Public domain")
+    quote(sc, a, end(2), "dca_atc_1958_g.jpg", "“...today the twin sightings\nare still carried as unknowns.”", "EDWARD RUPPELT, THE REPORT ON UNIDENTIFIED FLYING OBJECTS, 1956", cx=0.5, cy=0.45, zoom=1.2)
+    fx(sc, "key", a + 0.15)
+    sky(sc, l(3), end(3), lights=((960, 330, 22, "#fff3d6"),), grow=1.1, quote_txt="“...merely a star.”", attrib="ANDREWS TOWER CREW, LATER · AS REPORTED BY EDWARD RUPPELT")
+    a = l(4) + (end(4) - l(4)) * 0.4
+    film(sc, l(4), a, "potomac", 0.0, push=(1.0, 1.04))
+    quote_film(sc, a, end(4), "potomac", 4.0, "“...the Wilson Lines moonlight\nsteamboat trip to Mount Vernon.”", "AN AIRLINE PILOT, AS QUOTED BY EDWARD RUPPELT")
+    quote(sc, l(5), end(5), "dca_atc_1958_g.jpg", "“...they weren't convinced the UFO's\npicked up on radars were weather targets.”", "EDWARD RUPPELT, ON LT. HOLCOMB AND MAJ. DEWEY FOURNET", cx=0.3, cy=0.5, zoom=1.5, size=50)
+    calendar(sc, l(6), end(6))
+    card(sc, l(7), sc.dur, "Still unknowns.", sub="Edward Ruppelt, The Report on Unidentified Flying Objects, 1956")
+
+def s12(sc):
+    l, e, end = sc.l, sc.e, sc.end
+    film(sc, 0, end(1), "aerial", 3.0, push=(1.06, 1.0))
+    a = l(2) + (end(2) - l(2)) * 0.35
+    film(sc, l(2), a, "teletype", 0.5, push=(1.0, 1.05))
+    fx(sc, "key", l(2) + 0.2)
+    quote_film(sc, a, end(2), "studio", 4.0, "“...the panel recommended that\nthe National Security Council\ndebunk UFO reports...”", "GERALD K. HAINES, CIA'S ROLE IN THE STUDY OF UFOS, 1947-90 (CIA, 1997)", size=52, top=330)
+    doc(sc, l(3), sc.dur, "doc_d1_p4.jpg", (40, 40, 640, 860), (120, 200, 480, 400), cred="Project Blue Book file · National Archives",
+        extra=f'<div style="position:absolute;inset:0;background:rgba(5,5,6,.45)"></div><div class="tx" style="left:120px;top:120px;width:1200px;font-family:\'Courier Prime\',monospace;font-weight:700;font-size:110px;color:{AMBER};text-shadow:0 4px 30px #000">DEC. 17, 1969</div><div class="tx mono" style="left:124px;top:260px;width:1200px;font-size:30px;color:{CREAM}">PROJECT BLUE BOOK CLOSES</div>')
+    fx(sc, "hit", l(3) + 0.1)
+
+def s13(sc):
+    l, e, end = sc.l, sc.e, sc.end
+    filelist(sc, 0, end(1), ["DOW-UAP-PR171  ·  GENERAL SAMFORD PRESS CONFERENCE, PART 1", "DOW-UAP-PR172  ·  GENERAL SAMFORD PRESS CONFERENCE, PART 2",
+                             "DOW-UAP-PR173  ·  GENERAL SAMFORD PRESS CONFERENCE, PART 3", "DOW-UAP-PR160  ·  PRESENTATION BY CAPT. EDWARD J. RUPPELT, 1952",
+                             "DOW-UAP-PR159  ·  HISTORICAL FILM OF REPORTED UFOS, UTAH, 1952", "DOW-UAP-D214", "DOW-UAP-D215", "DOW-UAP-D265", "DOW-UAP-D267", "RELEASE 09 · ONLINE"], head="DEPARTMENT OF WAR · UAP RECORDS · PUBLIC")
+    fx(sc, "burn", 0.0); fx(sc, "key", 0.4)
+    # split: 1952 headline (amber) / 2026 word (steel)
+    sid = sc.uid("sp")
+    d = json.load(open(ROOT / "build/news/news_0730_p1.json")); W, H = d["size"]
+    sc.clip(l(2), end(2), f'<div style="position:absolute;left:0;top:0;width:960px;height:1080px;background:#0d0c0a;overflow:hidden"><img id="{sid}" src="assets/img/news_0730_p1.jpg" style="position:absolute;left:{480 - W * 0.6:.0f}px;top:{540 - H * 0.62:.0f}px;width:{W * 1.2:.0f}px;height:{H * 1.2:.0f}px;filter:sepia(.25) contrast(1.05)"></div>'
+            f'<div class="tx mono" style="left:60px;top:960px;width:860px;font-size:22px;color:{AMBER}">1952 · EVENING STAR</div>'
+            f'<div style="position:absolute;left:960px;top:0;width:960px;height:1080px;background:{NIGHT}"></div>'
+            f'<div class="tx" style="left:1040px;top:470px;width:820px;font-family:\'Playfair Display\',serif;font-weight:700;font-size:96px;color:{STEEL}">Unresolved.</div>'
+            f'<div class="tx mono" style="left:1040px;top:960px;width:820px;font-size:22px;color:{STEEL}">2026 · THE RELEASED FILES</div>'
+            f'<div style="position:absolute;left:958px;top:0;width:4px;height:1080px;background:rgba(243,239,230,.4)"></div>')
+    sc.js.append(f'tl.fromTo("#{sid}",{{x:-14}},{{x:14,duration:{r(end(2) - l(2))},ease:"sine.inOut"}},{r(l(2))});')
+    memo2026(sc, l(3), end(3), ["A 2026 MEMO", "TWO FEDERAL WORKERS · AN INVESTIGATION WITH THE FBI", "A SMOKE-LIKE OBJECT NEAR A SENSITIVE SITE", "“WARRANTS FURTHER INVESTIGATION”"], hi=3)
+    quote_film(sc, l(4), end(4), "coldwar", 0.5, "“Why not make our potential enemy\ngenuinely worried?”", "A 1952 ADVISER, AS REPORTED BY CBS NEWS · THE IDEA WAS TURNED DOWN")
+    # the ending, cut on the narrator's sentences (word times from the line itself)
+    t5 = l(5); w = lambda x: t5 + x
+    film(sc, t5, w(3.6), "f1_wide", 6.0, push=(1.0, 1.04))
+    filelist(sc, w(3.6), w(7.3), ["DOW-UAP-PR171", "DOW-UAP-PR172", "DOW-UAP-PR173", "DOW-UAP-D214", "DOW-UAP-D215", "DOW-UAP-D265", "DOW-UAP-D267"], head="2026 · THE FILE")
+    still(sc, w(7.3), w(9.4), "dca_atc_1958_g.jpg", 0.5, 0.5, zoom=1.0, push=(1.0, 1.06), cred="Washington National ATC, 1958 · Warren K. Leffler, Library of Congress · Public domain", tint="rgba(5,5,6,.35)")
+    sc.radar(w(9.4), w(12.85), blips=[{"lat": 38.899, "lon": -77.03, "t": 0.3}], miles=8, labels=("WHITE HOUSE", "CAPITOL"), zoom=(1.0, 1.12), focus=(38.899, -77.03), period=6.0)
+    fx(sc, "ping", w(9.7))
+    card(sc, w(12.85), sc.dur, "You can read the record yourself.", size=86, sub="war.gov/UFO")
+
+def s14(sc):
+    l, e, end = sc.l, sc.e, sc.end
+    t0 = e(1) + 0.4
+    still(sc, 0, t0, "f94_a_g.jpg", 0.5, 0.5, push=(1.0, 1.05), cred="Lockheed F-94 · San Diego Air & Space Museum · Public domain")
+    # end screen: left two-thirds clear for YouTube elements; a dim F-94 on the right third; subscribe pill in the last 2.3 s
+    pid = sc.uid("pill"); iid = sc.uid("es")
+    sc.clip(t0, sc.dur, f'<div style="position:absolute;inset:0;background:#08090c"></div>'
+            f'<div style="position:absolute;left:1280px;top:0;width:640px;height:1080px;overflow:hidden;opacity:.3"><img id="{iid}" src="assets/img/f94_night_g.jpg" style="position:absolute;left:-300px;top:0;width:1300px;height:1080px;object-fit:cover"></div>'
+            f'<div id="{pid}" class="tx mono" style="left:1420px;top:930px;width:auto;font-size:30px;color:#14110c;background:{AMBER};padding:14px 30px;border-radius:40px;opacity:0;box-shadow:0 0 0 3px {CREAM}">SUBSCRIBE</div>')
+    sc.js.append(f'tl.fromTo("#{iid}",{{scale:1.0}},{{scale:1.06,duration:{r(sc.dur - t0)},ease:"none"}},{r(t0)});')
+    sc.js.append(f'tl.fromTo("#{pid}",{{opacity:0,scale:0.85}},{{opacity:1,scale:1,duration:0.3,ease:"back.out(2)"}},{r(l(2))});')
+    fx(sc, "click", l(2) + 0.25)
+
 # s01 is amber (1952) in the plan, s02 steel (2026), s03/s04 amber
-SCENES = {"s01": ("a", s01), "s02": ("c", s02), "s03": ("a", s03), "s04": ("a", s04), "s05": ("a", s05), "s06": ("a", s06), "s07": ("a", s07), "s08": ("a", s08), "s08b": ("a", s08b), "s09": ("a", s09)}
-for k in ("s10", "s11", "s12", "s13", "s14"):
-    SCENES[k] = ("a", lambda sc: sc.clip(0, sc.dur, '<div class="fill"></div>'))
+SCENES = {"s01": ("a", s01), "s02": ("c", s02), "s03": ("a", s03), "s04": ("a", s04), "s05": ("a", s05), "s06": ("a", s06), "s07": ("a", s07), "s08": ("a", s08), "s08b": ("a", s08b), "s09": ("a", s09),
+          "s10": ("a", s10), "s11": ("a", s11), "s12": ("a", s12), "s13": ("c", s13), "s14": ("a", s14)}
 SFX = {k: (lambda sc, k=k: [ev for ev in FX.get(k, [])]) for k in SCENES}

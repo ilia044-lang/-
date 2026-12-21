@@ -10,7 +10,11 @@ ROOT = Path(__file__).resolve().parent.parent
 HF = ROOT / "hf_v2"
 IMG = HF / "assets" / "img"
 ONLY = sys.argv[1:]  # optional scene ids to build (style tests)
-LINE_GAP, SCENE_GAP, LEAD, TAIL = 0.30, 0.75, 0.35, 9.0
+LINE_GAP, SCENE_GAP, LEAD, TAIL = 0.30, 0.75, 0.35, 0.8
+# part 3: room around the real 1952 voices (brief §7 "let the voices breathe"), a beat before "Now open the file",
+# and the end screen: s14 line 2 ("Subscribe") lands in the last 2.3 s, the 20 s before it stay clear (brief §3 s14).
+PAUSE = {("s10", 3): 0.45, ("s10", 4): 0.35, ("s10", 6): 0.5, ("s10", 7): 0.35, ("s10", 8): 0.45, ("s10", 9): 0.35, ("s10", 10): 0.35,
+         ("s11", 1): 0.5, ("s11", 2): 0.35, ("s13", 5): 0.5, ("s14", 2): 18.4}
 SR = 24000
 AMBER, CYAN, RED, INK, GROUND, PAPER = "#e6a94e", "#56c8f5", "#ff4b3a", "#f3efe6", "#0a0b0e", "#ece3cf"
 ERA = {"a": AMBER, "c": CYAN, "n": INK}
@@ -28,6 +32,7 @@ missing = 0
 for sc in script["scenes"]:
     L, E, t0 = [], [], (t if timeline else 0.0)
     for i, line in enumerate(sc["lines"], 1):
+        t += PAUSE.get((sc["id"], i), 0.0)
         p = ROOT / f"assets/audio/vo_en/{sc['id']}_{i:02d}.wav"
         if p.exists():
             d = wav_dur(p)
@@ -36,7 +41,8 @@ for sc in script["scenes"]:
         L.append(t - t0); E.append(t - t0 + d); t += d + LINE_GAP
     t += SCENE_GAP - LINE_GAP
     timeline.append({"id": sc["id"], "start": t0, "dur": t - t0, "L": L, "E": E})
-timeline[-1]["dur"] += TAIL
+# end card: the last line ("Subscribe to Era Mirror.") sits in the final ~2.3 s
+timeline[-1]["dur"] = timeline[-1]["E"][-1] + 0.67
 TOTAL = timeline[-1]["start"] + timeline[-1]["dur"]
 TL = {x["id"]: x for x in timeline}
 json.dump({"total": TOTAL, "scenes": timeline, "estimated_lines": missing}, open(ROOT / "build/timeline.json", "w"), indent=1)

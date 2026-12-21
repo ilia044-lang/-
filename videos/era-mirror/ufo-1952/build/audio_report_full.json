@@ -1,0 +1,73 @@
+{
+ "total": 557.1823333333334,
+ "bites": [
+  [
+   0.35,
+   5.3
+  ],
+  [
+   342.88262499999996,
+   351.88262499999996
+  ],
+  [
+   364.623875,
+   370.743875
+  ],
+  [
+   376.12145833333335,
+   383.7214583333334
+  ],
+  [
+   384.37145833333335,
+   391.99145833333336
+  ]
+ ],
+ "used": {
+  "ping": 15,
+  "rustle": 2,
+  "key": 7,
+  "jet": 6,
+  "shutter": 5,
+  "sting": 1,
+  "whoosh": 16,
+  "page": 4,
+  "crickets": 1,
+  "tick": 4,
+  "ping_low": 1,
+  "hit": 2,
+  "static": 2,
+  "ring": 6,
+  "hiss": 1,
+  "click": 1
+ },
+ "dropped_under_bites": [
+  [
+   "hiss",
+   0.0
+  ]
+ ],
+ "skipped_kinds": {
+  "none": 1,
+  "drone_up": 1,
+  "burn": 2,
+  "airport": 1
+ },
+ "sources": {
+  "ping": "synth",
+  "ping_low": "synth",
+  "page": "Soundza: Paper Page Turn",
+  "rustle": "Soundza: Newspaper Page Turn",
+  "jet": "Soundza: Jet Flyby Chicago Air Show",
+  "tick": "Soundza: Ticking Clock",
+  "shutter": "Soundza: Camera Shutter Click",
+  "key": "Soundza: Typewriter Typing",
+  "static": "Soundza: Radio Static Transition",
+  "ring": "Soundza: Old Phone Ring",
+  "hiss": "Soundza: Warm Tape Hiss (wet paper)",
+  "click": "Soundza: Switch Click",
+  "crickets": "Soundza: Night Field Cricket Ambience",
+  "whoosh": "assets/audio/sfx",
+  "hit": "assets/audio/sfx",
+  "sting": "assets/audio/sfx"
+ }
+}

@@ -80,6 +80,8 @@ if not only:
     n = 0
     with open(srt, "w", encoding="utf-8") as fh:
         for a, b, text in subs:
+            import re
+            text = re.sub(r"^\[[^\]]*\]\s*", "", text).replace("...", "\u2026")  # production labels off; keep ellipses whole
             for c0, c1, c in chunks(text, a, b):
                 n += 1; fh.write(f"{n}\n{ts(c0)} --> {ts(c1 - 0.04)}\n{c}\n\n")
 print(lang, f"{total:.1f}s", "tempo/overrun per scene:", report)
