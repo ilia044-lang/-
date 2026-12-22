@@ -10,6 +10,24 @@
 
 Changing the cover in the video takes about 3 minutes (`COVER=C2 python3 santa.py render && python3 santa.py audio`).
 
+## Chosen (Ilia, Dec 22): cover C1 (already in the video), title 1
+
+Title: Stocks Up 4 Days, Fear Still High. Is Santa Coming?
+
+Description:
+The Santa Claus rally hasn't started yet. It's the last 5 trading days of the year plus the first 2 of January, and in 2026 it opens Thursday, Dec 24. Since 1950 the S&P 500 has averaged +1.3% in that window (Stock Trader's Almanac).
+
+Where we are (live, Dec 22, 1:27 PM ET): S&P 500 7,300 (-0.7%) after 4 straight up days, Nasdaq 100 -1.7%, 10-year yield 5.01%. CNN Fear & Greed still reads Fear.
+
+Tomorrow, 8:30 AM ET: November core PCE, the Fed's preferred inflation gauge. Forecasts are around +0.2% for the month.
+
+Will Santa show up? Tell me in the comments.
+
+Not financial advice. Educational only.
+Photos: Praneeth Thalla (CC BY-SA 4.0), Jeffrey Zeldman (CC BY 2.0), Ajay Suresh (CC BY 4.0). Sound: soundza.com
+
+#SantaClausRally #StockMarket #Shorts
+
 ## Titles (title.py)
 1. **Stocks Up 4 Days, Fear Still High. Is Santa Coming?** (84/100). Careful: the streak was Dec 16 to Dec 21. If Tuesday closes down, it's still true as "4 days" but no longer "now".
 2. **Santa Rally 2026: +1.3% on Average, and It Starts Thursday** (80/100). True until Thursday.
