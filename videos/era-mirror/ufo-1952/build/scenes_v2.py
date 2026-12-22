@@ -358,7 +358,7 @@ def quote(sc, t0, t1, fn, text, attrib, cx=0.5, cy=0.5, zoom=1.0, size=58):
     sc.js.append(f'(function(){{var el=document.getElementById("{qid}"),s={json.dumps(text)},o={{n:0}};tl.fromTo(o,{{n:0}},{{n:s.length,duration:{min(t1 - t0 - 0.6, len(text) / 22):.2f},ease:"none",onUpdate:function(){{el.textContent=s.slice(0,Math.round(o.n));}}}},{r(t0 + 0.15)});}})();')
     return sid
 
-def sky(sc, t0, t1, lights=((1180, 330, 18, "#fff3d6"),), grow=1.15, orange=False, quote_txt=None, attrib=None):
+def sky(sc, t0, t1, lights=((1180, 330, 18, "#fff3d6"),), grow=1.15, orange=False, quote_txt=None, attrib=None, push=None):
     """Night sky with light points (RECONSTRUCTION)."""
     pts = ""; ids = []
     for k, (x, y, sz, col) in enumerate(lights):
@@ -367,7 +367,10 @@ def sky(sc, t0, t1, lights=((1180, 330, 18, "#fff3d6"),), grow=1.15, orange=Fals
         pts += f'<div id="{lid}" style="position:absolute;left:{x - sz / 2}px;top:{y - sz / 2}px;width:{sz}px;height:{sz}px;border-radius:50%;background:{col};box-shadow:0 0 {sz * 2}px {sz * 0.8}px {glow}"></div>'
     q = (f'<div class="tx" style="left:160px;top:760px;width:1600px;font-family:\'Courier Prime\',monospace;font-weight:700;font-size:54px;color:{CREAM}">{esc(quote_txt)}</div>'
          f'<div class="tx mono" style="left:160px;top:840px;width:1600px;font-size:24px;color:{AMBER}">{esc(attrib)}</div>') if quote_txt else ""
-    sid = sc.clip(t0, t1, f'<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 120%,#1b1a24 0%,#07080c 60%,#030305 100%)"></div>{pts}{q}<div class="recon2">RECONSTRUCTION</div>')
+    wid = sc.uid("sw")
+    sid = sc.clip(t0, t1, f'<div id="{wid}" style="position:absolute;inset:0;transform-origin:50% 92%"><div style="position:absolute;inset:-60px;background:radial-gradient(ellipse at 50% 120%,#1b1a24 0%,#07080c 60%,#030305 100%)"></div>{pts}</div>{q}<div class="recon2">RECONSTRUCTION</div>')
+    if push:
+        sc.js.append(f'tl.fromTo("#{wid}",{{scale:{push[0]}}},{{scale:{push[1]},duration:{r(t1 - t0)},ease:"none"}},{r(t0)});')
     for lid in ids:
         sc.js.append(f'tl.fromTo("#{lid}",{{opacity:0.25,scale:0.6}},{{opacity:1,scale:{grow},duration:{r(t1 - t0)},ease:"sine.inOut"}},{r(t0)});')
     return sid
@@ -603,7 +606,7 @@ def s10(sc):
     still(sc, end(5), a, "f94_d_g.jpg", 0.5, 0.5, push=(1.0, 1.05), cred="F-94Bs in formation · U.S. Air Force · Public domain")
     still(sc, a, end(6), "f94_b_g.jpg", 0.5, 0.5, push=(1.0, 1.05), cred="F-94B, 59th Fighter-Interceptor Squadron, 1952 · U.S. Air Force · Public domain")
     bite(sc, end(5), end(6), 6, "Maj. Gen. Roger M. Ramey · Director of Operations, U.S. Air Force", "Pentagon press conference · July 29, 1952 · U.S. Air Force recording", None)
-    film(sc, l(7), end(7), "f1_wide", 1.0, push=(1.0, 1.04))
+    film(sc, l(7), end(7), "f1_wide", 4.0, push=(1.0, 1.04))  # from reel 0:20: the reel's own model-disc shot (0:13-0:18) is left out
     # F1: Samford on camera, his own sound, picture in sync with the voice
     ms8 = 118.12 - 104.0
     film(sc, end(7), end(8), "f1_close", ms8 - (l(8) - end(7)), push=(1.0, 1.03))
@@ -622,7 +625,7 @@ def s11(sc):
     still(sc, l(2), a, "ruppelt_g.jpg", 0.5, 0.3, zoom=1.3, push=(1.0, 1.05), cred="Capt. Edward J. Ruppelt · Public domain")
     quote(sc, a, end(2), "dca_atc_1958_g.jpg", "“...today the twin sightings\nare still carried as unknowns.”", "EDWARD RUPPELT, THE REPORT ON UNIDENTIFIED FLYING OBJECTS, 1956", cx=0.5, cy=0.45, zoom=1.2)
     fx(sc, "key", a + 0.15)
-    sky(sc, l(3), end(3), lights=((960, 330, 22, "#fff3d6"),), grow=1.1, quote_txt="“...merely a star.”", attrib="ANDREWS TOWER CREW, LATER · AS REPORTED BY EDWARD RUPPELT")
+    sky(sc, l(3), end(3), lights=((960, 330, 22, "#fff3d6"),), grow=1.1, push=(1.0, 1.22), quote_txt="“...merely a star.”", attrib="ANDREWS TOWER CREW, LATER · AS REPORTED BY EDWARD RUPPELT")
     a = l(4) + (end(4) - l(4)) * 0.4
     film(sc, l(4), a, "potomac", 0.0, push=(1.0, 1.04))
     quote_film(sc, a, end(4), "potomac", 4.0, "“...the Wilson Lines moonlight\nsteamboat trip to Mount Vernon.”", "AN AIRLINE PILOT, AS QUOTED BY EDWARD RUPPELT")
@@ -637,8 +640,9 @@ def s12(sc):
     film(sc, l(2), a, "teletype", 0.5, push=(1.0, 1.05))
     fx(sc, "key", l(2) + 0.2)
     quote_film(sc, a, end(2), "studio", 4.0, "“...the panel recommended that\nthe National Security Council\ndebunk UFO reports...”", "GERALD K. HAINES, CIA'S ROLE IN THE STUDY OF UFOS, 1947-90 (CIA, 1997)", size=52, top=330)
-    doc(sc, l(3), sc.dur, "doc_d1_p4.jpg", (40, 40, 640, 860), (120, 200, 480, 400), cred="Project Blue Book file · National Archives",
-        extra=f'<div style="position:absolute;inset:0;background:rgba(5,5,6,.45)"></div><div class="tx" style="left:120px;top:120px;width:1200px;font-family:\'Courier Prime\',monospace;font-weight:700;font-size:110px;color:{AMBER};text-shadow:0 4px 30px #000">DEC. 17, 1969</div><div class="tx mono" style="left:124px;top:260px;width:1200px;font-size:30px;color:{CREAM}">PROJECT BLUE BOOK CLOSES</div>')
+    # 1969 on its own: a neutral 1947 Washington wide shot, darkened; the 1952 memo stays only where the narration is about 1952
+    film(sc, l(3), sc.dur, "dc_wide", 0.0, push=(1.0, 1.05),
+         extra=f'<div style="position:absolute;inset:0;background:rgba(5,5,6,.62)"></div><div class="tx" style="left:120px;top:120px;width:1700px;white-space:nowrap;font-family:\'Courier Prime\',monospace;font-weight:700;font-size:110px;color:{AMBER};text-shadow:0 4px 30px #000">DEC. 17, 1969</div><div class="tx mono" style="left:124px;top:260px;width:1200px;font-size:30px;color:{CREAM}">PROJECT BLUE BOOK CLOSES</div>')
     fx(sc, "hit", l(3) + 0.1)
 
 def s13(sc):
