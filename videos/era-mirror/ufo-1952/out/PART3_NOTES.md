@@ -19,7 +19,7 @@ Scenes: s10 press conference · s11 open the file · s12 what came next · s13 2
 | Evening Star 29/30 July front pages, OCR highlight | 29 July under B2 (no highlight: the narration does not quote it); 30 July with "Natural Phenomena" highlighted | done |
 | Keyhoe labelled as his claim | s10.10 lower third "His claim, on the record" | done |
 | s11 "Now open the file.", highlight only printed words, Holcomb as Ruppelt words it | s11 | done |
-| s12.3 "Project Blue Book closed on December 17, 1969." | s12, over a real Blue Book page with the date | done |
+| s12.3 "Project Blue Book closed on December 17, 1969." | s12, the date typed over a darkened 1947 Washington wide shot (fixed 22 Dec: it first sat on the 26 July 1952 memo, see FIXES_NOTES.md) | done |
 | s13.4 CBS adviser line; new ending | s13 | done |
 | s14 last 20 s clear, "Subscribe to Era Mirror." in the last 2-2.5 s, small pill | end screen is 20.6 s; the line starts 2.30 s before the end; pill pops with it | done |
 | Real recorded sound effects, licenses logged | whole film, see Sound | done except the radar ping |
