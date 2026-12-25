@@ -33,3 +33,10 @@ Fed funds 4.75 to 6.5 (1999-2000) and 1 to 5.25 (2004-06), FRED. 2026 hikes on 1
 
 ## Company rows for the cold-open list (all from the article text, no invented months)
 drkoop.com 3 · MyPoints.com 4 · Egghead.com 4.4 · FTD.com about 6 · PurchasePro 10.2 · eToys 11 · Pilot Network Services about 10 (after a new investment) · Amazon.com 10. Named as likely to run out within 12 months, no month figure given: CDNow, Secure Computing, Medscape, Infonautics, Intraware, Peapod (shown as "< 12").
+
+## Added during production (25 Dec 2026)
+| Claim | Finding | Change |
+|---|---|---|
+| "by 2002 its revenue had fallen by more than two thirds" (Lucent) | Not in the first fact check. Lucent's FY2002 annual report (SEC, Exhibit 13): "Revenues declined during fiscal 2002 and 2001 by 42% and 26%, respectively". Combined: 1 - 0.58 x 0.74 = about 57% from FY2000 to FY2002. Against the original FY2000 report ($33.8B) to FY2002 ($12.3B) it is about 64%. Neither reaches two thirds. Source: https://www.sec.gov/Archives/edgar/data/1006240/000095011702003045/ex13.htm | Now "fallen by more than half". On screen "-57%". |
+| Nvidia "under nine times" next-year earnings | 8.7x at the Dec 10 close is one source (TIKR); other trackers 8.1 to 8.3x mid-December. | On screen "UNDER 9x", not a single decimal figure. |
+| Cisco "more than 150 times" | Sources range from 100x to over 200x. | On screen ">150x". |

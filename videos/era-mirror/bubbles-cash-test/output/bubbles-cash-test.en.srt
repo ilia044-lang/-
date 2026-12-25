@@ -1,0 +1,1217 @@
+1
+00:00:01,400 --> 00:00:06,200
+On March 20th, 2000, a financial magazine
+printed a list.
+
+2
+00:00:06,540 --> 00:00:09,168
+Two hundred and seven internet companies.
+
+3
+00:00:09,168 --> 00:00:11,220
+And next to each name, a number.
+
+4
+00:00:11,560 --> 00:00:13,852
+Not a stock price. Not a forecast.
+
+5
+00:00:13,852 --> 00:00:15,132
+A number of months.
+
+6
+00:00:15,132 --> 00:00:19,850
+How long each company could keep paying
+its bills before the money ran
+
+7
+00:00:19,850 --> 00:00:20,650
+out.
+
+8
+00:00:20,460 --> 00:00:25,658
+Ten days earlier, the Nasdaq had closed at
+the highest level it would see
+
+9
+00:00:25,658 --> 00:00:27,580
+for the next fifteen years.
+
+10
+00:00:28,720 --> 00:00:30,068
+Twenty-six years later,
+
+11
+00:00:30,068 --> 00:00:34,113
+the companies building artificial
+intelligence are spending more than
+
+12
+00:00:34,113 --> 00:00:38,040
+seven hundred billion dollars a year on
+chips, power and buildings.
+
+13
+00:00:38,380 --> 00:00:39,750
+And for the first time,
+
+14
+00:00:39,750 --> 00:00:43,980
+the biggest of them are expected to spend
+more cash than they bring in.
+
+15
+00:00:44,320 --> 00:00:46,352
+So is this the top?
+
+16
+00:00:46,352 --> 00:00:49,240
+Or is all of it just noise?
+
+17
+00:00:49,580 --> 00:00:53,744
+To answer that, we have to go back to the
+people who saw the last two
+
+18
+00:00:53,744 --> 00:00:54,649
+crashes coming.
+
+19
+00:00:54,649 --> 00:00:57,123
+Because some of them were early by years.
+
+20
+00:00:57,123 --> 00:01:00,020
+And a few of them were right almost to the
+week.
+
+21
+00:01:00,360 --> 00:01:02,960
+What separated them was one idea.
+
+22
+00:01:03,300 --> 00:01:05,816
+Bubbles don't pop when they're expensive.
+
+23
+00:01:05,816 --> 00:01:07,780
+They pop when the cash runs out.
+
+24
+00:01:15,080 --> 00:01:19,120
+December 5th, 1996. Washington.
+
+25
+00:01:19,460 --> 00:01:22,802
+Alan Greenspan, chairman of the Federal
+Reserve,
+
+26
+00:01:22,802 --> 00:01:25,865
+is giving an evening speech to a think
+tank.
+
+27
+00:01:25,865 --> 00:01:30,460
+It is long and dry, and most of the room
+is waiting for it to end.
+
+28
+00:01:30,800 --> 00:01:34,440
+Then, deep in the text, he asks a
+question.
+
+29
+00:01:34,780 --> 00:01:40,479
+“How do we know when irrational exuberance
+has unduly escalated asset
+
+30
+00:01:40,479 --> 00:01:41,279
+values?”
+
+31
+00:01:41,480 --> 00:01:43,945
+Two words, irrational exuberance,
+
+32
+00:01:43,945 --> 00:01:47,680
+and markets around the world dip the next
+morning.
+
+33
+00:01:48,020 --> 00:01:52,519
+The man who controls America's interest
+rates seems to be saying stocks
+
+34
+00:01:52,519 --> 00:01:53,660
+are too expensive.
+
+35
+00:01:54,000 --> 00:01:54,837
+He was right.
+
+36
+00:01:54,837 --> 00:01:56,960
+By almost any measure, they were.
+
+37
+00:01:57,300 --> 00:01:59,780
+And it didn't matter.
+
+38
+00:02:02,720 --> 00:02:05,417
+The Dow closed at 6,437 that day.
+
+39
+00:02:05,417 --> 00:02:10,320
+Over the next four years it climbed
+another seventy percent.
+
+40
+00:02:10,660 --> 00:02:15,956
+Anyone who sold on Greenspan's warning
+watched the party go on without
+
+41
+00:02:15,956 --> 00:02:17,620
+them, year after year.
+
+42
+00:02:17,960 --> 00:02:19,986
+Here's the thing about price.
+
+43
+00:02:19,986 --> 00:02:22,640
+“Expensive” can last a very long time.
+
+44
+00:02:22,980 --> 00:02:25,601
+As long as new money keeps arriving,
+
+45
+00:02:25,601 --> 00:02:30,260
+an expensive company can stay expensive,
+and get more expensive.
+
+46
+00:02:30,600 --> 00:02:33,120
+So if price wasn't the signal, what was?
+
+47
+00:02:36,820 --> 00:02:39,260
+Back to March 2000.
+
+48
+00:02:39,600 --> 00:02:43,760
+The list ran in Barron's under a two-word
+headline: “Burning Up.”
+
+49
+00:02:44,100 --> 00:02:46,368
+The reporter was Jack Willoughby.
+
+50
+00:02:46,368 --> 00:02:50,217
+The math came from a small research firm
+called Pegasus,
+
+51
+00:02:50,217 --> 00:02:51,660
+founded by Greg Kyle.
+
+52
+00:02:52,000 --> 00:02:55,609
+They did something almost nobody on Wall
+Street was doing.
+
+53
+00:02:55,609 --> 00:02:58,160
+They ignored the stock prices completely.
+
+54
+00:02:58,500 --> 00:03:01,126
+They took each company's cash in the bank,
+
+55
+00:03:01,126 --> 00:03:04,439
+divided it by how fast that company was
+losing money,
+
+56
+00:03:04,439 --> 00:03:06,940
+and got a simple answer: months to live.
+
+57
+00:03:07,280 --> 00:03:08,905
+The results were brutal.
+
+58
+00:03:08,905 --> 00:03:13,240
+Of the 207 companies, about three out of
+four were burning cash.
+
+59
+00:03:13,580 --> 00:03:18,260
+At least 51 were on track to run dry
+within a year.
+
+60
+00:03:18,600 --> 00:03:21,037
+And one name on the list was Amazon.
+
+61
+00:03:21,037 --> 00:03:24,760
+By the magazine's count, about ten months
+of cash left.
+
+62
+00:03:25,100 --> 00:03:29,500
+The article opened with a question: “When
+will the Internet Bubble burst?”
+
+63
+00:03:29,840 --> 00:03:31,334
+And then it answered it.
+
+64
+00:03:31,334 --> 00:03:33,762
+For scores of these companies, it said,
+
+65
+00:03:33,762 --> 00:03:37,560
+that popping sound would be heard before
+the end of the year.
+
+66
+00:03:38,300 --> 00:03:39,100
+It was.
+
+67
+00:03:39,660 --> 00:03:46,009
+Pets.com went public in February 2000 and
+shut down that November,
+
+68
+00:03:46,009 --> 00:03:47,740
+nine months later.
+
+69
+00:03:48,080 --> 00:03:50,204
+Others followed, one after another,
+
+70
+00:03:50,204 --> 00:03:53,360
+as the cash ran out and nobody would lend
+them more.
+
+71
+00:03:53,700 --> 00:04:01,060
+By October 2002, the Nasdaq had lost
+seventy-eight percent of its value.
+
+72
+00:04:02,300 --> 00:04:06,521
+Greenspan had looked at prices and been
+early by three years.
+
+73
+00:04:06,521 --> 00:04:09,980
+Pegasus looked at cash and was right
+within weeks.
+
+74
+00:04:10,320 --> 00:04:12,562
+But that list contains a twist.
+
+75
+00:04:12,562 --> 00:04:15,960
+And it's the most important part of this
+story.
+
+76
+00:04:19,660 --> 00:04:21,068
+June 23rd, 2000.
+
+77
+00:04:21,068 --> 00:04:25,820
+A twenty-eight-page report lands from
+Lehman Brothers.
+
+78
+00:04:26,160 --> 00:04:29,227
+The author is a bond analyst named Ravi
+Suria.
+
+79
+00:04:29,567 --> 00:04:30,948
+His target is Amazon.
+
+80
+00:04:30,948 --> 00:04:34,567
+He calls its credit “extremely weak and
+deteriorating.”
+
+81
+00:04:34,907 --> 00:04:38,290
+He points out that for thirteen straight
+quarters,
+
+82
+00:04:38,290 --> 00:04:42,891
+Amazon had raised about ninety-five cents
+of outside money for every
+
+83
+00:04:42,891 --> 00:04:43,973
+dollar of sales.
+
+84
+00:04:44,313 --> 00:04:48,313
+In plain words, the company was being kept
+alive by lenders.
+
+85
+00:04:48,653 --> 00:04:51,787
+Amazon's stock falls nineteen percent that
+day.
+
+86
+00:04:52,127 --> 00:04:56,950
+The company's spokesman calls the report
+“pure hogwash.” Amazon, he says,
+
+87
+00:04:56,950 --> 00:04:59,527
+has over a billion dollars in the bank.
+
+88
+00:05:00,167 --> 00:05:01,100
+Who was right?
+
+89
+00:05:01,740 --> 00:05:02,607
+Both of them.
+
+90
+00:05:02,947 --> 00:05:05,169
+Suria was right about the bubble.
+
+91
+00:05:05,169 --> 00:05:09,480
+Hundreds of companies like the ones he
+described were wiped out.
+
+92
+00:05:09,820 --> 00:05:13,287
+But Amazon cut costs, found more cash, and
+survived.
+
+93
+00:05:13,627 --> 00:05:14,427
+And today?
+
+94
+00:05:14,383 --> 00:05:16,956
+In just the third quarter of 2026,
+
+95
+00:05:16,956 --> 00:05:22,027
+Amazon's cloud division alone brought in
+forty-six billion dollars.
+
+96
+00:05:23,167 --> 00:05:25,321
+That's the lesson people forget.
+
+97
+00:05:25,321 --> 00:05:30,100
+A bubble can be real, and the technology
+can be real, at the same time.
+
+98
+00:05:30,440 --> 00:05:32,797
+The internet did change everything.
+
+99
+00:05:32,797 --> 00:05:37,040
+It just didn't save most of the companies
+that were selling it.
+
+100
+00:05:37,380 --> 00:05:42,113
+The ones that survived were the ones that
+didn't run out of cash first.
+
+101
+00:05:45,813 --> 00:05:50,346
+There's a second story from that era, and
+it looks a lot like today.
+
+102
+00:05:50,686 --> 00:05:52,106
+In the late nineties,
+
+103
+00:05:52,106 --> 00:05:56,501
+telecom companies were laying fiber optic
+cable across the world,
+
+104
+00:05:56,501 --> 00:06:00,220
+betting that internet traffic would never
+stop growing.
+
+105
+00:06:00,560 --> 00:06:05,420
+The companies selling them the equipment
+had a clever way to keep orders
+
+106
+00:06:05,420 --> 00:06:06,220
+coming.
+
+107
+00:06:06,233 --> 00:06:09,566
+They lent their own customers the money to
+buy it.
+
+108
+00:06:09,906 --> 00:06:13,984
+Lucent, one of the biggest equipment
+makers in America,
+
+109
+00:06:13,984 --> 00:06:18,506
+had about 8.1 billion dollars in these
+financing commitments.
+
+110
+00:06:18,846 --> 00:06:23,201
+When the boom ended, many of those
+customers went bankrupt.
+
+111
+00:06:23,201 --> 00:06:28,220
+Lucent wrote off about 3.5 billion dollars
+in loans to customers who
+
+112
+00:06:28,220 --> 00:06:29,180
+couldn't pay,
+
+113
+00:06:29,520 --> 00:06:34,805
+and by 2002 its revenue had fallen by more
+than two thirds.
+
+114
+00:06:34,805 --> 00:06:38,120
+In 2006 it disappeared into a merger.
+
+115
+00:06:38,460 --> 00:06:42,450
+Cisco, the company whose routers ran the
+internet,
+
+116
+00:06:42,450 --> 00:06:46,439
+briefly became the most valuable company
+on Earth,
+
+117
+00:06:46,439 --> 00:06:48,993
+worth about 555 billion dollars.
+
+118
+00:06:49,333 --> 00:06:53,493
+Investors paid more than 150 times its
+earnings.
+
+119
+00:06:53,493 --> 00:06:58,866
+By the fall of 2002, the stock had lost
+almost ninety percent.
+
+120
+00:06:59,206 --> 00:07:00,694
+Now hold that picture.
+
+121
+00:07:00,694 --> 00:07:03,873
+Equipment makers financing their own
+customers.
+
+122
+00:07:04,213 --> 00:07:09,836
+In 2025, Nvidia, the company whose chips
+power almost all of modern AI,
+
+123
+00:07:09,836 --> 00:07:14,746
+announced it would invest up to 100
+billion dollars in OpenAI.
+
+124
+00:07:15,086 --> 00:07:18,220
+OpenAI is one of Nvidia's biggest
+customers.
+
+125
+00:07:18,860 --> 00:07:20,460
+We'll come back to that.
+
+126
+00:07:21,700 --> 00:07:23,598
+But first, the second crash.
+
+127
+00:07:23,598 --> 00:07:26,446
+Because the next bubble wasn't about cash.
+
+128
+00:07:26,446 --> 00:07:29,633
+It was about something you couldn't see at
+all.
+
+129
+00:07:33,333 --> 00:07:36,866
+August 2005. Jackson Hole, Wyoming.
+
+130
+00:07:37,206 --> 00:07:41,772
+Every year the most powerful central
+bankers in the world meet here,
+
+131
+00:07:41,772 --> 00:07:46,740
+and this year the conference is a farewell
+celebration for Alan Greenspan.
+
+132
+00:07:47,080 --> 00:07:49,847
+The mood is warm. The economy is growing.
+
+133
+00:07:49,847 --> 00:07:52,546
+House prices have been rising for years.
+
+134
+00:07:52,886 --> 00:07:57,420
+Then an economist named Raghuram Rajan
+stands up to present a paper.
+
+135
+00:07:57,420 --> 00:08:01,820
+Its title is a question: “Has Financial
+Development Made the World
+
+136
+00:08:01,820 --> 00:08:02,620
+Riskier?”
+
+137
+00:08:02,760 --> 00:08:03,977
+His answer is yes.
+
+138
+00:08:03,977 --> 00:08:08,713
+Banks, he says, are being paid to take
+risks that only show up rarely,
+
+139
+00:08:08,713 --> 00:08:11,893
+and when they do show up, they can be
+enormous.
+
+140
+00:08:12,233 --> 00:08:17,149
+And those risks are being sliced up and
+passed around until nobody really
+
+141
+00:08:17,149 --> 00:08:18,900
+knows who is holding them.
+
+142
+00:08:19,240 --> 00:08:20,630
+The response is cold.
+
+143
+00:08:20,630 --> 00:08:23,478
+Larry Summers, a former Treasury
+Secretary,
+
+144
+00:08:23,478 --> 00:08:27,982
+tells the room he finds the paper's
+“slightly Luddite premise” to be
+
+145
+00:08:27,982 --> 00:08:29,306
+“largely misguided.”
+
+146
+00:08:30,446 --> 00:08:35,677
+Two years later, in July 2007, the head of
+Citigroup, Chuck Prince,
+
+147
+00:08:35,677 --> 00:08:39,580
+explains why his bank keeps lending into
+the boom.
+
+148
+00:08:39,920 --> 00:08:44,186
+“As long as the music is playing, you've
+got to get up and dance.”
+
+149
+00:08:45,026 --> 00:08:47,693
+The music stopped fourteen months later.
+
+150
+00:08:48,633 --> 00:08:54,567
+Lehman Brothers, the same bank where Ravi
+Suria had written his report,
+
+151
+00:08:54,567 --> 00:08:56,908
+collapsed in September 2008.
+
+152
+00:08:56,908 --> 00:08:59,833
+The S&P 500 fell by more than half.
+
+153
+00:09:00,173 --> 00:09:01,778
+Notice the difference.
+
+154
+00:09:01,778 --> 00:09:06,812
+In 2000, the danger was in plain sight:
+companies with no profits and
+
+155
+00:09:06,812 --> 00:09:07,906
+dwindling cash.
+
+156
+00:09:08,246 --> 00:09:12,558
+In 2008, the danger was debt, hidden
+inside the system,
+
+157
+00:09:12,558 --> 00:09:16,713
+sitting off the books where the numbers
+looked clean.
+
+158
+00:09:17,053 --> 00:09:19,016
+One bubble was made of stock.
+
+159
+00:09:19,016 --> 00:09:21,520
+The other was made of borrowed money.
+
+160
+00:09:21,860 --> 00:09:25,126
+And there's one more thing the two had in
+common.
+
+161
+00:09:25,466 --> 00:09:27,594
+Before the 2000 crash,
+
+162
+00:09:27,594 --> 00:09:34,073
+the Federal Reserve raised interest rates
+from 4.75 to 6.5 percent.
+
+163
+00:09:34,073 --> 00:09:41,133
+Before the 2008 crash, it raised them from
+1 percent all the way to 5.25.
+
+164
+00:09:41,473 --> 00:09:46,193
+Both times, the Fed was making money more
+expensive just as the bubble
+
+165
+00:09:46,193 --> 00:09:47,406
+needed more of it.
+
+166
+00:09:51,107 --> 00:09:52,640
+Which brings us to now.
+
+167
+00:09:52,980 --> 00:09:57,928
+In 2026 the five biggest cloud and AI
+companies, Microsoft, Amazon,
+
+168
+00:09:57,928 --> 00:09:59,849
+Alphabet, Meta and Oracle,
+
+169
+00:09:59,849 --> 00:10:05,314
+are on track to spend more than seven
+hundred billion dollars building AI.
+
+170
+00:10:05,654 --> 00:10:09,964
+That's about 2.4 percent of America's
+entire economy.
+
+171
+00:10:09,964 --> 00:10:13,217
+At the peak of the telecom boom in 2000,
+
+172
+00:10:13,217 --> 00:10:17,120
+that kind of spending reached about 1.2
+percent.
+
+173
+00:10:17,460 --> 00:10:19,888
+So this is already twice as big.
+
+174
+00:10:19,888 --> 00:10:24,895
+And forecasts compiled by the investment
+firm Apollo put it at 3.3
+
+175
+00:10:24,895 --> 00:10:26,260
+percent next year.
+
+176
+00:10:26,600 --> 00:10:29,134
+Here's where Barron's list comes back.
+
+177
+00:10:29,474 --> 00:10:33,641
+For years, these giants paid for AI out of
+their own pockets.
+
+178
+00:10:33,641 --> 00:10:37,740
+They made so much money elsewhere that
+they could afford it.
+
+179
+00:10:38,080 --> 00:10:42,480
+That's the main reason many experts said
+this wasn't 2000.
+
+180
+00:10:42,820 --> 00:10:44,172
+But that's changing.
+
+181
+00:10:44,172 --> 00:10:48,702
+Amazon's free cash flow over the past year
+swung from about fifteen
+
+182
+00:10:48,702 --> 00:10:52,420
+billion dollars positive to forty-two
+billion negative.
+
+183
+00:10:52,760 --> 00:10:55,585
+Alphabet's was negative last quarter.
+
+184
+00:10:55,585 --> 00:11:01,083
+And analysts expect the group as a whole
+to burn more cash than it makes
+
+185
+00:11:01,083 --> 00:11:01,883
+in 2027.
+
+186
+00:11:02,034 --> 00:11:03,451
+So they're borrowing.
+
+187
+00:11:03,451 --> 00:11:07,367
+And some of it never lands on their
+balance sheets at all.
+
+188
+00:11:07,707 --> 00:11:11,074
+Data centers are built through separate
+companies,
+
+189
+00:11:11,074 --> 00:11:14,374
+funded by private lenders, leased back for
+years.
+
+190
+00:11:14,714 --> 00:11:18,013
+In March, the Bank for International
+Settlements,
+
+191
+00:11:18,013 --> 00:11:21,447
+the central bank for central banks, gave
+it a name.
+
+192
+00:11:21,787 --> 00:11:22,920
+“Shadow borrowing.”
+
+193
+00:11:24,060 --> 00:11:26,050
+Then there are the customers.
+
+194
+00:11:26,050 --> 00:11:30,921
+OpenAI reached about fifty billion dollars
+in annual revenue by the end
+
+195
+00:11:30,921 --> 00:11:35,860
+of November, according to documents
+reported by The Wall Street Journal.
+
+196
+00:11:36,200 --> 00:11:37,079
+That's a lot.
+
+197
+00:11:37,079 --> 00:11:41,200
+It was also about twenty percent below its
+own internal plan.
+
+198
+00:11:41,540 --> 00:11:46,057
+Its adjusted operating loss in the third
+quarter alone was close to
+
+199
+00:11:46,057 --> 00:11:47,607
+eleven billion dollars.
+
+200
+00:11:47,947 --> 00:11:53,664
+And it has signed up for roughly 750
+billion dollars in computing power
+
+201
+00:11:53,664 --> 00:11:56,080
+through the end of the decade.
+
+202
+00:11:56,420 --> 00:12:00,523
+And in December, the Federal Reserve, now
+led by Kevin Warsh,
+
+203
+00:12:00,523 --> 00:12:04,020
+raised interest rates for the second time
+this year.
+
+204
+00:12:04,360 --> 00:12:10,604
+The ten-year Treasury yield had already
+touched 5.3 percent in October,
+
+205
+00:12:10,604 --> 00:12:12,627
+its highest since 2002.
+
+206
+00:12:12,967 --> 00:12:14,812
+Cash flow turning negative.
+
+207
+00:12:14,812 --> 00:12:16,589
+Debt moving off the books.
+
+208
+00:12:16,589 --> 00:12:18,980
+A key customer missing its targets.
+
+209
+00:12:18,980 --> 00:12:21,167
+And a Fed raising rates into it.
+
+210
+00:12:21,707 --> 00:12:24,551
+If you only read that paragraph,
+
+211
+00:12:24,551 --> 00:12:28,907
+you'd say this is 2000 and 2008 at the
+same time.
+
+212
+00:12:32,607 --> 00:12:35,092
+But that's not the whole picture.
+
+213
+00:12:35,092 --> 00:12:38,782
+And if this channel only told you the
+scary half,
+
+214
+00:12:38,782 --> 00:12:43,074
+we'd be doing what the hype did in 1999,
+just in reverse.
+
+215
+00:12:43,414 --> 00:12:44,878
+Start with price.
+
+216
+00:12:44,878 --> 00:12:51,080
+In March 2000, investors paid more than
+150 times Cisco's past earnings.
+
+217
+00:12:51,420 --> 00:12:53,268
+On December 10th this year,
+
+218
+00:12:53,268 --> 00:12:58,059
+Nvidia traded at under nine times what
+analysts expect it to earn next
+
+219
+00:12:58,059 --> 00:12:58,859
+year.
+
+220
+00:12:58,402 --> 00:13:01,687
+That's not what a bubble at its peak looks
+like.
+
+221
+00:13:02,027 --> 00:13:03,983
+The money is real, too.
+
+222
+00:13:03,983 --> 00:13:08,915
+Google's cloud business grew 103 percent
+in a single year.
+
+223
+00:13:08,915 --> 00:13:10,360
+Amazon's grew 39.
+
+224
+00:13:10,700 --> 00:13:13,794
+These aren't startups with ten months of
+cash.
+
+225
+00:13:13,794 --> 00:13:18,434
+They're some of the most profitable
+companies that have ever existed.
+
+226
+00:13:18,774 --> 00:13:22,536
+Even the famous warning signs are argued
+over.
+
+227
+00:13:22,536 --> 00:13:28,260
+The Shiller CAPE ratio, a classic measure
+of how expensive stocks are,
+
+228
+00:13:28,260 --> 00:13:30,632
+stood at about 38 this month.
+
+229
+00:13:30,632 --> 00:13:32,840
+In December 1999 it hit 44.
+
+230
+00:13:33,180 --> 00:13:37,647
+But in a paper called “The CAPE That Cried
+Wolf,” a Federal Reserve
+
+231
+00:13:37,647 --> 00:13:42,514
+economist argues the measure is distorted
+by how modern companies account
+
+232
+00:13:42,514 --> 00:13:44,180
+for things like research.
+
+233
+00:13:44,520 --> 00:13:49,200
+His corrected measure says the headline
+number makes stocks look more
+
+234
+00:13:49,200 --> 00:13:51,302
+expensive than they really are.
+
+235
+00:13:51,302 --> 00:13:52,387
+Still expensive.
+
+236
+00:13:52,727 --> 00:13:55,599
+And the market has already had a scare.
+
+237
+00:13:55,599 --> 00:13:57,808
+After the Fed's December hike,
+
+238
+00:13:57,808 --> 00:14:02,963
+the S&P 500 fell almost twelve percent
+below its October record before
+
+239
+00:14:02,963 --> 00:14:03,994
+bouncing back.
+
+240
+00:14:04,834 --> 00:14:06,500
+So here's my honest read.
+
+241
+00:14:06,840 --> 00:14:09,018
+This doesn't look like 2008.
+
+242
+00:14:09,018 --> 00:14:14,307
+Back then, the debt sat with millions of
+ordinary homeowners and the
+
+243
+00:14:14,307 --> 00:14:16,174
+banks that lent to them.
+
+244
+00:14:16,514 --> 00:14:21,447
+Today the core of the AI boom is funded by
+giants with enormous profits.
+
+245
+00:14:21,787 --> 00:14:25,509
+But at the edges, it is starting to look
+like 2000.
+
+246
+00:14:25,509 --> 00:14:28,720
+The companies that borrow to rent out
+chips.
+
+247
+00:14:29,060 --> 00:14:33,225
+The private lenders financing data centers
+through side doors.
+
+248
+00:14:33,225 --> 00:14:37,860
+The customers whose spending depends on
+raising more money next year.
+
+249
+00:14:38,200 --> 00:14:42,861
+If there's a crash, it probably won't
+start with Microsoft or Google.
+
+250
+00:14:42,861 --> 00:14:46,035
+It will start where Barron's would have
+looked.
+
+251
+00:14:46,035 --> 00:14:48,467
+With whoever runs out of cash first.
+
+252
+00:14:48,807 --> 00:14:52,140
+So instead of watching prices, watch three
+things.
+
+253
+00:14:52,480 --> 00:14:55,248
+One. Free cash flow at the big five.
+
+254
+00:14:55,248 --> 00:14:58,015
+If it really turns negative in 2027,
+
+255
+00:14:58,015 --> 00:15:01,014
+the cushion everyone counts on is gone.
+
+256
+00:15:01,354 --> 00:15:02,812
+Two. Who's lending.
+
+257
+00:15:02,812 --> 00:15:06,188
+When the money shifts from profits to
+bonds,
+
+258
+00:15:06,188 --> 00:15:09,718
+and from bonds to private deals off the
+books,
+
+259
+00:15:09,718 --> 00:15:12,020
+that's the 2008 part arriving.
+
+260
+00:15:12,360 --> 00:15:14,522
+Three. The weakest big customer.
+
+261
+00:15:14,522 --> 00:15:19,049
+When the companies buying the chips start
+missing their own revenue
+
+262
+00:15:19,049 --> 00:15:22,427
+plans, ask how many months of cash they
+have left.
+
+263
+00:15:23,367 --> 00:15:29,127
+In 1996, Greenspan asked how we'd know
+when exuberance had gone too far.
+
+264
+00:15:29,127 --> 00:15:32,967
+Greg Kyle answered it in 2000 with a
+calculator.
+
+265
+00:15:33,307 --> 00:15:37,374
+Not “is it expensive?” But “how long until
+the money runs out?”
+
+266
+00:15:38,614 --> 00:15:40,917
+History doesn't tell you the date.
+
+267
+00:15:40,917 --> 00:15:42,747
+It tells you where to look.
+
+268
+00:15:43,087 --> 00:15:45,578
+If you want to see what happens next,
+
+269
+00:15:45,578 --> 00:15:49,954
+from the people who lived the last time,
+subscribe to Era Mirror.

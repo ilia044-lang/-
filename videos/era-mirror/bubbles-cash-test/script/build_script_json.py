@@ -79,7 +79,7 @@ S = [
   ("They lent their own customers the money to buy it.", None),
   ("Lucent, one of the biggest equipment makers in America, had about 8.1 billion dollars in these financing commitments.", "Lucent, one of the biggest equipment makers in America, had about eight point one billion dollars in these financing commitments."),
   ("When the boom ended, many of those customers went bankrupt. Lucent wrote off about 3.5 billion dollars in loans to customers who couldn't pay,", "When the boom ended, many of those customers went bankrupt. Lucent wrote off about three and a half billion dollars in loans to customers who couldn't pay,"),
-  ("and by 2002 its revenue had fallen by more than two thirds. In 2006 it disappeared into a merger.", "and by two thousand and two its revenue had fallen by more than two thirds. In two thousand and six it disappeared into a merger."),
+  ("and by 2002 its revenue had fallen by more than half. In 2006 it disappeared into a merger.", "and by two thousand and two its revenue had fallen by more than half. In two thousand and six it disappeared into a merger."),
   ("Cisco, the company whose routers ran the internet, briefly became the most valuable company on Earth, worth about 555 billion dollars.", "Cisco, the company whose routers ran the internet, briefly became the most valuable company on Earth, worth about five hundred and fifty-five billion dollars."),
   ("Investors paid more than 150 times its earnings. By the fall of 2002, the stock had lost almost ninety percent.", "Investors paid more than a hundred and fifty times its earnings. By the fall of two thousand and two, the stock had lost almost ninety percent."),
   ("Now hold that picture. Equipment makers financing their own customers.", None),

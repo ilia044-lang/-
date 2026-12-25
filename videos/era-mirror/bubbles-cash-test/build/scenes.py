@@ -542,16 +542,16 @@ def c4(sc):
     sc.to(ids["b"], l(6) + 1.2, 1.2, {"opacity": 0.12})
     sc.to(ids["arc2"], l(6) + 1.2, 1.2, {"opacity": 0.12})
     sc.js.append(f'tl.to("#{neg}",{{opacity:1,duration:0.5}},{l(6) + 2.6:.3f});')
-    sc.chip(l(5) + 2.4, l(7), "Lucent annual reports, FY2000 to FY2002")
+    sc.chip(l(5) + 2.4, l(8), "Lucent annual reports, FY2000 to FY2002")
     sc.shot(l(7), l(8), '<div class="bg"></div>' + sc.text("LUCENT", 0, 230, 120, "anton cr", 1920, "center", t=l(7))
-            + sc.text("REVENUE BY 2002", 560, 470, 50, "lab gy", 800, t=l(7) + 0.4) + sc.text("\u2212\u2154", 1100, 420, 150, "anton rd", 400, t=l(7) + 1.0)
+            + sc.text("REVENUE, 2000 TO 2002", 400, 470, 50, "lab gy", 700, "right", t=l(7) + 0.4) + sc.text("\u221257%", 1140, 410, 150, "anton rd", 500, t=l(7) + 1.0)
             + sc.text("2006: MERGED INTO ALCATEL", 0, 760, 60, "anton gy", 1920, "center", t=e(7) - 1.6))
     # Cisco
     v = sc.uid("cs")
     inner = ('<div class="bg"></div>' + sc.text("CISCO \u00b7 MARCH 2000", 0, 180, 50, "lab gy", 1920, "center", t=l(8))
              + f'<div class="ab" style="left:0;top:270px;width:1920px;text-align:center">{odo_line(sc, "$", "555", " BILLION", l(8) + 2.6, 170, "anton cr")}</div>'
              + sc.text("#1 MOST VALUABLE COMPANY ON EARTH", 0, 490, 50, "lab am", 1920, "center", t=e(8) - 1.4)
-             + sc.text("150\u00d7 EARNINGS", 300, 680, 110, "anton am", 700, "center", t=l(9) + 0.4)
+             + sc.text(">150\u00d7 EARNINGS", 300, 680, 110, "anton am", 700, "center", t=l(9) + 0.4)
              + sc.text("\u221287% BY OCT 2002", 960, 680, 110, "anton rd", 760, "center", t=e(9) - 1.6))
     sc.shot(l(8), l(10), inner)
     # the rhyme: same loop, Nvidia / OpenAI
@@ -769,10 +769,10 @@ def c7(sc):
     sc.shot(l(1) - 0.3, l(2), '<div class="bg"></div>' + sc.text("THE OTHER HALF", 0, 440, 150, "anton cr", 1920, "center", t=l(1) + 1.0))
     # P/E bars
     inner = ('<div class="bg"></div>' + sc.text("PRICE / EARNINGS", 300, 90, 40, "lab gy")
-             + bars(sc, [("CISCO \u00b7 MARCH 2000", 150, GREY, "150\u00d7", False), ("NVIDIA \u00b7 DEC 10, 2026", 8.7, AMBER, "8.7\u00d7", False)], 420, 330, 1080, 500, l(2) + 1.6, step=l(3) - l(2) + 0.4, vmax=150)
+             + bars(sc, [("CISCO \u00b7 MARCH 2000", 150, GREY, ">150\u00d7", False), ("NVIDIA \u00b7 DEC 10, 2026", 8.7, AMBER, "UNDER 9\u00d7", False)], 420, 330, 1080, 500, l(2) + 1.6, step=l(3) - l(2) + 0.4, vmax=150)
              + sc.text("CISCO: PAST EARNINGS \u00b7 NVIDIA: NEXT YEAR\u2019S EXPECTED EARNINGS", 0, 950, 30, "lab gy", 1920, "center", t=l(3) + 1.0))
     sc.shot(l(2), l(4), inner, tint=False)
-    sc.chip(l(3) + 1.0, l(4), "Analyst estimates, Dec 10, 2026 close")
+    sc.chip(l(3) + 1.0, l(4), "Forward P/E from analyst estimates (TIKR; 24/7 Wall St.), Dec 2026")
     inner = ('<div class="bg"></div>' + sc.text("GOOGLE CLOUD", 200, 300, 60, "lab gy", 700, "center", t=l(4) + 0.6) + sc.text("+103%", 200, 380, 220, "anton am", 700, "center", t=l(4) + 1.2)
              + sc.text("AWS", 1020, 300, 60, "lab gy", 700, "center", t=e(4) - 1.6) + sc.text("+39%", 1020, 380, 220, "anton am", 700, "center", t=e(4) - 1.2)
              + sc.text("YEAR OVER YEAR \u00b7 Q3 2026", 0, 700, 40, "lab gy", 1920, "center", t=l(4) + 1.4))
