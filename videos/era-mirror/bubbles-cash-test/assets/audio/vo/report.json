@@ -87,7 +87,8 @@
  "c1_08": {
   "score": 0.727,
   "dur": 2.48,
-  "heard": "and it didn't matter, and it didn't."
+  "heard": "and it didn't matter, and it didn't.",
+  "note": "repeated tail trimmed at word boundary (Whisper word timings); now heard: and it didn't matter."
  },
  "c1_09": {
   "score": 1.0,
@@ -237,7 +238,8 @@
  "c3_09": {
   "score": 0.75,
   "dur": 1.72,
-  "heard": "both of them, both of"
+  "heard": "both of them, both of",
+  "note": "repeated tail trimmed at word boundary (Whisper word timings); now heard: both of them."
  },
  "c3_10": {
   "score": 0.941,
@@ -288,5 +290,20 @@
   "score": 1.0,
   "dur": 3.96,
   "heard": "They lent their own customers the money to buy it."
+ },
+ "c4_05": {
+  "score": 0.974,
+  "dur": 7.64,
+  "heard": "Lucent, one of the biggest equipment makers in America, had about $8.1 billion in these  financing commitments."
+ },
+ "c4_06": {
+  "score": 0.963,
+  "dur": 9.04,
+  "heard": "When the boom ended, many of those customers went bankrupt.  Lucent rode off about three and a half billion dollars  in loans to customers who couldn't pay."
+ },
+ "c4_07": {
+  "score": 1.0,
+  "dur": 8.2,
+  "heard": "and by 2002 its revenue had fallen by more than two-thirds.  In 2006, it disappeared into a merger."
  }
 }
