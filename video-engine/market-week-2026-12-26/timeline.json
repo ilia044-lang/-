@@ -1,0 +1,676 @@
+{
+ "lines": [
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw26/vo/line0.wav",
+   "dur": 13.184,
+   "text": "Monday, Congress voted three hundred thirty-one to zero to cut China off from America's best A I chips. By Tuesday's close, chip stocks were sliding. Cadence lost almost fourteen percent in one day.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 6.893157360406091,
+     "cap": "{331\u20130}"
+    },
+    {
+     "a": 6.893157360406091,
+     "b": 13.184,
+     "cap": "CADENCE {\u221213.9%}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw26/vo/line1.wav",
+   "dur": 13.994666666666667,
+   "text": "And yet the Dow closed back above fifty thousand. The S and P had its best close since mid-November. Then on Christmas Eve, Trump said he'll sign the bill. And China is reportedly weighing its answer: rare earths.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 6.459076923076924,
+     "cap": "DOW {50,539}"
+    },
+    {
+     "a": 6.459076923076924,
+     "b": 13.994666666666667,
+     "cap": "CHINA'S ANSWER: | {RARE EARTHS}?"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw26/vo/line2.wav",
+   "dur": 12.522666666666666,
+   "text": "So, is the chip war about to get worse, right as the market rallies into the new year? Here's the week, the Trump and China story, next week day by day, and four stocks breaking out on the charts.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 5.5228170940170935,
+     "cap": "CHIP WAR | {2.0}?"
+    },
+    {
+     "a": 5.5228170940170935,
+     "b": 12.522666666666666,
+     "cap": "4 {BREAKOUTS}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw26/vo/line3.wav",
+   "dur": 15.061333333333334,
+   "text": "First, the scoreboard. A short week, three and a half sessions. The S and P five hundred rose one point eight percent, to seven thousand, four hundred thirty-one. The Dow, up one point nine. The Nasdaq, up one point two.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 4.6286048780487805,
+     "cap": ""
+    },
+    {
+     "a": 4.6286048780487805,
+     "b": 10.873547967479675,
+     "cap": "S&P {+1.8%}"
+    },
+    {
+     "a": 10.873547967479675,
+     "b": 15.061333333333334,
+     "cap": "DOW {+1.9%} \u00b7 NASDAQ {+1.2%}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw26/vo/line4.wav",
+   "dur": 13.973333333333333,
+   "text": "The fear gauge kept falling. The V I X closed at fourteen point eight, its lowest close since September. The S and P is back above its two hundred day average, and about five percent from its October record.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 7.126399999999999,
+     "cap": "VIX {14.8}"
+    },
+    {
+     "a": 7.126399999999999,
+     "b": 13.973333333333333,
+     "cap": "{\u22125%} FROM RECORD"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw26/vo/line5.wav",
+   "dur": 22.656,
+   "text": "But look under the hood. This was not a chip rally. It was the opposite. The semiconductor index fell four point four percent for the week. The chip design software makers got hit hardest. Cadence, down almost fourteen percent. Synopsys, down eleven and a half. The equipment makers, Applied Materials, KLA and Lam, all lost about nine percent.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 4.7836715542522,
+     "cap": "NOT A {CHIP} RALLY"
+    },
+    {
+     "a": 4.7836715542522,
+     "b": 9.168703812316714,
+     "cap": "CHIPS {\u22124.4%}"
+    },
+    {
+     "a": 9.168703812316714,
+     "b": 17.20792961876833,
+     "cap": "CDNS {\u221213.8%} \u00b7 SNPS {\u221211.5%}"
+    },
+    {
+     "a": 17.20792961876833,
+     "b": 22.656,
+     "cap": "TOOLS {\u22129%}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw26/vo/line6.wav",
+   "dur": 13.610666666666667,
+   "text": "So where did the money go? Into the giants. Amazon and Alphabet up almost four percent. Meta and Microsoft, more than three. Communication services and energy led the sectors. Tech was the worst.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 8.699601374570447,
+     "cap": "MEGA CAPS {+3\u20134%}"
+    },
+    {
+     "a": 8.699601374570447,
+     "b": 13.610666666666667,
+     "cap": "TECH {LAST}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw26/vo/line7.wav",
+   "dur": 9.536,
+   "text": "Bitcoin climbed about seven and a half percent, back near forty-nine thousand. Gold slipped one percent. Oil was flat, around eighty-one dollars.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 9.536,
+     "cap": "BTC {~$49K} \u00b7 GOLD {\u22120.9%}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw26/vo/line8.wav",
+   "dur": 10.304,
+   "text": "And the bond market didn't celebrate. The ten-year Treasury yield ended the week at five point zero three percent. That's because of Wednesday's inflation report.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 7.296,
+     "cap": "10-YEAR {5.03%}"
+    },
+    {
+     "a": 7.296,
+     "b": 10.304,
+     "cap": ""
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw26/vo/line9.wav",
+   "dur": 20.778666666666666,
+   "text": "Core P C E, the Fed's favorite inflation gauge, rose two tenths in November. That was expected. But from a year ago it's up three point four percent, the highest in about three years. After the report, futures traders put the odds of a Fed rate hike on January twenty-seventh at about eighty-five percent.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 6.514763476347635,
+     "cap": "CORE PCE {+0.2%}"
+    },
+    {
+     "a": 6.514763476347635,
+     "b": 12.480915291529154,
+     "cap": "{3.4%} Y/Y"
+    },
+    {
+     "a": 12.480915291529154,
+     "b": 20.778666666666666,
+     "cap": "JAN HIKE ODDS {~85%}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw26/vo/line10.wav",
+   "dur": 2.3466666666666667,
+   "text": "Now, the story that ran the whole week.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 2.3466666666666667,
+     "cap": ""
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw26/vo/line11.wav",
+   "dur": 16.405333333333335,
+   "text": "It's called the Export Controls Modernization Act. A package of five bills in one. It blocks the most advanced A I chips from China, cracks down on smuggling, raises penalties, and pushes allies to match U S limits on chipmaking machines.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 5.676106891701829,
+     "cap": "EXPORT CONTROLS | {MODERNIZATION ACT}"
+    },
+    {
+     "a": 5.676106891701829,
+     "b": 16.405333333333335,
+     "cap": "CHIPS \u00b7 {TOOLS} \u00b7 ALLIES"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw26/vo/line12.wav",
+   "dur": 8.661333333333333,
+   "text": "The Senate passed it on Sunday without objection. On Monday the House voted three hundred thirty-one to zero. Not one member voted no.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 7.098385964912281,
+     "cap": "SENATE {\u2713} \u00b7 HOUSE {331\u20130}"
+    },
+    {
+     "a": 7.098385964912281,
+     "b": 8.661333333333333,
+     "cap": ""
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw26/vo/line13.wav",
+   "dur": 10.56,
+   "text": "Tuesday, Beijing answered. China's commerce ministry said the U S is overstretching the concept of national security, and warned it will take countermeasures.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 10.56,
+     "cap": "\"{COUNTERMEASURES}\""
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw26/vo/line14.wav",
+   "dur": 17.130666666666666,
+   "text": "Then Trump himself seemed to hesitate. Asked if he'd sign, he said: we'll see, I'm looking at it now. He told the Wall Street Journal it could drive chip stocks down very substantially. And in a text message he warned it would likely cause a large-scale trade war, and worse.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 6.314588807785888,
+     "cap": "\"WE'LL {SEE}\""
+    },
+    {
+     "a": 6.314588807785888,
+     "b": 17.130666666666666,
+     "cap": "\"LARGE-SCALE | {TRADE WAR}\""
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw26/vo/line15.wav",
+   "dur": 13.888,
+   "text": "That's when chip stocks broke. Nvidia fell four point six percent on Tuesday. Cadence fell almost fourteen, its worst day since two thousand eight. Lam, Applied and KLA lost about six percent each.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 10.416,
+     "cap": "NVDA {\u22124.6%} \u00b7 CDNS {\u221213.9%}"
+    },
+    {
+     "a": 10.416,
+     "b": 13.888,
+     "cap": ""
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw26/vo/line16.wav",
+   "dur": 17.6,
+   "text": "Wednesday, Reuters reported that China is weighing broader rare earth export curbs, possibly even an outright ban. Rare earths are the metals inside magnets, motors, missiles and chip tools. Today China requires licenses for seven of the seventeen.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 8.123076923076924,
+     "cap": "REUTERS: | {RARE EARTH BAN}?"
+    },
+    {
+     "a": 8.123076923076924,
+     "b": 17.6,
+     "cap": "{7 OF 17} LICENSED"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw26/vo/line17.wav",
+   "dur": 13.802666666666667,
+   "text": "Watch what American rare earth stocks did. M P Materials jumped about eighteen percent for the week. U S A Rare Earth, almost twenty. When traders fear a Chinese ban, they buy whoever can mine it here.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 9.178773333333334,
+     "cap": "MP {+18%} \u00b7 USAR {+20%}"
+    },
+    {
+     "a": 9.178773333333334,
+     "b": 13.802666666666667,
+     "cap": ""
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw26/vo/line18.wav",
+   "dur": 16.72533333333333,
+   "text": "The same Wednesday, a twist. Treasury Secretary Scott Bessent and trade representative Jamieson Greer extended the U S China trade truce by six months. It was set to expire January tenth. Now it runs to July tenth, twenty twenty-seven.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 10.792843304843304,
+     "cap": "TRUCE {+6 MONTHS}"
+    },
+    {
+     "a": 10.792843304843304,
+     "b": 16.72533333333333,
+     "cap": "NEW END: {JUL 10, 2027}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw26/vo/line19.wav",
+   "dur": 15.658666666666667,
+   "text": "That truce, from the Busan deal last year, caps tariffs and keeps Chinese critical minerals flowing. Beijing said it meets the expectations of people in both countries. That's a big reason the Dow could close above fifty thousand the same day.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 10.870479338842976,
+     "cap": "TARIFF CAP \u00b7 {MINERALS}"
+    },
+    {
+     "a": 10.870479338842976,
+     "b": 15.658666666666667,
+     "cap": ""
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw26/vo/line20.wav",
+   "dur": 12.736,
+   "text": "Then, on Christmas Eve, Trump told N B C: I'm going to sign it. I won't veto it. We can live with it. As of Friday, it's still not signed. And he said a lot of the details are up to the president.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 6.596594871794872,
+     "cap": "\"I'M GOING TO {SIGN} IT\""
+    },
+    {
+     "a": 6.596594871794872,
+     "b": 12.736,
+     "cap": "NOT SIGNED {YET}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw26/vo/line21.wav",
+   "dur": 5.0986666666666665,
+   "text": "So what does a signature mean for your chip stocks? Not the same thing for all of them.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 5.0986666666666665,
+     "cap": "NOT THE {SAME} FOR ALL"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw26/vo/line22.wav",
+   "dur": 19.050666666666668,
+   "text": "Start with Nvidia. Its forecast for this quarter already assumes zero China data center revenue. C F O Colette Kress said so in November. You can't lose sales you already gave up. That's why Nvidia won back almost all of Tuesday's drop on Wednesday, and ended the week up slightly.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 9.321219047619048,
+     "cap": "NVIDIA CHINA FORECAST: {$0}"
+    },
+    {
+     "a": 9.321219047619048,
+     "b": 19.050666666666668,
+     "cap": "NVDA WEEK {+0.4%}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw26/vo/line23.wav",
+   "dur": 18.474666666666668,
+   "text": "The toolmakers are different. KLA gets about thirty percent of its revenue from China. A S M L in the Netherlands has the same problem. The Dutch prime minister reportedly told Trump it's a bad, bad bill. A S M L fell six percent this week. A M D, six as well.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 9.629652509652509,
+     "cap": "KLA {~30%} CHINA"
+    },
+    {
+     "a": 9.629652509652509,
+     "b": 18.474666666666668,
+     "cap": "ASML {\u22126.3%} \u00b7 AMD {\u22126.2%}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw26/vo/line24.wav",
+   "dur": 17.642666666666667,
+   "text": "Put the chip E T F on the chart. S M H lost four point seven percent this week, while the S and P rose almost two. That gap is the market pricing the bill. A signature mostly confirms what's already in the price. The real risk is what China does next.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 7.8889972899729,
+     "cap": "SMH {\u22124.7%} \u00b7 S&P {+1.8%}"
+    },
+    {
+     "a": 7.8889972899729,
+     "b": 17.642666666666667,
+     "cap": "RISK: {CHINA'S NEXT MOVE}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw26/vo/line25.wav",
+   "dur": 11.2,
+   "text": "Here's how I'd frame it. If China only talks, the beaten-down toolmakers have room to bounce. If Beijing actually limits rare earths, the selling could spread past chips.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 11.2,
+     "cap": "TALK = {BOUNCE} \u00b7 | BAN = {SPREAD}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw26/vo/line26.wav",
+   "dur": 4.714666666666667,
+   "text": "Now, next week. Four trading days, and the last one of twenty twenty-six.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 4.714666666666667,
+     "cap": "{4} TRADING DAYS"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw26/vo/line27.wav",
+   "dur": 13.141333333333334,
+   "text": "Monday, the advance trade balance. Tuesday, Case-Shiller home prices. Wednesday is the main event. At two p.m. Eastern, the Fed releases the minutes of its December meeting, the one where it hiked.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 4.626285714285714,
+     "cap": "MON TRADE \u00b7 TUE {HOMES}"
+    },
+    {
+     "a": 4.626285714285714,
+     "b": 13.141333333333334,
+     "cap": "WED {2 PM ET} \u00b7 FED MINUTES"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw26/vo/line28.wav",
+   "dur": 15.146666666666667,
+   "text": "The minutes show how split the committee is under Kevin Warsh. A hawkish tone backs that January hike, and the ten-year above five percent. Thursday, jobless claims, and New Year's Eve. Friday, New Year's Day, markets are closed.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 9.234152046783626,
+     "cap": "HAWKISH = {JAN HIKE}"
+    },
+    {
+     "a": 9.234152046783626,
+     "b": 15.146666666666667,
+     "cap": "THU CLAIMS \u00b7 FRI {CLOSED}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw26/vo/line29.wav",
+   "dur": 14.848,
+   "text": "No S and P five hundred company reports earnings, and there are no Fed speakers on the calendar. Thin volume means bigger moves on any headline. And the two headlines that matter: Trump's signature, and Beijing's reply.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 9.488234146341464,
+     "cap": "THIN {VOLUME}"
+    },
+    {
+     "a": 9.488234146341464,
+     "b": 14.848,
+     "cap": "{SIGNATURE} + {REPLY}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw26/vo/line30.wav",
+   "dur": 11.413333333333334,
+   "text": "The Santa Claus window is open. It's the last five trading days of the year plus the first two of January. So far, the S and P is up seven tenths of a percent in it.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 11.413333333333334,
+     "cap": "SANTA WINDOW {+0.7%}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw26/vo/line31.wav",
+   "dur": 12.629333333333333,
+   "text": "Now, the charts. Four stocks with clean breakout setups. This is education, not a buy list. For each one: the resistance line, the breakout, the volume, and the level that says I'm wrong.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 6.178867383512545,
+     "cap": "EDUCATION, | NOT A {BUY LIST}"
+    },
+    {
+     "a": 6.178867383512545,
+     "b": 12.629333333333333,
+     "cap": "LEVEL \u00b7 VOLUME \u00b7 {STOP}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw26/vo/line32.wav",
+   "dur": 14.549333333333333,
+   "text": "Number one: Cisco. In June it topped out near one hundred thirty. Then it fell thirty-one percent, to ninety in November. It climbed all the way back, and on December eighteenth it closed above that June high, at a record.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 7.965924585218704,
+     "cap": "CISCO {$130 \u2192 $90}"
+    },
+    {
+     "a": 7.965924585218704,
+     "b": 14.549333333333333,
+     "cap": "BREAKOUT {$130.97}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw26/vo/line33.wav",
+   "dur": 13.866666666666667,
+   "text": "The volume is what makes it real. Eighty-four million shares that day, almost four times the normal. It has held above the old high for four sessions. A close back below about one twenty-nine would break the setup.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 6.510172143974962,
+     "cap": "VOLUME {3.8\u00d7}"
+    },
+    {
+     "a": 6.510172143974962,
+     "b": 13.866666666666667,
+     "cap": "WRONG BELOW {~$129}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw26/vo/line34.wav",
+   "dur": 21.888,
+   "text": "Number two: Arista Networks. Its October high was two seventeen. On December seventeenth it closed above it, and the next day it followed through on almost twice normal volume. But it's already eight percent above the breakout. Chasing here is the classic mistake. The textbook entry is a pullback toward two seventeen to two twenty.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 11.603277108433737,
+     "cap": "ARISTA {>$217}"
+    },
+    {
+     "a": 11.603277108433737,
+     "b": 21.888,
+     "cap": "DON'T {CHASE}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw26/vo/line35.wav",
+   "dur": 18.325333333333333,
+   "text": "Number three: Visa. It broke above its November high of four forty-two on Christmas Eve. But that was a half day, on less than a third of normal volume. A breakout without volume isn't confirmed yet. I want to see a strong close above four forty-two on real volume.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 6.108444444444444,
+     "cap": "VISA {>$442}"
+    },
+    {
+     "a": 6.108444444444444,
+     "b": 18.325333333333333,
+     "cap": "NO VOLUME = {NOT YET}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw26/vo/line36.wav",
+   "dur": 21.674666666666667,
+   "text": "Number four is still at the door: Verizon. Its September high was fifty-one sixty-seven. Thursday it closed at fifty-one twenty-nine. Since its October low, it has made higher lows. A close above fifty-one sixty-seven on strong volume would trigger it. Below the December eighteenth gap, near forty-eight fifty, it fails.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 9.008533333333334,
+     "cap": "VERIZON {$51.67}?"
+    },
+    {
+     "a": 9.008533333333334,
+     "b": 21.674666666666667,
+     "cap": "TRIGGER {>$51.67}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw26/vo/line37.wav",
+   "dur": 10.048,
+   "text": "Notice what these four have in common. Networking for A I data centers, payments, telecom. None of them is a chip stock that lives or dies on China.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 10.048,
+     "cap": "NOT {CHINA} CHIP STOCKS"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw26/vo/line38.wav",
+   "dur": 18.496,
+   "text": "My plan for the last week of the year: I'm watching three things. The signature. Beijing's answer on rare earths. And the ten-year at five percent. If China only talks and yields cool, the chip selloff looks overdone. If rare earths get cut, I want to be out of the stocks that need them.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 9.473560975609756,
+     "cap": "SIGNATURE \u00b7 CHINA \u00b7 {5%}"
+    },
+    {
+     "a": 9.473560975609756,
+     "b": 18.496,
+     "cap": ""
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw26/vo/line39.wav",
+   "dur": 7.253333333333333,
+   "text": "Will China really hit back with rare earths? Tell me yes or no in the comments. This is not financial advice.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 5.305679012345679,
+     "cap": "RARE EARTHS: | {YES} OR {NO}?"
+    },
+    {
+     "a": 5.305679012345679,
+     "b": 7.253333333333333,
+     "cap": "NOT FINANCIAL ADVICE"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/mw26/vo/line40.wav",
+   "dur": 5.546666666666667,
+   "text": "Subscribe to Market Mind for the next weekly breakdown. See you in twenty twenty-seven.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 5.546666666666667,
+     "cap": ""
+    }
+   ]
+  }
+ ]
+}
