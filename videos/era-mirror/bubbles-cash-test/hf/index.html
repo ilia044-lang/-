@@ -17,15 +17,22 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="104.000" data-width="1920" data-height="1080">
-      <div id="c4" data-composition-id="c4" data-composition-src="compositions/c4.html" data-start="0.000" data-duration="104.000" data-track-index="1" data-width="1920" data-height="1080" style="z-index:1"></div>
-      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-media-start="343.460" data-duration="104.000" data-track-index="40" data-volume="1"></audio>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="954.739" data-width="1920" data-height="1080">
+      <div id="c0" data-composition-id="c0" data-composition-src="compositions/c0.html" data-start="0.000" data-duration="72.280" data-track-index="1" data-width="1920" data-height="1080" style="z-index:1"></div>
+      <div id="c1" data-composition-id="c1" data-composition-src="compositions/c1.html" data-start="72.280" data-duration="80.670" data-track-index="2" data-width="1920" data-height="1080" style="z-index:2"></div>
+      <div id="c2" data-composition-id="c2" data-composition-src="compositions/c2.html" data-start="152.950" data-duration="102.520" data-track-index="3" data-width="1920" data-height="1080" style="z-index:3"></div>
+      <div id="c3" data-composition-id="c3" data-composition-src="compositions/c3.html" data-start="255.470" data-duration="87.990" data-track-index="4" data-width="1920" data-height="1080" style="z-index:4"></div>
+      <div id="c4" data-composition-id="c4" data-composition-src="compositions/c4.html" data-start="343.460" data-duration="104.000" data-track-index="5" data-width="1920" data-height="1080" style="z-index:5"></div>
+      <div id="c5" data-composition-id="c5" data-composition-src="compositions/c5.html" data-start="447.460" data-duration="135.840" data-track-index="6" data-width="1920" data-height="1080" style="z-index:6"></div>
+      <div id="c6" data-composition-id="c6" data-composition-src="compositions/c6.html" data-start="583.300" data-duration="159.399" data-track-index="7" data-width="1920" data-height="1080" style="z-index:7"></div>
+      <div id="c7" data-composition-id="c7" data-composition-src="compositions/c7.html" data-start="742.699" data-duration="212.040" data-track-index="8" data-width="1920" data-height="1080" style="z-index:8"></div>
+      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="954.739" data-track-index="40" data-volume="1"></audio>
       <div id="grain" style="position:absolute;left:-60px;top:-60px;width:2040px;height:1200px;background:url(assets/img/grain.png);opacity:.045;mix-blend-mode:overlay;z-index:990;pointer-events:none"></div>
       <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 60%,rgba(0,0,0,.28) 100%);z-index:991;pointer-events:none"></div>
     </div>
     <script>
       window.__timelines = window.__timelines || {};
-      (function(){ var tl = gsap.timeline({ paused: true }); tl.to("#grain",{x:43,y:-29,duration:104.000,ease:"steps(1248)"},0); window.__timelines["main"] = tl; })();
+      (function(){ var tl = gsap.timeline({ paused: true }); tl.to("#grain",{x:43,y:-29,duration:954.739,ease:"steps(11456)"},0); window.__timelines["main"] = tl; })();
     </script>
   </body>
 </html>

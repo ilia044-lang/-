@@ -34,7 +34,8 @@ SHORTS = {
     "a": dict(
         out="bubbles_short_a_burning_up",
         audio=[(1.25, 20.30), (158.40, 162.85), (186.05, 203.85), (232.15, 239.85)],
-        edl=[(1.25, 20.30), (158.40, 162.85), (186.05, 203.85), (232.15, 239.85)],
+        # picture skips the 5-frame tails of the previous film shots (cuts at 186.20 and 232.30)
+        edl=[(1.25, 20.30), (158.40, 163.00), (186.27, 203.92), (232.37, 240.07)],
         band1="MARCH 20, 2000 \u00b7 \u201cBURNING UP\u201d",
         band2=[(0, 160, "MAGAZINE PAGE AND LIST ARE RECREATIONS"), (160, 230, "RESEARCH: PEGASUS RESEARCH INTERNATIONAL"),
                (230, 999, "NASDAQ COMPOSITE \u00b7 SOURCE: FRED")],
@@ -43,7 +44,8 @@ SHORTS = {
     "b": dict(
         out="bubbles_short_b_vendor_financing",
         audio=[(365.75, 370.05), (370.05, 387.40), (415.55, 436.40)],
-        edl=[(365.75, 370.05), (370.05, 387.40), (415.55, 436.40)],
+        # picture: hold the Lucent loop 0.15 s longer so the Cisco shot (hard cut at 415.65) never flashes
+        edl=[(365.75, 370.05), (370.05, 387.55), (415.80, 436.50)],
         band1="VENDOR FINANCING \u00b7 2000 AND NOW",
         band2=[(0, 400, "LUCENT \u00b7 ANNUAL REPORTS, FY2000 TO FY2002"), (400, 999, "NVIDIA AND OPENAI \u00b7 ANNOUNCED SEPT 22, 2025")],
         cover="b",
