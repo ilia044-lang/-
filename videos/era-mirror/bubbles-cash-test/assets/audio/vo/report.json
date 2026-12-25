@@ -238,5 +238,55 @@
   "score": 0.75,
   "dur": 1.72,
   "heard": "both of them, both of"
+ },
+ "c3_10": {
+  "score": 0.941,
+  "dur": 5.56,
+  "heard": "Curia was right about the bubble.  Hundreds of companies, like the ones he described, were wiped out."
+ },
+ "c3_11": {
+  "score": 1.0,
+  "dur": 4.4,
+  "heard": "But Amazon cut costs, found more cash, and survived."
+ },
+ "c3_12": {
+  "score": 0.976,
+  "dur": 9.0,
+  "heard": "And today, in just the third quarter of 2026,  Amazon's cloud division alone brought in $46 billion."
+ },
+ "c3_13": {
+  "score": 1.0,
+  "dur": 7.04,
+  "heard": "That's the lesson people forget.  A bubble can be real and the technology can be real at the same time."
+ },
+ "c3_14": {
+  "score": 1.0,
+  "dur": 5.84,
+  "heard": "The internet did change everything.  It just didn't save most of the companies that were selling it."
+ },
+ "c3_15": {
+  "score": 1.0,
+  "dur": 4.12,
+  "heard": "The ones that survived were the ones that didn't run out of cash first."
+ },
+ "c4_01": {
+  "score": 1.0,
+  "dur": 4.32,
+  "heard": "There's a second story from that era, and it looks a lot like today."
+ },
+ "c4_02": {
+  "score": 0.955,
+  "dur": 9.52,
+  "heard": "In the late 90s, telecom companies were laying fiber-optic cable across the world, betting  that internet traffic would never stop growing."
+ },
+ "c4_03": {
+  "score": 0.929,
+  "dur": 4.8,
+  "heard": "The company selling them the equipment had a clever way to keep orders coming."
+ },
+ "c4_04": {
+  "score": 1.0,
+  "dur": 3.96,
+  "heard": "They lent their own customers the money to buy it."
  }
 }
