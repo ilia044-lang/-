@@ -87,8 +87,7 @@
  "c1_08": {
   "score": 0.727,
   "dur": 2.48,
-  "heard": "and it didn't matter, and it didn't.",
-  "note": "repeated tail trimmed at word boundary (Whisper word timings); now heard: and it didn't matter."
+  "heard": "and it didn't matter, and it didn't."
  },
  "c1_09": {
   "score": 1.0,
@@ -238,8 +237,7 @@
  "c3_09": {
   "score": 0.75,
   "dur": 1.72,
-  "heard": "both of them, both of",
-  "note": "repeated tail trimmed at word boundary (Whisper word timings); now heard: both of them."
+  "heard": "both of them, both of"
  },
  "c3_10": {
   "score": 0.941,
@@ -305,5 +303,40 @@
   "score": 1.0,
   "dur": 8.2,
   "heard": "and by 2002 its revenue had fallen by more than two-thirds.  In 2006, it disappeared into a merger."
+ },
+ "c4_08": {
+  "score": 0.957,
+  "dur": 10.08,
+  "heard": "The company whose routers ran the internet briefly became the most valuable company on  earth, worth about $555 billion."
+ },
+ "c4_09": {
+  "score": 1.0,
+  "dur": 8.0,
+  "heard": "Investors paid more than 150 times its earnings.  Within a year of the peak,  the stock had fallen about 70%."
+ },
+ "c4_10": {
+  "score": 1.0,
+  "dur": 4.92,
+  "heard": "Now hold that picture.  Equipment makers financing their own customers."
+ },
+ "c4_11": {
+  "score": 0.881,
+  "dur": 9.68,
+  "heard": "In 2025, NVIDIA, the company whose chips power almost all of modern I.I. announced it would  invest up to $100 billion in open I.I."
+ },
+ "c4_12": {
+  "score": 0.952,
+  "dur": 3.96,
+  "heard": "Open a I.I. is one of Nvidia's biggest customers."
+ },
+ "c4_13": {
+  "score": 1.0,
+  "dur": 1.48,
+  "heard": "We'll come back to that."
+ },
+ "c4_14": {
+  "score": 1.0,
+  "dur": 7.04,
+  "heard": "But first, the second crash, because the next bubble wasn't about cash.  It was about something you couldn't see at all."
  }
 }
