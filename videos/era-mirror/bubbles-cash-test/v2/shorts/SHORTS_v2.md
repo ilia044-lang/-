@@ -12,6 +12,13 @@ What changed from v1:
   "Nvidia, 2025: pledged up to $100B to OpenAI, one of its biggest customers".
 - Top source line updated: the Barron's page is now the real article (copy hosted by NYU Stern); only the cash list is a recreation.
 
+- Covers now carry a real image (v1 covers were text only):
+  A: NYSE trading floor photo (Carol M. Highsmith, Library of Congress, no known restrictions) + the real Barron's
+  "Burning Up" headline, subhead and byline (copy hosted by NYU Stern), "207 DOT-COMS." and the hook.
+  B: data center cooling units, Aurora, Colorado, 2026 (frame from Francisco Soto's footage, Public Domain Mark) + the real
+  CNN Business headline of Sept 24, 2025 ("Welcome to the much bigger, messier era of 'too big to fail'"), full line, no photo.
+  Credits are printed on each cover. The coverframe is the Short's first frame, and the subscribe tail returns to it.
+
 Same as v1: narration slices, -14 LUFS, cover as the first 0.5 s, 2.5 s subscribe tail in the narrator's voice, each file under 10 MB.
 
 ## A: Burning Up

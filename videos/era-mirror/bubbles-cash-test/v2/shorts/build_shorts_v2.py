@@ -5,7 +5,7 @@ Same narration slices, captions source, cover-first-frame and subscribe tail as 
 sound, overlays and encoding). What changes is the picture: every piece is rendered vertically from the v2 EDL.
   R shots (real video, photos, real pages, FRED charts) fill the 9:16 frame.
   RT / G shots: the v1 number graphic sits as a centred band over real footage that fills the frame (no black).
-Captions are larger and centred. Cover B is corrected: Nvidia invested in OpenAI, it did not lend.
+Captions are larger and centred. Covers carry a real image (NYSE floor photo + Barron's page; data center footage + CNN headline).\nCover B is corrected: Nvidia invested in OpenAI, it did not lend.
 Usage: build_shorts_v2.py [a] [b]"""
 import html, os, subprocess, sys
 from pathlib import Path
@@ -31,25 +31,76 @@ b1.SHORTS["b"].update(out="bubbles_v2_short_b_vendor_financing", band2=[
     (420.8, 426.4, "CNN BUSINESS, SEPTEMBER 24, 2025"), (426.4, 432, "CNN BUSINESS, OCTOBER 7, 2025"),
     (432, 999, "NVIDIA AND OPENAI \u00b7 ANNOUNCED SEPT 22, 2025")])
 
-_cover_v1 = b1.cover_html
+SCR2 = Path(os.environ.get("BUB_SCRATCH", "/tmp/claude-0/s/299680304074/scratchpad/bub")) / "v2"
+COVER = {
+    # hero photo (graded, full frame) + a real page card cropped from the screenshot used in the film
+    "a": dict(photo=SCR2 / "loc/2011630168.jpg", focus=(0.5, 0.5),
+              card=SCR2 / "pages/barrons_head.png", crop=(0, 0, 1262, 330), hl=[(16, 16, 326, 72)],
+              credit="PHOTO: CAROL M. HIGHSMITH, LIBRARY OF CONGRESS \u00b7 PAGE: BARRON'S, MARCH 20, 2000"),
+    "b": dict(video=SCR2 / "raw/tmobile_dc_2026.mp4", t=211.0, focus=(0.47, 0.5),
+              card=SCR2 / "pages/cnn_2025_nvda_openai.png", crop=(40, 60, 2580, 480), hl=[],
+              credit="DATA CENTER, AURORA, COLORADO, 2026: FRANCISCO SOTO (PUBLIC DOMAIN) \u00b7 CNN BUSINESS, SEPT 24, 2025"),
+}
+
+
+def cover_assets(k):
+    """Graded hero background and page card as PNGs for the cover HTML."""
+    from PIL import ImageFilter
+    c = COVER[k]; wd = b1.WORK / k; wd.mkdir(parents=True, exist_ok=True)
+    if "video" in c:
+        fr = wd / "cover_src.png"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(c["t"]), "-i", str(c["video"]), "-frames:v", "1", str(fr)], check=True)
+        im = Image.open(fr).convert("RGB")
+    else:
+        im = Image.open(c["photo"]).convert("RGB")
+    sc = max(VW / im.width, VH / im.height)
+    im = im.resize((round(im.width * sc), round(im.height * sc)), Image.LANCZOS)
+    x0 = int((im.width - VW) * c["focus"][0]); y0 = int((im.height - VH) * c["focus"][1])
+    im = im.crop((x0, y0, x0 + VW, y0 + VH))
+    if sc > 1.3: im = im.filter(ImageFilter.UnsharpMask(2, 60, 2))
+    a = np.asarray(im).astype(np.float32) / 255
+    g = a.mean(axis=2, keepdims=True); a = g + (a - g) * 0.72                     # muted colour
+    a = a * np.array([1.04, 0.98, 0.88])                                          # warm
+    y = np.linspace(0, 1, VH)[:, None, None]
+    shade = 0.26 + 0.52 * np.clip((y - 0.44) / 0.22, 0, 1) - 0.45 * np.clip((y - 0.76) / 0.12, 0, 1)
+    a = np.clip(a * shade, 0, 1)
+    bg = wd / "cover_bg.png"; Image.fromarray((a * 255).astype(np.uint8)).save(bg)
+    cd = Image.open(c["card"]).convert("RGB").crop(c["crop"])
+    if c["hl"]:
+        ar = np.asarray(cd).astype(np.float32)
+        for x, y_, w, h in c["hl"]:
+            x, y_ = x - c["crop"][0], y_ - c["crop"][1]
+            ar[y_:y_ + h, x:x + w] *= np.array([1.0, 0.86, 0.36]) * 0.98 + 0.02
+        cd = Image.fromarray(ar.clip(0, 255).astype(np.uint8))
+    card = wd / "cover_card.png"; cd.save(card)
+    return bg, card, cd.size
 
 
 def cover_html(k):
-    if k != "b": return _cover_v1(k)
     ab, GOLD, CREAM = b1.ab, b1.GOLD, b1.CREAM
     lab = "font-family:'Barlow Condensed';font-weight:600;letter-spacing:.16em"
-    rows = [("LUCENT, 2000", "LENT ITS CUSTOMERS ABOUT $8.1B", CREAM),
-            ("NVIDIA, 2025", "PLEDGED UP TO $100B TO OPENAI, ONE OF ITS BIGGEST CUSTOMERS", GOLD)]
-    rr = "".join(ab(f"left:110px;top:{1230 + i * 190}px;width:860px;border-top:2px solid rgba(237,230,214,.22);padding-top:18px",
-                    f'<div style="font-family:Anton;font-size:56px;color:{c}">{html.escape(a)}</div>'
-                    f'<div style="{lab};font-size:34px;line-height:1.2;color:rgba(237,230,214,.85);margin-top:6px">{html.escape(b)}</div>')
-                 for i, (a, b, c) in enumerate(rows))
-    body = (ab(f"left:110px;top:250px;{lab};font-size:40px;color:{GOLD}", "2000 \u00b7 AND IN 2025")
-            + ab(f"left:104px;top:320px;width:900px;font-family:Anton;font-size:168px;line-height:1;color:{CREAM}", "LUCENT<br>LENT.")
-            + ab(f"left:104px;top:670px;width:900px;font-family:Anton;font-size:168px;line-height:1;color:{GOLD}", "NVIDIA<br>INVESTED.")
-            + ab(f"left:110px;top:1030px;width:880px;font-family:'Playfair Display';font-style:italic;font-size:64px;line-height:1.12;color:{CREAM}",
-                 "Two ways to fund your own customers.")
-            + rr + ab(f"right:96px;top:150px;{lab};font-weight:800;font-size:30px;letter-spacing:.22em;color:rgba(237,230,214,.55)", "ERA MIRROR"))
+    bg, card, (cw, ch) = cover_assets(k)
+    c = COVER[k]
+    cardw = 940; cardh = round(ch * cardw / cw)
+    img = lambda f, st: f'<img src="file://{f}" style="position:absolute;{st}">'
+    if k == "a":
+        head = (ab(f"left:90px;top:235px;{lab};font-size:42px;color:{GOLD}", "MARCH 20, 2000")
+                + ab(f"left:84px;top:300px;width:920px;font-family:Anton;font-size:184px;line-height:.98;color:{CREAM}", "207<br>DOT-COMS.")
+                + ab(f"left:90px;top:690px;width:900px;font-family:'Playfair Display';font-style:italic;font-size:66px;line-height:1.1;color:{GOLD}",
+                     "How long until the cash<br>ran out?"))
+        cy, extra = 1010, ""
+    else:
+        head = (ab(f"left:90px;top:235px;{lab};font-size:42px;color:{GOLD}", "2000 \u00b7 AND IN 2025")
+                + ab(f"left:84px;top:300px;width:920px;font-family:Anton;font-size:150px;line-height:1;color:{CREAM}", "LUCENT LENT.")
+                + ab(f"left:84px;top:460px;width:920px;font-family:Anton;font-size:150px;line-height:1;color:{GOLD}", "NVIDIA<br>INVESTED."))
+        cy = 1000
+        extra = ab(f"left:90px;top:{cy + cardh + 50}px;width:900px;{lab};font-size:36px;line-height:1.3;color:{CREAM}",
+                   "LUCENT LENT ITS CUSTOMERS ABOUT $8.1B.<br>NVIDIA PLEDGED UP TO $100B TO OPENAI, ONE OF ITS BIGGEST CUSTOMERS.")
+    body = (img(bg, "left:0;top:0;width:1080px;height:1920px") + head
+            + img(card, f"left:70px;top:{cy}px;width:{cardw}px;height:{cardh}px;transform:rotate(-1.6deg);box-shadow:0 22px 50px rgba(0,0,0,.6)")
+            + extra
+            + ab(f"left:90px;top:1585px;width:900px;{lab};font-size:21px;letter-spacing:.1em;color:rgba(237,230,214,.62)", html.escape(c["credit"]))
+            + ab(f"right:90px;top:150px;{lab};font-weight:800;font-size:30px;letter-spacing:.22em;color:rgba(237,230,214,.6)", "ERA MIRROR"))
     return b1.page(body, bg=b1.NAVY)
 
 
