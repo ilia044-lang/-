@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Era Mirror, "Bubbles Don't Pop When They're Expensive": two 9:16 Shorts cut from the finished film.
 
-Picture: the film's own shots (master render), in a 4:3 centre window over a blurred copy of the same shot.
+Picture: the film's own shots (master render), in a 1600x1080 centre window over a blurred copy of the same shot.
 Sound: slices of the film's final mix joined with equal-power crossfades in the narration gaps, then the
 spoken line "Subscribe to Era Mirror for the full story." (same Chatterbox narrator, shorts/audio/subscribe_line.wav)
 over the film's end-screen music. Frame 1 is the designed cover; the last ~2.5 s show the same cover with the
@@ -185,8 +185,8 @@ def build(key):
     for i, (f0, f1) in enumerate(S["edl"]):
         n = round((f1 - f0) * FPS); p = wd / f"p{i:02d}_{f0:.2f}_{f1:.2f}.mp4"; pieces.append(p)
         if p.exists(): continue
-        fc = (f"[0:v]fps={FPS},split[a][b];[a]scale=3414:1920,crop=1080:1920,boxblur=36:2,eq=brightness=-0.22:saturation=0.6[bg];"
-              f"[b]crop=1440:1080:240:0,scale=1080:810:flags=lanczos[fg];[bg][fg]overlay=0:{FY},format=yuv420p")
+        fc = (f"[0:v]fps={FPS},split[a][b];[a]scale=3414:1920,crop=1080:1920,boxblur=36:2,eq=brightness=-0.32:saturation=0.5[bg];"
+              f"[b]crop=1600:1080:160:0,scale=1080:729:flags=lanczos[fg];[bg][fg]overlay=0:{FY},format=yuv420p")
         run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{f0:.3f}", "-i", str(MASTER), "-filter_complex", fc, "-frames:v", str(n),
              "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "14", str(p)])
     # the subscribe tail: the cover (overlaid below) over a still of the last frame

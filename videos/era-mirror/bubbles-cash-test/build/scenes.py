@@ -528,7 +528,7 @@ def c4(sc):
     fh, ids = flow_html(sc, sc.uid("fl"), "EQUIPMENT MAKER", "CUSTOMER", "LOAN", "ORDERS", l(3))
     neg = sc.uid("ng")
     inner = ('<div class="bg"></div>' + fh
-             + f'<div id="{neg}" class="ab anton rd" style="left:0;top:930px;width:1920px;text-align:center;font-size:90px;opacity:0">\u2212$3.5B WRITTEN OFF</div>'
+             + f'<div id="{neg}" class="ab anton rd" style="left:760px;top:930px;width:1060px;text-align:center;font-size:90px;opacity:0">\u2212$3.5B WRITTEN OFF</div>'
              + f'<div class="ab" style="left:0;top:30px;width:1920px;text-align:center">{odo_line(sc, "$", "8.1", "B", l(5) + 2.4, 110)}</div>'
              + sc.text("CUSTOMER FINANCING COMMITMENTS", 0, 150, 32, "lab gy", 1920, "center", t=l(5) + 2.8))
     sc.shot(l(3), l(7), inner)
