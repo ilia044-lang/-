@@ -10,7 +10,7 @@ What changed from v1:
 - Cover B corrected. Old cover said "They lent their customers the money" for 2000 and 2025. Nvidia invested in OpenAI; it did
   not lend. New cover: "LUCENT LENT. NVIDIA INVESTED." with "Lucent, 2000: lent its customers about $8.1B" and
   "Nvidia, 2025: pledged up to $100B to OpenAI, one of its biggest customers".
-- Top source line updated: the Barron's page is now the real article (copy hosted by NYU Stern); only the cash list is a recreation.
+- Top source line updated: the Barron's page is now the real article (copy hosted by NYU Stern); the recreated magazine card and cash list are labelled "MAGAZINE CARD AND LIST ARE RECREATIONS".
 
 - Covers now carry a real image (v1 covers were text only):
   A: NYSE trading floor photo (Carol M. Highsmith, Library of Congress, no known restrictions) + the real Barron's
