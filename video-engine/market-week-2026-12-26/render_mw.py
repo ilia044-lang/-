@@ -53,7 +53,7 @@ PH = {"nyse": (_p("nyse.jpg"), "NYSE: Jeffrey Zeldman · CC BY 2.0"), "wallst": 
       "g20": (os.path.join(PH26, "g20_family.jpg"), "G20 Miami, Dec 14, 2026: The White House · Public domain"),
       "g20p": (os.path.join(PH26, "g20_presser.jpg"), "G20 Miami, Dec 15, 2026: The White House · Public domain"),
       "trump": (os.path.join(PH26, "trump.jpg"), "Donald Trump: Daniel Torok, The White House · Public domain"),
-      "xi": (os.path.join(PH26, "xi.jpg"), "Xi Jinping: Adnilton Farias/VPR · CC BY 2.0")}
+      "xi": (os.path.join(PH26, "xi.jpg"), "Xi Jinping: Daniel Torok/The White House · Public domain")}
 CRED = {"huang": "Jensen Huang: Anderseidesvik · CC BY-SA 4.0", "lutnick": "Howard Lutnick: Daniel Torok, The White House · Public domain",
         "warsh": "Kevin Warsh: Federal Reserve · Public domain", "dario": "Dario Amodei: TechCrunch · CC BY 2.0"}
 def photo(key):

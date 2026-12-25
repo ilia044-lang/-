@@ -16,7 +16,7 @@ Data: closes of **Thu Dec 24, 2026** (half day). Every data screen says "DATA AS
 
 ## Title options (each pairs with a cover that doesn't repeat its words; scored with title.py)
 1. **Why Chip Stocks Fell While the Dow Hit 50,000** (45 chars, 94/100) + cover **E1 "TRADE WAR 2.0?"** ← my pick. The title states the split in the market, and the cover asks the question behind it.
-2. **331-0: The Chip War Just Got Real** (33 chars, 100/100) + cover **E2 "China's move?"** (Xi). The highest score, but the word "war" is also on E1, so don't pair it with E1.
+2. **331-0: The Chip War Just Got Real** (33 chars, 100/100) + cover **E2 "China's move?"** (Xi), or **E2b** (same words, Trump and Xi handshake) / **E2c** ("TRUCE OR TRAP?", handshake). The highest score, but the word "war" is also on E1, so don't pair it with E1.
 3. **Chips Crashed, the Dow Hit 50,000. What Happens Now?** (52 chars, 98/100) + cover **E4 "331–0"**. "Crashed" is strong. Trump's own word was "crashing", and Cadence fell 13.9% in one day, but the chip index lost 4.4% for the week.
 
 ## Description
@@ -58,7 +58,7 @@ Santa Claus rally: our calculation from S&P 500 daily closes, 1950 to 2025, matc
 
 Voice: AI narration. Script and graphics made with AI assistance (Claude).
 Music: soundza.com (AI-generated track).
-Photos: Donald Trump portrait (Daniel Torok, The White House) and G20 Miami photos, Dec 14 and 15, 2026 (The White House): public domain. Xi Jinping by Adnilton Farias/VPR (CC BY 2.0). US Capitol by Martin Falbisoner (CC BY-SA 3.0). NYSE by Jeffrey Zeldman (CC BY 2.0). Wall Street by Ajay Suresh (CC BY 4.0). Nasdaq Tower by Nielsoncaetanosalmeron (CC BY 4.0). Oil platform by Peter Bond (CC BY-SA 2.0). Rockefeller Center tree by Praneeth Thalla (CC BY-SA 4.0). Times Square by Terabass (CC BY-SA 3.0). Kevin Warsh portrait: Federal Reserve, public domain. Company logos identify the companies only.
+Photos: Donald Trump portrait (Daniel Torok, The White House) and G20 Miami photos, Dec 14 and 15, 2026 (The White House): public domain. Xi Jinping photo: Daniel Torok, The White House (Busan, Oct 30, 2025): public domain. US Capitol by Martin Falbisoner (CC BY-SA 3.0). NYSE by Jeffrey Zeldman (CC BY 2.0). Wall Street by Ajay Suresh (CC BY 4.0). Nasdaq Tower by Nielsoncaetanosalmeron (CC BY 4.0). Oil platform by Peter Bond (CC BY-SA 2.0). Rockefeller Center tree by Praneeth Thalla (CC BY-SA 4.0). Times Square by Terabass (CC BY-SA 3.0). Kevin Warsh portrait: Federal Reserve, public domain. Company logos identify the companies only.
 
 #StockMarket #ChipStocks #WeekAhead
 
@@ -80,7 +80,7 @@ The brief asked for real video from the web. I couldn't get any legally:
 
 So the video uses licensed photos (public domain and Creative Commons) with slow camera moves, plus news cards and quote cards with the source named. No TV-network clips and no AP, Getty or Reuters photos.
 
-**One licence to confirm before upload:** the Xi Jinping photo (Commons file "Xi_Jinping_2019.jpg", artist Adnilton Farias/VPR in the file's metadata). I credited it as CC BY 2.0 because that's the usual licence for Brazilian presidency (VPR) photos on Commons, but the Commons API was rate-limited and I couldn't confirm it there. About 90% sure. If it turns out to be different, the description credit needs a fix, and the Xi scenes (0:22, 3:08, 6:17, cover E2) can be swapped.
+**Xi photo (replaced Dec 25):** the earlier Commons photo, whose licence I couldn't confirm, is gone from the video and the covers. Xi now comes from an official White House photo by Daniel Torok (Busan, Oct 30, 2025), which is public domain as federal work (17 U.S.C. 105). The file carries the White House's standard note against use that implies the President's endorsement. That's an endorsement rule, not copyright, and a news video fits it. Source and crop: v2/xi_photo_source.txt.
 
 ## Checks
 - Duration 12:26 (745.5 s): 1.8 s cover + 723.7 s body + 20 s end screen.
