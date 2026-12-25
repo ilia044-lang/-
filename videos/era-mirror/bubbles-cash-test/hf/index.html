@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="lib/gsap.min.js"></script>
+    <style>
+      
+@font-face { font-family:'Anton'; src:url('assets/fonts/Anton-Regular.ttf'); }
+@font-face { font-family:'Barlow Condensed'; src:url('assets/fonts/BarlowCondensed-SemiBold.ttf'); font-weight:600; }
+@font-face { font-family:'Barlow Condensed'; src:url('assets/fonts/BarlowCondensed-ExtraBold.ttf'); font-weight:800; }
+@font-face { font-family:'Playfair Display'; src:url('assets/fonts/PlayfairDisplay.ttf'); font-weight:400 900; font-style:normal; }
+@font-face { font-family:'Playfair Display'; src:url('assets/fonts/PlayfairDisplay-Italic.ttf'); font-weight:400 900; font-style:italic; }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #0C1018; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="968.167" data-width="1920" data-height="1080">
+      <div id="c0" data-composition-id="c0" data-composition-src="compositions/c0.html" data-start="0.000" data-duration="72.280" data-track-index="1" data-width="1920" data-height="1080" style="z-index:1"></div>
+      <div id="c1" data-composition-id="c1" data-composition-src="compositions/c1.html" data-start="72.280" data-duration="81.740" data-track-index="2" data-width="1920" data-height="1080" style="z-index:2"></div>
+      <div id="c2" data-composition-id="c2" data-composition-src="compositions/c2.html" data-start="154.020" data-duration="101.413" data-track-index="3" data-width="1920" data-height="1080" style="z-index:3"></div>
+      <div id="c3" data-composition-id="c3" data-composition-src="compositions/c3.html" data-start="255.433" data-duration="85.793" data-track-index="4" data-width="1920" data-height="1080" style="z-index:4"></div>
+      <div id="c4" data-composition-id="c4" data-composition-src="compositions/c4.html" data-start="341.227" data-duration="107.520" data-track-index="5" data-width="1920" data-height="1080" style="z-index:5"></div>
+      <div id="c5" data-composition-id="c5" data-composition-src="compositions/c5.html" data-start="448.747" data-duration="137.773" data-track-index="6" data-width="1920" data-height="1080" style="z-index:6"></div>
+      <div id="c6" data-composition-id="c6" data-composition-src="compositions/c6.html" data-start="586.520" data-duration="161.500" data-track-index="7" data-width="1920" data-height="1080" style="z-index:7"></div>
+      <div id="c7" data-composition-id="c7" data-composition-src="compositions/c7.html" data-start="748.020" data-duration="220.147" data-track-index="8" data-width="1920" data-height="1080" style="z-index:8"></div>
+      <div id="grain" style="position:absolute;left:-60px;top:-60px;width:2040px;height:1200px;background:url(assets/img/grain.png);opacity:.045;mix-blend-mode:overlay;z-index:990;pointer-events:none"></div>
+      <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 60%,rgba(0,0,0,.28) 100%);z-index:991;pointer-events:none"></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      (function(){ var tl = gsap.timeline({ paused: true }); tl.to("#grain",{x:43,y:-29,duration:968.167,ease:"steps(11618)"},0); window.__timelines["main"] = tl; })();
+    </script>
+  </body>
+</html>
