@@ -24,7 +24,7 @@ GY = 420                    # top of the v1 graphic band (1600x1080 centre crop 
 b1.OUT = HERE
 b1.WORK = Path(os.environ.get("BUB_SCRATCH", "/tmp/claude-0/s/299680304074/scratchpad/bub")) / "shorts_v2"
 b1.SHORTS["a"].update(out="bubbles_v2_short_a_burning_up", band2=[
-    (0, 6.4, "BARRON'S, MARCH 20, 2000 \u00b7 COPY HOSTED BY NYU STERN"), (6.4, 21, "LIST RECREATED FROM THE ARTICLE"),
+    (0, 6.4, "BARRON'S, MARCH 20, 2000 \u00b7 COPY HOSTED BY NYU STERN"), (6.4, 21, "MAGAZINE CARD AND LIST ARE RECREATIONS"),
     (150, 230, "BARRON'S \u00b7 RESEARCH: PEGASUS RESEARCH INTERNATIONAL"), (230, 999, "NASDAQ COMPOSITE \u00b7 SOURCE: FRED")])
 b1.SHORTS["b"].update(out="bubbles_v2_short_b_vendor_financing", band2=[
     (0, 400, "LUCENT \u00b7 ANNUAL REPORTS, FY2000 TO FY2002"), (400, 420.8, "NVIDIA AND OPENAI \u00b7 ANNOUNCED SEPT 22, 2025"),
@@ -97,7 +97,8 @@ def num_overlay(num):
 
 def piece_frames(s):
     """Vertical frames for film frames [s.a, s.b) of v2 segment s."""
-    n_full, skip, n = s["f1"] - s["f0"], s["a"] - s["f0"], s["b"] - s["a"]
+    skip, n = s["a"] - s["f0"], s["b"] - s["a"]
+    n_full = max(s["f1"] - s["f0"], skip + n)   # a merged sliver can run past the segment's own end
     kind, prm = s["kind"], s["prm"]
     if kind == "R":
         ov = num_overlay(prm["num"]) if prm.get("num") else None
@@ -124,16 +125,17 @@ def piece_frames(s):
 
 
 def render_piece(key, i, f0s, f1s, path):
-    vertical()
+    vertical(); tmp = path.with_name(path.stem + ".part.mp4")
     f0, f1 = round(f0s * FPS), round(f0s * FPS) + round((f1s - f0s) * FPS)
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{VW}x{VH}", "-r", str(FPS), "-i", "-",
-                            "-c:v", "libx264", "-preset", "veryfast", "-crf", "14", "-pix_fmt", "yuv420p", str(path)], stdin=subprocess.PIPE)
+                            "-c:v", "libx264", "-preset", "veryfast", "-crf", "14", "-pix_fmt", "yuv420p", str(tmp)], stdin=subprocess.PIPE)
     cnt = 0
     for s in segs_for(f0, f1):
         for fr in piece_frames(s):
             enc.stdin.write(np.ascontiguousarray(fr).tobytes()); cnt += 1
     enc.stdin.close(); enc.wait()
     assert cnt == f1 - f0, (key, i, cnt, f1 - f0)
+    tmp.rename(path)
     return [(s["kind"], s["a"] / FPS, s["b"] / FPS) for s in segs_for(f0, f1)]
 
 

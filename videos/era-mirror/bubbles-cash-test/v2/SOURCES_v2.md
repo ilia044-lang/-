@@ -13,6 +13,12 @@ Every real item carries a source chip on screen while it is visible.
 | End screen (unchanged) | 20 | 2% |
 
 So real material fills the frame for 84% of the film. Code graphics remain only for numbers and diagrams.
+Of the first row, 32% of the film is real material with nothing on it but a label or source chip; the other 10% adds one number.
+Numbers from the final render (compose.py --share): R 379.3 s, real photo held from v1 25.9 s, RT 394.1 s, G 135.4 s, end screen 20.0 s, total 954.7 s.
+
+## Shorts v2
+Both Shorts are rebuilt from the same sources in true 1080x1920 (see shorts/SHORTS_v2.md). Every item they show is in the tables below.
+Short B's Lucent section (first 22 s) sits on the Manhattan dusk photo: no free-licensed Lucent footage or photo was found.
 
 ## Video (all public domain)
 

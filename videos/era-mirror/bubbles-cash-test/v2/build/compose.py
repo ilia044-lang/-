@@ -118,6 +118,11 @@ def page_canvas(name):
     g = g.filter(ImageFilter.GaussianBlur(cw // 60)).resize((cw, ch), Image.BILINEAR)
     bg = Image.composite(Image.new("RGB", (cw, ch), (52, 56, 64)), bg, g)
     ox, oy = (cw - im.width) // 2, (ch - im.height) // 2
+    if H > W:   # vertical: blurred, darkened copy of the same page behind the card instead of flat dark
+        sc = max(cw / im.width, ch / im.height)
+        cov = im.resize((int(im.width * sc) + 2, int(im.height * sc) + 2), Image.BILINEAR)
+        cov = cov.crop(((cov.width - cw) // 2, (cov.height - ch) // 2, (cov.width - cw) // 2 + cw, (cov.height - ch) // 2 + ch))
+        bg = Image.fromarray((np.asarray(cov.filter(ImageFilter.GaussianBlur(cw // 40))).astype(np.float32) * 0.28).astype(np.uint8))
     sh = Image.new("L", (cw, ch), 0); ImageDraw.Draw(sh).rectangle([ox + 12, oy + 22, ox + im.width + 12, oy + im.height + 22], fill=170)
     sh = sh.filter(ImageFilter.GaussianBlur(28))
     bg = Image.composite(Image.new("RGB", (cw, ch), (0, 0, 0)), bg, sh)
@@ -143,13 +148,15 @@ def page_frames(name, n, focus, hls):
     bw = min(bw, CW)
     cx, cy = ox + fx0 + fw / 2, oy + fy0 + fh / 2
     end = (cx - bw / 2, cy - bw * H / W / 2, bw)
+    if H > W:   # vertical Shorts: the page fills the frame width and scrolls from its top to the focus
+        bw = min(pw * 1.04, CW); end = (ox + pw / 2 - bw / 2, cy - bw * H / W / 2, bw); start = (end[0], oy - 30, bw)
     for i in range(n):
         t = ease(i / max(1, 0.7 * n))
         drift = 1 + 0.035 * (i / max(1, n - 1))
         x0, y0, w = (lerp(start[k], end[k], t) for k in range(3))
         w2 = w / drift; x0 += (w - w2) / 2; y0 += (w - w2) * H / W / 2; w = w2
         h = w * H / W
-        x0 = min(max(x0, 0), CW - w); y0 = min(max(y0, 0), CH - h)
+        x0 = max(0.0, min(x0, CW - w)); y0 = max(0.0, min(y0, CH - h)); w = min(w, CW - x0); h = min(h, CH - y0)
         fr = np.array(cv.resize((W, H), Image.BICUBIC, box=(x0, y0, x0 + w, y0 + h)))
         s = W / w
         for gi, t0 in hls:
