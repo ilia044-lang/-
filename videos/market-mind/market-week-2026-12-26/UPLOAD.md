@@ -2,21 +2,27 @@
 
 | File | What |
 |---|---|
-| `market_week_dec26_2026.mp4` | **Upload this one (v2).** 1920x1080, 30 fps, 12:26. v2 adds Ilia's three requests: a new chapter "If China hits back" (2 real precedents, 2023 and 2025, and who is most and least exposed), a clear calendar for next week (open and closed days, bond market early close), and the Santa Claus rally with its history (58 of 76 years, failed the last 3). Cover E1 "TRADE WAR 2.0?" (Trump) in the first 1.8 s, the last 20 s is a clean end screen. Checks are at the bottom |
+| `market_week_dec26_2026.mp4` | **Upload this one (v2).** 1920x1080, 30 fps, 12:26. v2 adds Ilia's three requests: a new chapter "If China hits back" (2 real precedents, 2023 and 2025, and who is most and least exposed), a clear calendar for next week (open and closed days, bond market early close), and the Santa Claus rally with its history (58 of 76 years, failed the last 3). Cover E2b "China's move?" (Trump and Xi handshake) in the first 1.8 s, the last 20 s is a clean end screen. Checks are at the bottom |
 | `covers/` | 5 cover options E1–E5 in the E style (navy, Anton / Playfair / Barlow, flat). Each comes as a 1920x1080 PNG, a 1280x720 thumbnail and a 168x94 phone test. Contact sheet: `covers/contact_sheet_E.jpg`. Notes: `covers/COVERS.md` |
-| `cover_1080.png` | E1 at 1920x1080. It is also the video's first frame |
+| `cover_1080.png` | E2b at 1920x1080. It is also the video's first frame |
+| `thumbnail_E2b.png` | **The chosen thumbnail** (1280x720), for when custom thumbnails unlock |
 
 Data: closes of **Thu Dec 24, 2026** (half day). Every data screen says "DATA AS OF DEC 24, 2026 CLOSE". The bill's status ("NOT SIGNED YET") was checked on Fri Dec 25.
 
 **Publish:** Sat Dec 26, 2026, 16:00 GMT (18:00 Israel time, 11:00 a.m. ET). Upload from the phone as Private, then schedule.
 
-**Custom thumbnail:** still locked on this channel, so the cover is the first 1.8 s of the video. Verifying the channel at youtube.com/verify unlocks custom thumbnails. After that, upload `covers/thumbnail_E1.png`.
+**Custom thumbnail:** still locked on this channel, so the cover is the first 1.8 s of the video. Verifying the channel at youtube.com/verify unlocks custom thumbnails. After that, upload `thumbnail_E2b.png`.
 
 **End screen:** from 12:06 to the end it's a calm background with "MARKET MIND" at the top and nothing else, so YouTube's end-screen elements fit. Suggestion: Subscribe + "Best for viewer".
 
+## FINAL PACKAGE (chosen by Ilia, Dec 25)
+- **Title:** 331-0: The Chip War Just Got Real
+- **Cover / thumbnail:** E2b, "China's move?" with the Trump and Xi handshake (`thumbnail_E2b.png`; also the video's first 1.8 s)
+- Description, chapters, tags and pinned comment below already fit this title: the description opens on the 331-to-0 vote.
+
 ## Title options (each pairs with a cover that doesn't repeat its words; scored with title.py)
-1. **Why Chip Stocks Fell While the Dow Hit 50,000** (45 chars, 94/100) + cover **E1 "TRADE WAR 2.0?"** ← my pick. The title states the split in the market, and the cover asks the question behind it.
-2. **331-0: The Chip War Just Got Real** (33 chars, 100/100) + cover **E2 "China's move?"** (Xi), or **E2b** (same words, Trump and Xi handshake) / **E2c** ("TRUCE OR TRAP?", handshake). The highest score, but the word "war" is also on E1, so don't pair it with E1.
+1. **Why Chip Stocks Fell While the Dow Hit 50,000** (45 chars, 94/100) + cover **E1 "TRADE WAR 2.0?"**. (My first pick, not chosen.) The title states the split in the market, and the cover asks the question behind it.
+2. **331-0: The Chip War Just Got Real** (33 chars, 100/100) + cover **E2 "China's move?"** (Xi), or **E2b** (same words, Trump and Xi handshake) / **E2c** ("TRUCE OR TRAP?", handshake). ← **CHOSEN: with E2b.** The highest score, but the word "war" is also on E1, so don't pair it with E1.
 3. **Chips Crashed, the Dow Hit 50,000. What Happens Now?** (52 chars, 98/100) + cover **E4 "331–0"**. "Crashed" is strong. Trump's own word was "crashing", and Cadence fell 13.9% in one day, but the chip index lost 4.4% for the week.
 
 ## Description
