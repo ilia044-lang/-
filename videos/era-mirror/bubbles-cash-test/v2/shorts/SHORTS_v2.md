@@ -19,6 +19,10 @@ What changed from v1:
   CNN Business headline of Sept 24, 2025 ("Welcome to the much bigger, messier era of 'too big to fail'"), full line, no photo.
   Credits are printed on each cover. The coverframe is the Short's first frame, and the subscribe tail returns to it.
 
+- Final covers (chosen for click-through from cover_options/, Dec 25): A1 "10 MONTHS" (Amazon's cash left by Barron's count,
+  NYSE floor photo) and B1 "$100B" (Nvidia to OpenAI, up to, one of its biggest customers; data center footage).
+  A2 and B2 stay in cover_options/ as alternates.
+
 Same as v1: narration slices, -14 LUFS, cover as the first 0.5 s, 2.5 s subscribe tail in the narrator's voice, each file under 10 MB.
 
 ## A: Burning Up
