@@ -18,6 +18,8 @@ Numbers from the final render (compose.py --share): R 379.3 s, real photo held f
 
 ## Shorts v2
 Both Shorts are rebuilt from the same sources in true 1080x1920 (see shorts/SHORTS_v2.md). Every item they show is in the tables below.
+Short covers: A uses LOC photo 2011630168 (NYSE trading floor, Highsmith) and the Barron's page; B uses a frame at 3:31 of the
+T-Mobile data center footage (Francisco Soto, Public Domain Mark) and the CNN Business page of Sept 24, 2025 (headline only).
 Short B's Lucent section (first 22 s) sits on the Manhattan dusk photo: no free-licensed Lucent footage or photo was found.
 
 ## Video (all public domain)
