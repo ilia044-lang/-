@@ -1,7 +1,7 @@
 # ---- Market Week Dec 26 2026: all scenes (exec'd inside render_mw.py, shares its namespace) ----
 from lines import CHAPTERS
-CHSUB = {3: "DEC 21–24, 2026", 10: "THE CHIP BILL · THE TRUCE", 21: "NVDA · KLA · ASML · SMH", 26: "DEC 28 – JAN 1", 31: "4 SETUPS · EDUCATION ONLY", 38: "WHAT I'M WATCHING"}
-CHPH = {3: "nyse", 10: "capitol", 21: "nvda", 26: "tree", 31: "wallst", 38: "times"}
+CHSUB = {3: "DEC 21–24, 2026", 10: "THE CHIP BILL · THE TRUCE", 21: "NVDA · KLA · ASML · SMH", 25: "2 REAL PRECEDENTS · 2023 · 2025", 30: "DEC 28 – JAN 1", 36: "4 SETUPS · EDUCATION ONLY", 43: "WHAT I'M WATCHING"}
+CHPH = {3: "nyse", 10: "capitol", 21: "nvda", 25: "g20", 30: "tree", 36: "wallst", 43: "times"}
 CHAPCARD = set(CHAPTERS)
 def chap_of(i): return max(k for k in CHAPTERS if k <= i)
 def chap_card_img(k):
@@ -670,7 +670,7 @@ def sc24(g):
     if g >= at_word(i, "The real risk"): pill(base, "THE REAL RISK: CHINA'S NEXT MOVE", 240, 750, at_word(i, "The real risk"), g, bg=HONEY, fg=INK, size=38)
     overlays(base, g, i, src="YAHOO FINANCE · DAILY CLOSES", cap_y=CAPY)
     return base
-def sc25(g):
+def old_sc25(g):
     i = 25; base = navy(g)
     for k, (head, sub, col, wd) in enumerate([("IF CHINA ONLY TALKS", "BEATEN-DOWN TOOLMAKERS · ROOM TO BOUNCE", GREEN, "If China"), ("IF RARE EARTHS ARE LIMITED", "SELLING COULD SPREAD · PAST CHIP STOCKS", RED, "If Beijing")]):
         c = ledger(800, 420, col); d = ImageDraw.Draw(c)
@@ -694,22 +694,109 @@ def agenda(base, g, rows, y0=380):
         d.rounded_rectangle([0, 0, 300, 95], 16, fill=col); d.text((150, 48), tm, font=font("black", 40 if len(tm) < 9 else 32), fill=INK, anchor="mm")
         d.text((340, 22), what, font=font("black", 46 if len(what) < 44 else 38), fill=IVORY)
         paste_with_shadow(base, card, (110 + lerp(60, 0, p), y0 + k * 116), alpha=min(1, p * 3), blur=12, off=(0, 6), op=0.5)
-def sc26(g):
-    i = 26; base = fade_bg("tree", g, i, dark=0.72, blur=6, fy=0.3, left=False)
-    day_strip(base, g, WEEK, -1, S0(i) + 1.9, y=220, w=320)
-    bigtxt(base, "4 TRADING DAYS", W / 2, 450, 130, HONEY, g, at_word(i, "Four trading") - 0.1, ha="center")
-    overlays(base, g, i, src="NYSE HOLIDAY CALENDAR", cred=PH["tree"][1], cap_y=CAPY)
+# ================= CH: IF CHINA HITS BACK =================
+LH = json.load(open(os.path.join(HERE, "v2", "longhist.json")))
+def lh_ser(sym, d0, d1): return [(r[0], r[1]) for r in LH[sym] if d0 <= r[0] <= d1]
+def lh_chg(sym, d0, d1):
+    D = LH[sym]; dd = [r[0] for r in D]; c = [r[1] for r in D]
+    i1 = max(k for k, x in enumerate(dd) if x <= d1); i0 = max(k for k, x in enumerate(dd) if x < d0)
+    return (c[i1] / c[i0] - 1) * 100
+def sc25(g):
+    i = 25; base = fade_bg("g20", g, i, dark=0.72, blur=3, fy=0.4)
+    slide_in(base, portrait_card("trump", "DONALD TRUMP", "SIGNS THE BILL", w=420, h=540, fy=0.1), 200, 200, g, S0(i) + 1.9)
+    slide_in(base, portrait_card("xi", "XI JINPING", "HITS BACK?", w=420, h=540, fy=0.1, col=RED), 1300, 200, g, S0(i) + 2.2)
+    if g >= at_word(i, "two recent") - 0.1:
+        c = ledger(600, 300, HONEY); d = ImageDraw.Draw(c); d.text((300, 60), "2 RECENT TESTS", font=font("black", 50), fill=IVORY, anchor="mm")
+        for k, (y, t) in enumerate([("JUL 2023", "GALLIUM · GERMANIUM"), ("OCT 2025", "RARE EARTHS")]):
+            d.text((36, 130 + k * 80), y, font=font("black", 40), fill=HONEY); d.text((250, 138 + k * 80), t, font=font("xbold", 28), fill=IVORY)
+        pop_in(base, c, 660, 320, g, at_word(i, "two recent") - 0.1)
+    overlays(base, g, i, cred=PH["trump"][1] + "  ·  " + PH["xi"][1] + "  ·  " + PH["g20"][1], cap_y=CAPY)
     return base
+def sc26(g):
+    i = 26; base = navy(g); t1 = cap(i, 1)[0]
+    news2(base, "NPR", "Jul 4, 2023", "China imposes export controls on two metals used in semiconductors and solar panels", 130, 170, g, STARTS[i] + 0.1, w=1000, accent=BLUE, kind="2023")
+    sub = "JUN 30 → JUL 5, 2023"
+    pop_in(base, tile("S&P 500", pct(lh_chg("^GSPC", "2023-07-03", "2023-07-05")), MUTED, sub, w=520, h=250), 130, 540, g, at_word(i, "barely moved") - 0.1)
+    pop_in(base, logo_tile("SOXX", "CHIP INDEX", pct(lh_chg("^SOX", "2023-07-03", "2023-07-05")), RED, "SOX · " + sub, w=560, h=250) if False else tile("CHIP INDEX", pct(lh_chg("^SOX", "2023-07-03", "2023-07-05")), RED, "SOX · " + sub, w=560, h=250), 690, 540, g, at_word(i, "chip index") - 0.1)
+    if g >= t1 - 0.1: pop_in(base, logo_tile("MP", "MP MATERIALS", pct(lh_chg("MP", "2023-07-03", "2023-07-05")), GREEN, None, w=560, h=250), 1290, 540, g, t1 - 0.1)
+    overlays(base, g, i, src="NPR · MOFCOM (JUL 3, 2023) · YAHOO FINANCE", cap_y=CAPY)
+    return base
+MPOCT = lh_ser("MP", "2025-09-15", "2025-10-31")
 def sc27(g):
-    i = 27; base = navy(g); t1 = cap(i, 1)[0]
+    i = 27; base = navy(g); t1, t2 = cap(i, 1)[0], cap(i, 2)[0]
+    if g < t2 - 0.15:
+        news2(base, "FORTUNE", "Oct 10, 2025", "Trump's new China tariff sparks wide sell-off, wiping 2.7% off the S&P 500", 130, 170, g, STARTS[i] + 0.1, w=1100, accent=RED, kind="2025")
+        if g >= t1 - 0.1:
+            day = ("2025-10-10", "2025-10-10")
+            for k, (lab, sym, wd) in enumerate([("S&P 500", "^GSPC", "S and P fell"), ("CHIP INDEX", "^SOX", "chip index"), ("AMD", "AMD", "AMD"), ("NVIDIA", "NVDA", "AMD")]):
+                v = lh_chg(sym, *day); t0 = at_word(i, wd) - 0.1 + (0.4 if k == 3 else 0)
+                im = logo_tile(sym, lab, pct(v), RED, "FRI OCT 10, 2025", w=400, h=240) if sym in ("AMD", "NVDA") else tile(lab, pct(v), RED, "FRI OCT 10, 2025", w=400, h=240)
+                pop_in(base, im, 130 + k * 430, 500, g, t0)
+    else:
+        ch = LChart("mpoct", MPOCT, box=(240, 230, 1680, 660), yr=(105, 45), yticks=[50, 70, 90], yfmt=lambda v: f"${v:.0f}", xlab=[("SEP 15", "2025-09-15"), ("OCT 9", "2025-10-09"), ("OCT 31", "2025-10-31")])
+        lay, P = ch.render(g, t2 - 0.15, 1.4, col=GREEN, fill_from=45)
+        alpha_paste(lay, logo("MP", 64), (240, 168)); label(lay, "MP MATERIALS · DAILY CLOSE · 2025", 320, 180, 32, IVORY, "black")
+        dot_label(lay, ch.pt("2025-10-10"), f"OCT 10 {pct(lh_chg('MP', '2025-10-10', '2025-10-10'))}", GREEN, dx=-80, dy=-120, g=g, t0=t2 + 0.6, xmax=1850)
+        dot_label(lay, ch.pt("2025-10-14"), f"OCT 9–14 {pct(lh_chg('MP', '2025-10-09', '2025-10-14'))}", GREEN, dx=60, dy=-60, g=g, t0=at_word(i, "forty percent"), xmax=1850)
+        base = compose(base, lay)
+    overlays(base, g, i, src="FORTUNE · AXIOS (OCT 10, 2025) · YAHOO FINANCE", cap_y=CAPY)
+    return base
+EXPO = [("MOST EXPOSED", "CHIP TOOLS + CHIPMAKERS", RED, ["KLAC", "LRCX", "AMAT", "NVDA", "AMD", "ASML"], "Most exposed"),
+        ("OTHER SIDE", "U.S. RARE EARTH MINERS", GREEN, ["MP", "USAR"], "other side"),
+        ("LESS DIRECT", "SERVICES SOLD AT HOME", BLUE, ["VZ", "V"], "Less direct")]
+def sc28(g):
+    i = 28; base = navy(g)
+    for k, (h, sub, col, syms, wd) in enumerate(EXPO):
+        c = ledger(540, 560, col); d = ImageDraw.Draw(c)
+        d.text((34, 32), h, font=font("black", 48), fill=col); d.text((34, 96), sub, font=font("xbold", 26), fill=IVORY)
+        for j, sy in enumerate(syms):
+            x, y = 34 + (j % 3) * 160, 170 + (j // 3) * 170
+            alpha_paste(c, logo(sy, 120), (x + 10, y)); d.text((x + 70, y + 136), sy, font=font("black", 24), fill=MUTED, anchor="mm")
+        if k == 2: d.text((34, 380), "TELECOM · PAYMENTS", font=font("black", 30), fill=MUTED)
+        card_swing(base, c, 330 + k * 630, 500, g, at_word(i, wd) - 0.2, dur=0.55, from_angle=70, tilt=0)
+    overlays(base, g, i, src="MY FRAMEWORK · EDUCATION ONLY", cap_y=CAPY + 20)
+    return base
+def sc29(g):
+    i = 29; base = navy(g)
+    for k, (head, a, b, col, wd) in enumerate([("IF CHINA ONLY TALKS", "LIKE JUL 2023", "SELLING COULD FADE", GREEN, "If China only"), ("IF IT LIMITS RARE EARTHS", "LIKE OCT 2025", "HIT SPREADS PAST CHIPS", RED, "If it limits")]):
+        c = ledger(800, 400, col); d = ImageDraw.Draw(c)
+        d.text((40, 40), head, font=font("black", 48), fill=IVORY); d.text((40, 110), a, font=font("xbold", 32), fill=MUTED)
+        d.rounded_rectangle([40, 180, 760, 184], 2, fill=col); d.text((40, 230), b, font=font("black", 52), fill=col)
+        card_swing(base, c, 520 + k * 880, 450, g, at_word(i, wd) - 0.15, dur=0.55, from_angle=-70 if k == 0 else 70, tilt=0)
+    pill(base, "SCENARIOS · NOT PREDICTIONS", W / 2, 700, at_word(i, "These are"), g, bg=IVORY, fg=INK, size=38, ha="center")
+    overlays(base, g, i, cap_y=CAPY + 20)
+    return base
+
+# ================= WEEK AHEAD: calendar =================
+CAL = [("MON", "DEC 28", "OPEN", "9:30–4:00 ET", (24, 64, 44)), ("TUE", "DEC 29", "OPEN", "9:30–4:00 ET", (24, 64, 44)), ("WED", "DEC 30", "OPEN", "9:30–4:00 ET", (24, 64, 44)),
+       ("THU", "DEC 31", "OPEN", "BONDS CLOSE 2 PM", (24, 64, 44)), ("FRI", "JAN 1", "CLOSED", "NEW YEAR'S DAY", (100, 32, 32))]
+def sc30(g):
+    i = 30; base = fade_bg("tree", g, i, dark=0.76, blur=6, fy=0.3, left=False); t1 = cap(i, 1)[0]
+    label(base, "U.S. STOCK MARKET · NEXT WEEK", 130, 175, 36, IVORY, "black")
+    for k, (a, b, st, sub, col) in enumerate(CAL):
+        t0 = S0(i) + 1.9 + k * 0.12 if k < 4 else t1 - 0.1
+        p = eo(prog(g, t0, 0.4))
+        if p <= 0: continue
+        hot = (k == 3 and g >= at_word(i, "bond market")) or (k == 4)
+        c = rrect(320, 300, 20, col + (248,)); d = ImageDraw.Draw(c)
+        d.text((24, 20), a, font=font("black", 60), fill=WHITE); d.text((296, 40), b, font=font("xbold", 30), fill=(210, 220, 230), anchor="ra")
+        d.text((24, 120), st, font=font("black", 66), fill=GREEN if st == "OPEN" else (255, 140, 130))
+        d.text((24, 226), sub, font=font("black", 28 if len(sub) < 15 else 25), fill=HONEY if hot else (200, 210, 220))
+        paste_with_shadow(base, c, (130 + k * 340, 240 + lerp(40, 0, p) - (14 if hot else 0)), alpha=min(1, p * 3), blur=14, off=(0, 8), op=0.5)
+    if g >= at_word(i, "January fourth") - 0.1: pill(base, "BACK MONDAY, JAN 4, 2027", 130, 600, at_word(i, "January fourth") - 0.1, g, bg=HONEY, fg=INK, size=40)
+    overlays(base, g, i, src="NYSE HOLIDAY CALENDAR · SIFMA (BOND MARKET)", cred=PH["tree"][1], cap_y=CAPY)
+    return base
+
+def sc31(g):
+    i = 31; base = navy(g); t1 = cap(i, 1)[0]
     day_strip(base, g, WEEK, 0 if g < at_word(i, "Tuesday") else (1 if g < t1 else 2), S0(i), y=185, w=320)
     agenda(base, g, [("MON 8:30", "ADVANCE GOODS TRADE BALANCE · INVENTORIES", BLUE, at_word(i, "Monday")),
                      ("TUE 9:00", "CASE-SHILLER HOME PRICES · 20-CITY EST. 2.4% Y/Y", BLUE, at_word(i, "Tuesday")),
                      ("WED 2 PM", "FOMC MINUTES · DEC 8–9 MEETING (THE HIKE)", HONEY, t1 + 0.3)], y0=400)
     overlays(base, g, i, src="FEDERAL RESERVE CALENDAR · SCHAEFFER'S · FXSTREET", cap_y=CAPY)
     return base
-def sc28(g):
-    i = 28; base = navy(g); t1 = cap(i, 1)[0]
+def sc32(g):
+    i = 32; base = navy(g); t1 = cap(i, 1)[0]
     if g < t1 - 0.1:
         im = cutout("warsh", 640, fade=200); alpha_paste(base, im, (W - im.width - 80, H - im.height))
         name_plate_img = name_plate("KEVIN WARSH", "CHAIR, FEDERAL RESERVE"); slide_in(base, name_plate_img, 1160, 700, g, STARTS[i] + 0.3)
@@ -717,13 +804,13 @@ def sc28(g):
         d.text((40, 120), "HAWKISH TONE", font=font("black", 72), fill=RED); d.text((40, 220), "→ JAN 27 HIKE · 10-YEAR > 5%", font=font("black", 44), fill=IVORY)
         pop_in(base, c, 120, 230, g, at_word(i, "A hawkish") - 0.2)
     else:
-        day_strip(base, g, WEEK, 3 if g < at_word(i, "Friday") else 4, t1 - 0.3, y=185, w=320)
+        day_strip(base, g, WEEK, 3, t1 - 0.3, y=185, w=320)
         agenda(base, g, [("THU 8:30", "JOBLESS CLAIMS · EST. 185K (FROM 181K)", BLUE, at_word(i, "Thursday")),
-                         ("FRI", "NEW YEAR'S DAY · MARKETS CLOSED", RED, at_word(i, "Friday"))], y0=420)
+                         ("THU", "LAST TRADING DAY OF 2026", HONEY, at_word(i, "last trading"))], y0=420)
     overlays(base, g, i, src="FEDERAL RESERVE · SCHAEFFER'S", cred="Kevin Warsh: Federal Reserve · Public domain" if g < t1 else None, cap_y=CAPY)
     return base
-def sc29(g):
-    i = 29; base = navy(g); t1 = cap(i, 1)[0]
+def sc33(g):
+    i = 33; base = navy(g); t1 = cap(i, 1)[0]
     pop_in(base, tile("S&P 500 EARNINGS", "NONE", MUTED, "DEC 28 – DEC 31", w=560, h=250), 200, 200, g, STARTS[i] + 0.2)
     pop_in(base, tile("FED SPEAKERS", "NONE", MUTED, "ON THE FED CALENDAR", w=560, h=250), 800, 200, g, at_word(i, "no Fed"))
     pill(base, "THIN VOLUME = BIGGER MOVES ON HEADLINES", 200, 490, at_word(i, "Thin volume"), g, bg=HONEY, fg=INK, size=36)
@@ -733,24 +820,65 @@ def sc29(g):
     overlays(base, g, i, src="SCHAEFFER'S · FEDERAL RESERVE CALENDAR", cap_y=CAPY)
     return base
 SANTA = [("THU", "DEC 24", 0.71), ("MON", "DEC 28", None), ("TUE", "DEC 29", None), ("WED", "DEC 30", None), ("THU", "DEC 31", None), ("MON", "JAN 4", None), ("TUE", "JAN 5", None)]
-def sc30(g):
-    i = 30; base = fade_bg("tree", g, i, dark=0.7, blur=5, fy=0.3, left=False)
-    label(base, "SANTA CLAUS WINDOW · LAST 5 SESSIONS + FIRST 2", 130, 180, 36, IVORY, "black")
+def santa_hist():
+    D = LH["^GSPC"]; d = [r[0] for r in D]; c = [r[1] for r in D]; out = []
+    for Y in range(1950, 2026):
+        dec = [k for k, x in enumerate(d) if x.startswith(f"{Y}-12")]; jan = [k for k, x in enumerate(d) if x.startswith(f"{Y+1}-01")]
+        out.append((Y, (c[jan[1]] / c[dec[-5] - 1] - 1) * 100))
+    return out
+SH = santa_hist(); SH_UP = sum(1 for _, r in SH if r > 0); SH_AVG = sum(r for _, r in SH) / len(SH)
+assert (SH_UP, len(SH)) == (58, 76), (SH_UP, len(SH))
+def santa_cells(base, g, t0, y=250, sz=220):
     for k, (a, b, v) in enumerate(SANTA):
-        p = eo(prog(g, STARTS[i] + 0.2 + k * 0.12, 0.35))
+        p = eo(prog(g, t0 + k * 0.12, 0.35))
         if p <= 0: continue
         col = GREEN if v is not None else (30, 38, 58)
-        c = rrect(220, 220, 18, col + (245,)); d = ImageDraw.Draw(c)
-        d.text((110, 46), a, font=font("black", 44), fill=INK if v else IVORY, anchor="mm"); d.text((110, 104), b, font=font("black", 40), fill=INK if v else MUTED, anchor="mm")
-        d.text((110, 170), (pct(v) if v is not None else "?"), font=font("black", 40), fill=INK if v else (90, 100, 130), anchor="mm")
-        paste_with_shadow(base, c, (130 + k * 240, 250 + lerp(30, 0, p)), alpha=min(1, p * 3), blur=12, off=(0, 8), op=0.5)
-    pill(base, "S&P SO FAR: +0.7% (FROM DEC 23 CLOSE)", 130, 540, at_word(i, "So far"), g, bg=GREEN, fg=INK, size=40)
-    overlays(base, g, i, src="YAHOO FINANCE · DEC 23 → DEC 24 CLOSE", cred=PH["tree"][1], cap_y=CAPY)
+        c = rrect(sz, sz, 18, col + (245,)); d = ImageDraw.Draw(c); f = sz / 220
+        d.text((sz / 2, 46 * f), a, font=font("black", int(44 * f)), fill=INK if v else IVORY, anchor="mm"); d.text((sz / 2, 104 * f), b, font=font("black", int(40 * f)), fill=INK if v else MUTED, anchor="mm")
+        d.text((sz / 2, 170 * f), (pct(v) if v is not None else "?"), font=font("black", int(40 * f)), fill=INK if v else (90, 100, 130), anchor="mm")
+        paste_with_shadow(base, c, (130 + k * (sz + 20), y + lerp(30, 0, p)), alpha=min(1, p * 3), blur=12, off=(0, 8), op=0.5)
+def sc34(g):
+    i = 34; base = fade_bg("tree", g, i, dark=0.72, blur=5, fy=0.3, left=False); t1 = cap(i, 1)[0]
+    label(base, "SANTA CLAUS WINDOW · LAST 5 SESSIONS + FIRST 2", 130, 175, 36, IVORY, "black")
+    santa_cells(base, g, STARTS[i] + 0.3, y=240, sz=200)
+    if g >= t1 - 0.1:
+        c = ledger(1000, 230, GREEN); d = ImageDraw.Draw(c)
+        d.text((40, 30), "S&P 500 · 1950–2025", font=font("black", 34), fill=MUTED)
+        d.text((40, 84), f"UP {SH_UP} OF {len(SH)} YEARS", font=font("black", 76), fill=GREEN)
+        d.text((960, 40), f"AVG {pct(SH_AVG)}", font=font("black", 40), fill=IVORY, anchor="ra")
+        pop_in(base, c, 130, 500, g, t1 - 0.1)
+    overlays(base, g, i, src="OUR CALCULATION FROM S&P 500 DAILY CLOSES (YAHOO FINANCE)", cred=PH["tree"][1], cap_y=CAPY)
+    return base
+def sc35(g):
+    i = 35; base = navy(g); t1 = cap(i, 1)[0]
+    rows = SH[-12:]; x0, y0, bw, gap, hmax = 150, 300, 52, 12, 260; zero = y0 + 150
+    d = ImageDraw.Draw(base); label(base, "SANTA WINDOW RETURN · S&P 500", 130, 175, 34, IVORY, "black")
+    d.line([(x0 - 10, zero), (x0 + len(rows) * (bw + gap), zero)], fill=(255, 255, 255, 120), width=2)
+    for k, (Y, r) in enumerate(rows):
+        p = eo(prog(g, STARTS[i] + 0.2 + k * 0.07, 0.4))
+        if p <= 0: continue
+        x = x0 + k * (bw + gap); h = r * 45 * p; col = GREEN if r > 0 else RED
+        d.rectangle([x, min(zero, zero - h), x + bw, max(zero, zero - h)], fill=col)
+        d.text((x + bw / 2, zero - h - (30 if r > 0 else -8)), f"{r:+.1f}", font=font("black", 22), fill=col, anchor="ma")
+        d.text((x + bw / 2, zero + 190), f"'{str(Y)[2:]}", font=font("xbold", 24), fill=MUTED, anchor="ma")
+    if g >= at_word(i, "in a row"):
+        xa = x0 + 9 * (bw + gap) - 8; xb = x0 + 12 * (bw + gap) - gap + 8
+        d.rounded_rectangle([xa, zero - 40, xb, zero + 230], 12, outline=RED, width=5)
+        alpha_paste(base, pill_img("3 MISSES IN A ROW", RED, WHITE, size=26), (xa - 60, zero - 96))
+    if g >= at_word(i, "if Santa") - 0.2:
+        q = quote_card("THE OLD WALL STREET LINE", "\u201cIf Santa Claus should fail to call, bears may come to Broad and Wall.\u201d", "STOCK TRADER'S ALMANAC", w=820, accent=HONEY)
+        pop_in(base, q, 1000, 200, g, at_word(i, "if Santa") - 0.2)
+    if g >= at_word(i, "still gained") - 0.1:
+        c = ledger(820, 150, GREEN); dd = ImageDraw.Draw(c); dd.text((40, 26), "THE NEXT YEAR, IT DIDN'T HOLD", font=font("black", 30), fill=MUTED)
+        dd.text((40, 72), "2024 +23.3%   ·   2025 +16.4%", font=font("black", 50), fill=GREEN)
+        pop_in(base, c, 1000, 520, g, at_word(i, "still gained") - 0.1)
+    if g >= t1 - 0.1: pill(base, "THIS YEAR SO FAR: +0.7% (DEC 23 → DEC 24)", 130, 720, t1, g, bg=GREEN, fg=INK, size=34)
+    overlays(base, g, i, src="OUR CALCULATION FROM S&P 500 DAILY CLOSES · STOCK TRADER'S ALMANAC", cap_y=CAPY + 20)
     return base
 
 # ================= CH5 BREAKOUT WATCH =================
-def sc31(g):
-    i = 31; base = fade_bg("wallst", g, i, dark=0.74, blur=6, left=False); t1 = cap(i, 1)[0]
+def sc36(g):
+    i = 36; base = fade_bg("wallst", g, i, dark=0.74, blur=6, left=False); t1 = cap(i, 1)[0]
     slam(base, stamp_img("EDUCATION", "NOT A BUY LIST · NOT ADVICE", HONEY, size=120), 520, 380, g, S0(i) + 2.0, rot=-3)
     for k, (txt, wd) in enumerate([("1  RESISTANCE LINE", "resistance"), ("2  BREAKOUT CLOSE", "breakout,"), ("3  VOLUME", "volume"), ("4  THE LEVEL THAT SAYS I'M WRONG", "I'm wrong")]):
         t0 = at_word(i, wd) - 0.1
@@ -762,8 +890,8 @@ def sc31(g):
 def bo_head(base, sym, name, n, sub):
     alpha_paste(base, logo(sym, 64), (130, 160)); label(base, f"#{n}  {name}", 210, 158, 40, IVORY, "black"); label(base, sub, 212, 206, 22, MUTED, "xbold")
 CS = CChart("CSCO", "2026-05-01", box=(150, 300, 1500, 640), vbox_h=130, yticks=[90, 100, 110, 120, 130])
-def sc32(g):
-    i = 32; base = navy(g); t1 = cap(i, 1)[0]
+def sc37(g):
+    i = 37; base = navy(g); t1 = cap(i, 1)[0]
     bo_head(base, "CSCO", "CISCO", 1, "DAILY · MAY → DEC 24, 2026 · CUP + BREAKOUT")
     lay, k = CS.render(g, STARTS[i] + 0.1, 2.4)
     CS.hline(lay, 130.37, HONEY, g, at_word(i, "topped out") + 0.2, "JUNE HIGH $130.37", dash=False, j0=CS.j("2026-06-04"))
@@ -772,8 +900,8 @@ def sc32(g):
     base = compose(base, lay)
     overlays(base, g, i, src="YAHOO FINANCE · DAILY OHLCV · TRADINGKEY (RECORD CLOSE)", cap_y=CAPY + 20)
     return base
-def sc33(g):
-    i = 33; base = navy(g); t1 = cap(i, 1)[0]
+def sc38(g):
+    i = 38; base = navy(g); t1 = cap(i, 1)[0]
     bo_head(base, "CSCO", "CISCO", 1, "VOLUME CONFIRMS · HOLD ABOVE THE OLD HIGH")
     j18 = CS.j("2026-12-18"); lay, k = CS.render(g, -10, 0.1, hl={j18: HONEY})
     CS.hline(lay, 130.37, HONEY, g, -10, "OLD HIGH $130.37", j0=CS.j("2026-06-04"))
@@ -783,8 +911,8 @@ def sc33(g):
     overlays(base, g, i, src="YAHOO FINANCE · 50-DAY AVERAGE VOLUME", cap_y=CAPY + 20)
     return base
 AN = CChart("ANET", "2026-08-01", box=(150, 300, 1500, 640), vbox_h=130, yticks=[160, 180, 200, 220])
-def sc34(g):
-    i = 34; base = navy(g); t1 = cap(i, 1)[0]
+def sc39(g):
+    i = 39; base = navy(g); t1 = cap(i, 1)[0]
     bo_head(base, "ANET", "ARISTA NETWORKS", 2, "DAILY · AUG → DEC 24, 2026 · BASE BREAKOUT")
     j17, j18 = AN.j("2026-12-17"), AN.j("2026-12-18")
     lay, k = AN.render(g, STARTS[i] + 0.1, 2.0, hl={j18: HONEY} if g >= at_word(i, "followed through") else None)
@@ -801,8 +929,8 @@ def sc34(g):
     overlays(base, g, i, src="YAHOO FINANCE · DAILY OHLCV", cap_y=CAPY + 20)
     return base
 VV = CChart("V", "2026-09-01", box=(150, 300, 1500, 640), vbox_h=130, yticks=[360, 380, 400, 420, 440])
-def sc35(g):
-    i = 35; base = navy(g); t1 = cap(i, 1)[0]
+def sc40(g):
+    i = 40; base = navy(g); t1 = cap(i, 1)[0]
     bo_head(base, "V", "VISA", 3, "DAILY · SEP → DEC 24, 2026")
     jl = VV.n - 1; lay, k = VV.render(g, STARTS[i] + 0.1, 2.0, hl={jl: RED} if g >= t1 else None)
     VV.hline(lay, 442.23, HONEY, g, at_word(i, "November high"), "NOV 5 HIGH $442.23", j0=VV.j("2026-11-05"))
@@ -815,8 +943,8 @@ def sc35(g):
     return base
 VZC = CChart("VZ", "2026-07-01", box=(150, 300, 1500, 640), vbox_h=130, yticks=[42, 45, 48, 51])
 VZLOWS = [("2026-10-09", 40.81), ("2026-10-26", 42.47), ("2026-11-19", 45.08), ("2026-12-16", 47.22)]
-def sc36(g):
-    i = 36; base = navy(g); t1 = cap(i, 1)[0]
+def sc41(g):
+    i = 41; base = navy(g); t1 = cap(i, 1)[0]
     bo_head(base, "VZ", "VERIZON", 4, "DAILY · JUL → DEC 24, 2026")
     lay, k = VZC.render(g, STARTS[i] + 0.1, 2.0)
     VZC.hline(lay, 51.67, HONEY, g, at_word(i, "September high"), "SEP 15 HIGH $51.67", j0=VZC.j("2026-09-15"))
@@ -832,8 +960,8 @@ def sc36(g):
     if g >= at_word(i, "would trigger"): pill(base, "TRIGGER: CLOSE > $51.67 ON STRONG VOLUME", 1530, 168, at_word(i, "would trigger"), g, bg=HONEY, fg=INK, size=28, ha="right")
     overlays(base, g, i, src="YAHOO FINANCE · DAILY OHLCV", cap_y=CAPY + 20)
     return base
-def sc37(g):
-    i = 37; base = navy(g)
+def sc42(g):
+    i = 42; base = navy(g)
     for k, (sym, nm, tag, col) in enumerate([("CSCO", "CISCO", "AI NETWORKING", BLUE), ("ANET", "ARISTA", "AI NETWORKING", BLUE), ("V", "VISA", "PAYMENTS", GREEN), ("VZ", "VERIZON", "TELECOM", HONEY)]):
         c = ledger(380, 400, col); d = ImageDraw.Draw(c); alpha_paste(c, logo(sym, 170), (105, 50))
         d.text((190, 270), nm, font=font("black", 44), fill=IVORY, anchor="mm"); d.text((190, 330), tag, font=font("black", 30), fill=col, anchor="mm")
@@ -843,8 +971,8 @@ def sc37(g):
     return base
 
 # ================= CLOSE =================
-def sc38(g):
-    i = 38; base = fade_bg("times", g, i, dark=0.72, blur=5, left=False); t1 = cap(i, 1)[0]
+def sc43(g):
+    i = 43; base = fade_bg("times", g, i, dark=0.72, blur=5, left=False); t1 = cap(i, 1)[0]
     for k, (n, txt, sub, col, wd) in enumerate([("1", "THE SIGNATURE", "TRUMP · ANY DAY", HONEY, "The signature"), ("2", "BEIJING'S ANSWER", "RARE EARTHS", RED, "Beijing's answer"), ("3", "THE 10-YEAR", "AT 5%", BLUE, "the ten-year")]):
         c = ledger(520, 300, col); d = ImageDraw.Draw(c); d.rounded_rectangle([30, 30, 110, 110], 14, fill=col); d.text((70, 70), n, font=font("black", 56), fill=INK, anchor="mm")
         d.text((30, 140), txt, font=font("black", 46), fill=IVORY); d.text((30, 210), sub, font=font("black", 38), fill=col)
@@ -854,8 +982,8 @@ def sc38(g):
         pill(base, "RARE EARTHS CUT → OUT OF STOCKS THAT NEED THEM", 130, 700, at_word(i, "If rare earths"), g, bg=RED, fg=WHITE, size=34)
     overlays(base, g, i, cred=PH["times"][1], cap_y=CAPY + 20)
     return base
-def sc39(g):
-    i = 39; base = navy(g); t1 = cap(i, 1)[0]
+def sc44(g):
+    i = 44; base = navy(g); t1 = cap(i, 1)[0]
     pill(base, "WILL CHINA HIT BACK WITH RARE EARTHS?", W / 2, 160, STARTS[i] + 0.1, g, bg=IVORY, fg=INK, size=44, ha="center")
     for k, (s, col, x) in enumerate([("YES", RED, 520), ("NO", GREEN, 1400)]):
         card = ledger(700, 300, col); im = head3d_img(s, size=150, top=mix(col, (255, 255, 255), 0.3), bot=col, side=mix(col, (0, 0, 0), 0.6), depth=12)
@@ -863,11 +991,11 @@ def sc39(g):
     if g >= t1: pill(base, "COMMENT BELOW ↓   ·   NOT FINANCIAL ADVICE", W / 2, 660, t1, g, bg=HONEY, fg=INK, size=38, ha="center")
     overlays(base, g, i, cap_y=CAPY)
     return base
-def sc40(g):
-    i = 40; base = fade_bg("nyse", g, i, dark=0.78, blur=8, left=False)
+def sc45(g):
+    i = 45; base = fade_bg("nyse", g, i, dark=0.78, blur=8, left=False)
     wm = head3d_img("MARKET MIND", size=140, top=(255, 214, 90), bot=(255, 150, 20), side=(120, 60, 0), depth=12)
     p = eo(prog(g, STARTS[i] + 0.1, 0.5)); paste_with_shadow(base, wm, ((W - wm.width) / 2, 300 + lerp(40, 0, p)), alpha=p)
     pill(base, "SUBSCRIBE · WEEKLY MARKET BREAKDOWN", W / 2, 520, at_word(i, "Subscribe") + 0.2, g, bg=RED, fg=WHITE, size=44, ha="center")
     overlays(base, g, i, caps=False)
     return base
-BODY = [globals()[f"sc{k}"] for k in range(41)]
+BODY = [globals()[f"sc{k}"] for k in range(46)]
