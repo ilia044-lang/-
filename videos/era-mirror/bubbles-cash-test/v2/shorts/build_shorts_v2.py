@@ -76,7 +76,15 @@ def cover_assets(k):
     return bg, card, cd.size
 
 
+PICK = {"a": "opt_a1", "b": "opt_b1"}   # chosen from cover_options.py (A1 "10 MONTHS", B1 "$100B"); clearest hook for a stranger
+
+
 def cover_html(k):
+    if k in PICK:
+        work = b1.WORK
+        import cover_options as CO          # it points b1.WORK at its own folder on import; restore ours
+        b1.WORK = work; CO.WORK.mkdir(parents=True, exist_ok=True)
+        return b1.page(getattr(CO, PICK[k])(), bg="#0C1018")
     ab, GOLD, CREAM = b1.ab, b1.GOLD, b1.CREAM
     lab = "font-family:'Barlow Condensed';font-weight:600;letter-spacing:.16em"
     bg, card, (cw, ch) = cover_assets(k)

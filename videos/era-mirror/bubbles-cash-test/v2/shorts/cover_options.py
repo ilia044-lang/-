@@ -45,7 +45,7 @@ LAB = "font-family:'Barlow Condensed';font-weight:800;letter-spacing:.14em"
 img = lambda f, st: f'<img src="file://{f}" style="position:absolute;{st}">'
 mark = ab(f"right:80px;top:120px;{LAB};font-size:30px;letter-spacing:.24em;color:rgba(242,236,221,.75)", "ERA MIRROR")
 strip = lambda t: f'<span style="background:rgba(12,16,24,.78);padding:6px 14px;-webkit-box-decoration-break:clone;box-decoration-break:clone">{t}</span>'
-credit = lambda t: ab(f"left:80px;top:1640px;width:920px;font-family:'Barlow Condensed';font-weight:600;font-size:20px;line-height:1.7;letter-spacing:.08em;color:rgba(242,236,221,.75)", strip(html.escape(t)))
+credit = lambda t: ab(f"left:80px;top:1530px;width:920px;font-family:'Barlow Condensed';font-weight:600;font-size:20px;line-height:1.7;letter-spacing:.08em;color:rgba(242,236,221,.75)", strip(html.escape(t)))
 
 
 def opt_a1():
