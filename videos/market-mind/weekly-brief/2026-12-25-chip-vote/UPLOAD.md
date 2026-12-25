@@ -2,13 +2,26 @@
 
 | File | What |
 |---|---|
-| `chip_vote_331_0_dec25_short.mp4` | **Upload this one.** 1080x1920, 30 fps, 48.3 s, 9.7 MB (2-pass x264), -14.6 LUFS, 0 hard cuts. Frame 1 = cover K1 (mean pixel diff 1.7). Last 2 s: Market Mind + Subscribe, loop-safe |
+| `chip_vote_331_0_dec25_short.mp4` | **Upload this one.** 1080x1920, 30 fps, 49.0 s, 9.7 MB (2-pass x264), -14.7 LUFS, 0 hard cuts. Frame 1 = cover K1 (mean pixel diff 1.7). Last 2 s: Market Mind + Subscribe, loop-safe |
 | `cover_chip_K1.png` | Cover in the video: "331–0" (Anton) + "WILL HE SIGN?" under Trump's official portrait |
 | `cover_chip_K2.png` | Option: "Will he sign it?" (Playfair) + "331–0 IN CONGRESS" |
 | `cover_chip_K3.png` | Option: Cadence logo + "−13.9%" + "WORST DAY SINCE 2008" |
 | `covers_sheet.jpg` | The three side by side |
 
 Swapping the cover takes about 3 minutes (`COVER=K2 python3 chip.py render && python3 chip.py audio`, then the 2-pass encode).
+
+## Update Dec 25 (v2): Trump says he will sign
+On Thursday Dec 24 Trump told NBC News he will sign the bill: "I'm going to sign it", "I won't veto it. We can live with it" (NBC via UPI, Dec 24; ABC News, Dec 24). As of Dec 25, 15:40 UTC, no report says he has signed it.
+- Line 8 is now: "The twist: Trump warned it could cause a large-scale trade war. Then he flipped."
+- Line 9 is now: "On Christmas Eve he said, I won't veto it. We can live with it."
+- On screen: "WILL SIGN" + "NOT SIGNED YET · DEC 25". The quote card switches from the WSJ quote to the NBC quote, then a strip: TUE "WE'LL SEE" · THEN "TRADE WAR" · THU "I'LL SIGN IT".
+- The "could die without a veto" line and the pocket-veto strip are gone.
+- Header: BILL STATUS: DEC 25.
+- Cover K1 ("WILL HE SIGN?") is unchanged, as asked. It still holds because he has not signed yet.
+
+Suggested description (replaces "The bill is waiting on Trump, who says it could trigger a trade war."):
+Congress passed the chip export bill 331-0. Nvidia fell 4.6% on Tuesday and bounced 4.4% on Wednesday. Cadence dropped 13.9% and stayed down. Trump warned it could trigger a trade war, then said on Christmas Eve he will sign it.
+Prices: daily closes Dec 21 to Dec 23, 2026. Sources: CNBC, NBC News, ABC News, Yahoo Finance, Tech Times.
 
 ## Title (as approved)
 331-0 Chip Vote: Nvidia Bounced Back, Cadence Didn't

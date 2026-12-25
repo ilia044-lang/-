@@ -24,7 +24,7 @@ KL_TUE, KL_WED = ch("KLAC", MON, TUE), ch("KLAC", TUE, WED)
 NV_BACK = (close_on("NVDA", WED) - close_on("NVDA", TUE)) / (close_on("NVDA", MON) - close_on("NVDA", TUE)) * 100
 assert round(NV_TUE, 1) == -4.6 and round(NV_WED, 1) == 4.4 and round(CD_TUE, 1) == -13.9 and abs(CD_WED) < 0.5
 assert NV_BACK > 85                                                    # "won back almost all of it" (90%)
-ASOF_LINE = "PRICES: DEC 23, 2026 CLOSE · BILL STATUS: DEC 24"
+ASOF_LINE = "PRICES: DEC 23, 2026 CLOSE · BILL STATUS: DEC 25"
 DISCLAIMER = "EDUCATIONAL, NOT FINANCIAL ADVICE"; CAPW = 4; CAPSIZE = 66
 
 def report():
@@ -42,14 +42,14 @@ LINES = [
  (3, "Wednesday, Nvidia won back almost all of it. Cadence didn't.", "WEDNESDAY: {SPLIT}"),
  (4, "Why? Nvidia's forecast already assumes zero China data center sales.", "NVIDIA'S CHINA FORECAST: {$0}"),
  (4, "Toolmaker KLA gets about thirty percent of its revenue from China.", "KLA: {~30%} FROM CHINA"),
- (5, "The twist: Trump hasn't signed it. He warns of a large-scale trade war.", "NOT {SIGNED}"),
- (5, "If he sits on it, the bill could die without a veto.", "IT COULD {DIE} UNSIGNED"),
+ (5, "The twist: Trump warned it could cause a large-scale trade war. Then he flipped.", "THEN HE {FLIPPED}"),
+ (5, "On Christmas Eve he said, I won't veto it. We can live with it.", "HE'LL {SIGN} IT"),
  (6, "Would you sign it? Tell me below. Not financial advice.", "WOULD YOU {SIGN} IT?"),
  (6, "The full week is in Saturday's Market Week.", "WOULD YOU {SIGN} IT?"),
  (7, "Subscribe so you catch it.", None),
 ]
 SRC = {1: "CNBC · TECH TIMES · CHIP DISPATCH (DEC 21-23)", 2: "YAHOO FINANCE · DAILY CLOSES", 3: "YAHOO FINANCE · DAILY CLOSES",
-       4: "NVIDIA Q3 FY27 OUTLOOK (NOV 2026) · KLA FY2026 10-K", 5: "WSJ VIA CNBC (DEC 23) · TECH TIMES", 6: None}
+       4: "NVIDIA Q3 FY27 OUTLOOK (NOV 2026) · KLA FY2026 10-K", 5: "NBC VIA UPI · ABC NEWS (DEC 24) · WSJ VIA CNBC", 6: None}
 PH_DIR = os.path.join(HERE, "photos")
 PHOTOS = {0: ("capitol.jpg", "PHOTO: MARTIN FALBISONER · CC BY-SA 3.0", 0.55), 1: ("capitol.jpg", "PHOTO: MARTIN FALBISONER · CC BY-SA 3.0", 0.74),
           2: ("nasdaq.jpg", "PHOTO: NIELSONCAETANOSALMERON · CC BY 4.0", 0.76), 3: ("wallst.jpg", "PHOTO: AJAY SURESH · CC BY 4.0", 0.78),
@@ -431,26 +431,29 @@ def sc5(t):
     p = eo(prog(t, a, 0.45)); paste_with_shadow(im, por, (PX, PY + (1 - p) * 50), alpha=p, blur=18, off=(0, 10))
     alpha_paste(im, small(TRUMP_CRED, 18, (200, 206, 220)), (PX + 4, PY + ph + 8), p)
     x2 = PX + pw + 30; w2 = PW - pw - 30
-    ts = at_word(7, "hasn't")
-    if t >= ts - 0.05:
-        q = back(prog(t, ts, 0.35)); st = pill_img("NOT SIGNED", XRED, WHITE, size=56); s_ = scaled(st, lerp(1.4, 1, q))
-        alpha_paste(im, s_, (x2 + (w2 - s_.width) / 2, PY + 40 + (st.height - s_.height) / 2), min(1, q * 3))
-        alpha_paste(im, small("AS OF DEC 24", 28, MUTED, "black"), (x2 + (w2 - 190) / 2, PY + 150), min(1, q * 3))
-    tq = at_word(7, "He warns")
+    tq = at_word(7, "warned"); t8 = TL["segs"][8]["t0"] - 0.1
     if t >= tq - 0.05:
         q = eo(prog(t, tq, 0.4)); c = rrect(w2, 330, 22, (16, 22, 36, 246)); dc = ImageDraw.Draw(c)
-        dc.rectangle((30, 40, 90, 46), fill=GOLD)
-        for j, ln in enumerate(["\u201clikely cause a", "large-scale trade", "war, and worse\u201d"]): etext(c, (30, 120 + j * 62), ln, SERIFI(50, 700), WHITE)
-        dc.text((30, 290), "TRUMP TO WSJ · DEC 22", font=font("semi", 24), fill=MUTED)
+        new = t >= t8
+        dc.rectangle((30, 40, 90, 46), fill=(84, 214, 132) if new else GOLD)
+        lines_ = ["\u201cI won't veto it.", "We can live", "with it.\u201d"] if new else ["\u201clikely cause a", "large-scale trade", "war, and worse\u201d"]
+        r = eo(prog(t, t8, 0.35)) if new else 1
+        for j, ln in enumerate(lines_): etext(c, (30 + (1 - r) * 30, 120 + j * 62), ln, SERIFI(50, 700), WHITE)
+        dc.text((30, 290), "TRUMP TO NBC · DEC 24" if new else "TRUMP TO THE WSJ", font=font("semi", 24), fill=MUTED)
         paste_with_shadow(im, c, (x2, PY + 230 + (1 - q) * 40), alpha=q, blur=14, off=(0, 8))
+    ts = at_word(7, "flipped")
+    if t >= ts - 0.05:
+        q = back(prog(t, ts, 0.35)); st = pill_img("WILL SIGN", (84, 214, 132), INK, size=56); s_ = scaled(st, lerp(1.4, 1, q))
+        alpha_paste(im, s_, (x2 + (w2 - s_.width) / 2, PY + 40 + (st.height - s_.height) / 2), min(1, q * 3))
+        sm = small("NOT SIGNED YET · DEC 25", 26, MUTED, "black"); alpha_paste(im, sm, (x2 + (w2 - sm.width) / 2, PY + 150), min(1, q * 3))
     if t >= t8:
-        q = eo(prog(t, t8, 0.4)); y = PY + 600
-        steps = [("10 DAYS TO ACT", "SUNDAYS DON'T COUNT", (60, 72, 100)), ("CONGRESS ENDS", "JAN 3", (60, 72, 100)), ("NO SIGNATURE?", "IT CAN LAPSE", XRED)]
+        y = PY + 600
+        steps = [("TUE DEC 22", "\u201cWE'LL SEE\u201d", (60, 72, 100)), ("THEN", "\u201cTRADE WAR\u201d", (60, 72, 100)), ("THU DEC 24", "\u201cI'LL SIGN IT\u201d", (46, 150, 92))]
         for j, (h1, h2, col) in enumerate(steps):
             qq = eo(prog(t, t8 + j * 0.35, 0.35))
             if qq <= 0: continue
             c = rrect(318, 150, 20, col + (245,)); dc = ImageDraw.Draw(c)
-            dc.text((159, 30), h1, font=font("black", 30), fill=WHITE, anchor="ma"); dc.text((159, 86), h2, font=font("semi", 26), fill=(230, 234, 244), anchor="ma")
+            dc.text((159, 30), h1, font=font("black", 30), fill=WHITE, anchor="ma"); dc.text((159, 86), h2, font=font("semi", 28), fill=(236, 240, 248), anchor="ma")
             paste_with_shadow(im, c, (PX + j * 351, y + (1 - qq) * 40), alpha=qq, blur=12, off=(0, 6))
     return im
 

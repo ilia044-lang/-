@@ -11,7 +11,7 @@ KL_TUE, KL_WED = ch("KLAC", MON, TUE), ch("KLAC", TUE, WED)
 NV_BACK = (close_on("NVDA", WED) - close_on("NVDA", TUE)) / (close_on("NVDA", MON) - close_on("NVDA", TUE)) * 100
 assert round(NV_TUE, 1) == -4.6 and round(NV_WED, 1) == 4.4 and round(CD_TUE, 1) == -13.9 and abs(CD_WED) < 0.5
 assert NV_BACK > 85                                                    # "won back almost all of it" (90%)
-ASOF_LINE = "PRICES: DEC 23, 2026 CLOSE · BILL STATUS: DEC 24"
+ASOF_LINE = "PRICES: DEC 23, 2026 CLOSE · BILL STATUS: DEC 25"
 DISCLAIMER = "EDUCATIONAL, NOT FINANCIAL ADVICE"; CAPW = 4; CAPSIZE = 66
 
 def report():
@@ -29,14 +29,14 @@ LINES = [
  (3, "Wednesday, Nvidia won back almost all of it. Cadence didn't.", "WEDNESDAY: {SPLIT}"),
  (4, "Why? Nvidia's forecast already assumes zero China data center sales.", "NVIDIA'S CHINA FORECAST: {$0}"),
  (4, "Toolmaker KLA gets about thirty percent of its revenue from China.", "KLA: {~30%} FROM CHINA"),
- (5, "The twist: Trump hasn't signed it. He warns of a large-scale trade war.", "NOT {SIGNED}"),
- (5, "If he sits on it, the bill could die without a veto.", "IT COULD {DIE} UNSIGNED"),
+ (5, "The twist: Trump warned it could cause a large-scale trade war. Then he flipped.", "THEN HE {FLIPPED}"),
+ (5, "On Christmas Eve he said, I won't veto it. We can live with it.", "HE'LL {SIGN} IT"),
  (6, "Would you sign it? Tell me below. Not financial advice.", "WOULD YOU {SIGN} IT?"),
  (6, "The full week is in Saturday's Market Week.", "WOULD YOU {SIGN} IT?"),
  (7, "Subscribe so you catch it.", None),
 ]
 SRC = {1: "CNBC · TECH TIMES · CHIP DISPATCH (DEC 21-23)", 2: "YAHOO FINANCE · DAILY CLOSES", 3: "YAHOO FINANCE · DAILY CLOSES",
-       4: "NVIDIA Q3 FY27 OUTLOOK (NOV 2026) · KLA FY2026 10-K", 5: "WSJ VIA CNBC (DEC 23) · TECH TIMES", 6: None}
+       4: "NVIDIA Q3 FY27 OUTLOOK (NOV 2026) · KLA FY2026 10-K", 5: "NBC VIA UPI · ABC NEWS (DEC 24) · WSJ VIA CNBC", 6: None}
 PH_DIR = os.path.join(HERE, "photos")
 PHOTOS = {0: ("capitol.jpg", "PHOTO: MARTIN FALBISONER · CC BY-SA 3.0", 0.55), 1: ("capitol.jpg", "PHOTO: MARTIN FALBISONER · CC BY-SA 3.0", 0.74),
           2: ("nasdaq.jpg", "PHOTO: NIELSONCAETANOSALMERON · CC BY 4.0", 0.76), 3: ("wallst.jpg", "PHOTO: AJAY SURESH · CC BY 4.0", 0.78),
