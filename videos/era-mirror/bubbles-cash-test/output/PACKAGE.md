@@ -1,6 +1,6 @@
 # Package: Bubbles Don't Pop When They're Expensive
 
-Length 16:09 (970.0 s). Last 20 s: music only, free for the end screen. Subscribe line spoken at 15:43.
+Length 15:54 (954.7 s). Last 20 s: music only, free for the end screen. Subscribe line spoken at 15:27.
 
 ## Upload settings (Ilia uploads; nothing was uploaded)
 - Altered or synthetic content: **ON** (AI narration voice; three AI-made music tracks).
@@ -19,12 +19,12 @@ Not financial advice. Numbers are as of December 2026; sources below.
 
 0:00 Cold open: the list
 1:12 1996: The warning that came too early
-2:34 2000: The list
-4:16 The man who said Amazon would run out of cash
+2:32 2000: The list
+4:15 The man who said Amazon would run out of cash
 5:43 The fiber nobody used
-7:30 2005: The speech they laughed at
-9:48 2026: The cash test
-12:29 What's different, and what to watch
+7:27 2005: The speech they laughed at
+9:43 2026: The cash test
+12:22 What's different, and what to watch
 
 SOURCES
 Primary documents and data

@@ -1,0 +1,1163 @@
+{
+ "c0_01": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.2,
+  "dur": 4.8,
+  "heard": "On March 20, 2000, a financial magazine printed a list.",
+  "flag": false
+ },
+ "c0_02": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.48,
+  "dur": 4.68,
+  "heard": "207 internet companies and next to each name a number.",
+  "flag": false
+ },
+ "c0_03": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.2,
+  "dur": 8.56,
+  "heard": "not a stock price, not a forecast, a number of months, how long each company could keep paying its bills before the money ran out.",
+  "flag": false
+ },
+ "c0_04": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.64,
+  "dur": 7.12,
+  "heard": "Ten days earlier, the NASDAQ had closed at the highest level it would see for the next 15 years.",
+  "flag": false
+ },
+ "c0_05": {
+  "score": 0.936,
+  "extra_words": 1,
+  "long_gaps": [],
+  "tail": 0.64,
+  "dur": 9.32,
+  "heard": "26 years later, the company's building artificial intelligence are spending more than 700 billion dollars a year on chips, power, and buildings.",
+  "flag": false
+ },
+ "c0_06": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.34,
+  "dur": 5.6,
+  "heard": "And for the first time, the biggest of them are expected to spend more cash than they bring in.",
+  "flag": false
+ },
+ "c0_07": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.9,
+  "dur": 4.92,
+  "heard": "So is this the top or is all of it just noise?",
+  "flag": false
+ },
+ "c0_08": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.36,
+  "dur": 10.44,
+  "heard": "To answer that, we have to go back to the people who saw the last two crashes coming, because some of them were early by years, and a few of them were right almost to the week.",
+  "flag": false
+ },
+ "c0_09": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.56,
+  "dur": 2.6,
+  "heard": "What separated them was one idea.",
+  "flag": false
+ },
+ "c0_10": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.32,
+  "dur": 4.48,
+  "heard": "Bubbles don't pop when they're expensive. They pop when the cash runs out.",
+  "flag": false
+ },
+ "c1_01": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 1.04,
+  "dur": 4.04,
+  "heard": "December 5, 1996, Washington.",
+  "flag": false
+ },
+ "c1_02": {
+  "score": 0.967,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.16,
+  "dur": 11.0,
+  "heard": "Allen Greenspan, Chairman of the Federal Reserve, is giving an evening speech to a think tank. It is long and dry, and most of the room is waiting for it to end.",
+  "flag": false
+ },
+ "c1_03": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.48,
+  "dur": 3.64,
+  "heard": "Then, deep in the text, he asks a question.",
+  "flag": false
+ },
+ "c1_04": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.7,
+  "dur": 6.36,
+  "heard": "How do we know when irrational exuberance has unduly escalated asset values?",
+  "flag": false
+ },
+ "c1_05": {
+  "score": 0.917,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.58,
+  "dur": 6.2,
+  "heard": "to words, irrational exuberance, and markets around the world dip the next morning.",
+  "flag": false
+ },
+ "c1_06": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.46,
+  "dur": 5.64,
+  "heard": "The man who controls America's interest rates seems to be saying stocks are too expensive.",
+  "flag": false
+ },
+ "c1_07": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.2,
+  "dur": 2.96,
+  "heard": "He was right by almost any measure they were.",
+  "flag": false
+ },
+ "c1_08": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.35,
+  "dur": 1.41,
+  "heard": "and it didn't matter.",
+  "flag": false
+ },
+ "c1_09": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.38,
+  "dur": 7.6,
+  "heard": "The Dow closed at 6,437 that day. Over the next four years, it climbed another 70%.",
+  "flag": false
+ },
+ "c1_10": {
+  "score": 0.941,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.34,
+  "dur": 6.96,
+  "heard": "Anyone who sold on Greenspan's warning, watch the party go on without them, year after year.",
+  "flag": false
+ },
+ "c1_11": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.4,
+  "dur": 4.68,
+  "heard": "Here's the thing about price. Expensive can last a very long time.",
+  "flag": false
+ },
+ "c1_12": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 1.4,
+  "dur": 7.28,
+  "heard": "As long as new money keeps arriving, an expensive company can stay expensive and get more expensive.",
+  "flag": true
+ },
+ "c1_13": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.18,
+  "dur": 2.52,
+  "heard": "So if price wasn't the signal, what was?",
+  "flag": false
+ },
+ "c2_01": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.76,
+  "dur": 2.44,
+  "heard": "Back to March, 2000.",
+  "flag": false
+ },
+ "c2_02": {
+  "score": 0.88,
+  "extra_words": -1,
+  "long_gaps": [],
+  "tail": 0.24,
+  "dur": 4.16,
+  "heard": "The list ran in barons under a two-word headline, Burning Up.",
+  "flag": true
+ },
+ "c2_03": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.38,
+  "dur": 7.56,
+  "heard": "The reporter was Jack Willoughby. The math came from a small research firm called Pegasus, founded by Greg Kyle.",
+  "flag": false
+ },
+ "c2_04": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.78,
+  "dur": 6.16,
+  "heard": "They did something almost nobody on Wall Street was doing. They ignored the stock prices completely.",
+  "flag": false
+ },
+ "c2_05": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.62,
+  "dur": 8.44,
+  "heard": "they took each company's cash in the bank, divided it by how fast that company was losing money and got a simple answer months to live.",
+  "flag": false
+ },
+ "c2_06": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.34,
+  "dur": 5.96,
+  "heard": "The results were brutal of the 207 companies. About three out of four were burning cash.",
+  "flag": false
+ },
+ "c2_07": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.46,
+  "dur": 4.68,
+  "heard": "At least 51 were on track to run dry within a year.",
+  "flag": false
+ },
+ "c2_08": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.38,
+  "dur": 6.16,
+  "heard": "And one name on the list was Amazon, by the magazine's count, about 10 months of cash left.",
+  "flag": false
+ },
+ "c2_09": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.32,
+  "dur": 4.4,
+  "heard": "The article opened with a question, when will the internet bubble burst?",
+  "flag": false
+ },
+ "c2_10": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.52,
+  "dur": 7.72,
+  "heard": "and then it answered it. For scores of these companies, it said that popping sound would be heard before the end of the year.",
+  "flag": false
+ },
+ "c2_11": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.34,
+  "dur": 0.72,
+  "heard": "it was.",
+  "flag": false
+ },
+ "c2_12": {
+  "score": 0.933,
+  "extra_words": -1,
+  "long_gaps": [],
+  "tail": 2.26,
+  "dur": 8.08,
+  "heard": "Hets.com went public in February 2000 and shut down that November, nine months later.",
+  "flag": true
+ },
+ "c2_13": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.18,
+  "dur": 5.28,
+  "heard": "Others followed, one after another, as the cash ran out and nobody would lend them more.",
+  "flag": false
+ },
+ "c2_14": {
+  "score": 0.933,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.76,
+  "dur": 7.36,
+  "heard": "by October 2002, the Nostoc had lost 78% of its value.",
+  "flag": false
+ },
+ "c2_15": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.48,
+  "dur": 7.68,
+  "heard": "Greenspan had looked at prices and been early by three years. Pegasus looked at cash and was right within weeks.",
+  "flag": false
+ },
+ "c2_16": {
+  "score": 0.933,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.66,
+  "dur": 5.64,
+  "heard": "but that list contains a twist, and it's the most important part of the story.",
+  "flag": false
+ },
+ "c3_01": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.7,
+  "dur": 6.16,
+  "heard": "June 23, 2000, a 28-page report lands from Lehman Brothers.",
+  "flag": false
+ },
+ "c3_02": {
+  "score": 0.889,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.3,
+  "dur": 4.28,
+  "heard": "The author is a bond analyst named Ravi Surya.",
+  "flag": true
+ },
+ "c3_03": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.52,
+  "dur": 5.64,
+  "heard": "His target is Amazon. He calls its credit extremely weak and deteriorating.",
+  "flag": false
+ },
+ "c3_04": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.42,
+  "dur": 8.28,
+  "heard": "He points out that for 13 straight quarters, Amazon had raised about 95 cents of outside money for every dollar of sales.",
+  "flag": false
+ },
+ "c3_05": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.54,
+  "dur": 4.04,
+  "heard": "In plain words, the company was being kept alive by lenders.",
+  "flag": false
+ },
+ "c3_06": {
+  "score": 0.933,
+  "extra_words": -1,
+  "long_gaps": [],
+  "tail": 0.44,
+  "dur": 3.16,
+  "heard": "Amazon stock falls 19% that day.",
+  "flag": false
+ },
+ "c3_07": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.28,
+  "dur": 8.28,
+  "heard": "The company's spokesman calls the report pure hogwash. Amazon, he says, has over a billion dollars in the bank.",
+  "flag": false
+ },
+ "c3_08": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.68,
+  "dur": 1.32,
+  "heard": "who was right.",
+  "flag": false
+ },
+ "c3_09": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.31,
+  "dur": 1.01,
+  "heard": "both of them.",
+  "flag": false
+ },
+ "c3_10": {
+  "score": 0.941,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.24,
+  "dur": 5.56,
+  "heard": "Curia was right about the bubble. Hundreds of companies, like the ones he described, were wiped out.",
+  "flag": false
+ },
+ "c3_11": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.54,
+  "dur": 4.4,
+  "heard": "But Amazon cut costs, found more cash, and survived.",
+  "flag": false
+ },
+ "c3_12": {
+  "score": 0.976,
+  "extra_words": -1,
+  "long_gaps": [],
+  "tail": 1.12,
+  "dur": 9.0,
+  "heard": "And today, in just the third quarter of 2026, Amazon's cloud division alone brought in $46 billion.",
+  "flag": false
+ },
+ "c3_13": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.58,
+  "dur": 7.04,
+  "heard": "That's the lesson people forget. A bubble can be real and the technology can be real at the same time.",
+  "flag": false
+ },
+ "c3_14": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.54,
+  "dur": 5.84,
+  "heard": "The internet did change everything. It just didn't save most of the companies that were selling it.",
+  "flag": false
+ },
+ "c3_15": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.32,
+  "dur": 4.12,
+  "heard": "The ones that survived were the ones that didn't run out of cash first.",
+  "flag": false
+ },
+ "c4_01": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.44,
+  "dur": 4.32,
+  "heard": "There's a second story from that era, and it looks a lot like today.",
+  "flag": false
+ },
+ "c4_02": {
+  "score": 0.955,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.98,
+  "dur": 9.52,
+  "heard": "In the late 90s, telecom companies were laying fiber-optic cable across the world, betting that internet traffic would never stop growing.",
+  "flag": false
+ },
+ "c4_03": {
+  "score": 0.929,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.52,
+  "dur": 4.8,
+  "heard": "The company selling them the equipment had a clever way to keep orders coming.",
+  "flag": false
+ },
+ "c4_04": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.52,
+  "dur": 3.96,
+  "heard": "They lent their own customers the money to buy it.",
+  "flag": false
+ },
+ "c4_05": {
+  "score": 0.974,
+  "extra_words": -1,
+  "long_gaps": [],
+  "tail": 0.62,
+  "dur": 7.64,
+  "heard": "Lucent, one of the biggest equipment makers in America, had about $8.1 billion in these financing commitments.",
+  "flag": false
+ },
+ "c4_06": {
+  "score": 0.963,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.44,
+  "dur": 9.04,
+  "heard": "When the boom ended, many of those customers went bankrupt. Lucent rode off about three and a half billion dollars in loans to customers who couldn't pay.",
+  "flag": false
+ },
+ "c4_07": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.34,
+  "dur": 8.12,
+  "heard": "and by 2002, its revenue had fallen by more than half. In 2006, it disappeared into a merger.",
+  "flag": false
+ },
+ "c4_08": {
+  "score": 0.957,
+  "extra_words": -2,
+  "long_gaps": [],
+  "tail": 1.14,
+  "dur": 10.08,
+  "heard": "The company whose routers ran the internet briefly became the most valuable company on earth, worth about $555 billion.",
+  "flag": false
+ },
+ "c4_09": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.26,
+  "dur": 8.92,
+  "heard": "Investors paid more than 150 times its earnings. By the fall of 2002, the stock had lost almost 90 percent.",
+  "flag": false
+ },
+ "c4_10": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.62,
+  "dur": 4.92,
+  "heard": "Now hold that picture. Equipment makers financing their own customers.",
+  "flag": false
+ },
+ "c4_11": {
+  "score": 0.881,
+  "extra_words": -1,
+  "long_gaps": [],
+  "tail": 0.06,
+  "dur": 9.68,
+  "heard": "In 2025, NVIDIA, the company whose chips power almost all of modern I.I. announced it would invest up to $100 billion in open I.I.",
+  "flag": true
+ },
+ "c4_12": {
+  "score": 0.952,
+  "extra_words": 1,
+  "long_gaps": [],
+  "tail": 0.64,
+  "dur": 3.96,
+  "heard": "Open a I.I. is one of Nvidia's biggest customers.",
+  "flag": false
+ },
+ "c4_13": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.48,
+  "dur": 1.48,
+  "heard": "We'll come back to that.",
+  "flag": false
+ },
+ "c4_14": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.2,
+  "dur": 7.04,
+  "heard": "But first, the second crash, because the next bubble wasn't about cash. It was about something you couldn't see at all.",
+  "flag": false
+ },
+ "c5_01": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.68,
+  "dur": 5.04,
+  "heard": "August 2005. Jackson Hole, Wyoming.",
+  "flag": false
+ },
+ "c5_02": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.44,
+  "dur": 9.08,
+  "heard": "Every year, the most powerful central bankers in the world meet here, and this year the conference is a farewell celebration for Alan Greenspan.",
+  "flag": false
+ },
+ "c5_03": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.52,
+  "dur": 5.44,
+  "heard": "The mood is warm, the economy is growing, house prices have been rising for years.",
+  "flag": false
+ },
+ "c5_04": {
+  "score": 0.958,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.3,
+  "dur": 11.28,
+  "heard": "Then an economist named Raghuram Raghuram stands up to present a paper. Its title is a question. Has financial development made the world riskier?",
+  "flag": false
+ },
+ "c5_05": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.56,
+  "dur": 8.76,
+  "heard": "His answer is yes. Banks, he says, are being paid to take risks that only show up rarely, and when they do show up, they can be enormous.",
+  "flag": false
+ },
+ "c5_06": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.4,
+  "dur": 6.4,
+  "heard": "And those risks are being sliced up and passed around until nobody really knows who is holding them.",
+  "flag": false
+ },
+ "c5_07": {
+  "score": 0.939,
+  "extra_words": -1,
+  "long_gaps": [],
+  "tail": 0.54,
+  "dur": 9.68,
+  "heard": "The response is cold. Larry Summers, a former Treasury secretary, tells the room he finds the paper slightly lutted premise to be largely misguided.",
+  "flag": false
+ },
+ "c5_08": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.52,
+  "dur": 8.64,
+  "heard": "Two years later, in July 2007, the head of Citigroup, Chuck Prince, explains why his bank keeps lending into the boom.",
+  "flag": false
+ },
+ "c5_09": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.32,
+  "dur": 3.68,
+  "heard": "As long as the music is playing, you've got to get up and dance.",
+  "flag": false
+ },
+ "c5_10": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 1.36,
+  "dur": 3.8,
+  "heard": "The music stopped 14 months later.",
+  "flag": true
+ },
+ "c5_11": {
+  "score": 0.929,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.26,
+  "dur": 9.44,
+  "heard": "Lehman Brothers, the same bank where Ravey Shuria had written his report, collapsed in September 2008. The S&P 500 fell by more than half.",
+  "flag": false
+ },
+ "c5_12": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.3,
+  "dur": 7.4,
+  "heard": "Notice the difference. In 2000, the danger was in plain sight, companies with no profits and dwindling cash.",
+  "flag": false
+ },
+ "c5_13": {
+  "score": 0.952,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.26,
+  "dur": 7.56,
+  "heard": "In 2008, the danger was dead, hidden inside the system, sitting off the books where the numbers looked clean.",
+  "flag": false
+ },
+ "c5_14": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.5,
+  "dur": 4.68,
+  "heard": "One bubble was made of stock. The other was made of borrowed money.",
+  "flag": false
+ },
+ "c5_15": {
+  "score": 0.909,
+  "extra_words": 2,
+  "long_gaps": [],
+  "tail": 0.02,
+  "dur": 3.56,
+  "heard": "And there's one more thing the two had in common. And the ma-",
+  "flag": true
+ },
+ "c5_16": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.48,
+  "dur": 14.36,
+  "heard": "Before the 2000 crash, the Federal Reserve raised interest rates from 4.75 to 6.5%. Before the 2008 crash, it raised them from 1% all the way to 5.25.",
+  "flag": false
+ },
+ "c5_17": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.56,
+  "dur": 6.0,
+  "heard": "Both times, the Fed was making money more expensive, just as the bubble needed more of it.",
+  "flag": false
+ },
+ "c6_01": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.3,
+  "dur": 1.48,
+  "heard": "which brings us to now.",
+  "flag": false
+ },
+ "c6_02": {
+  "score": 0.897,
+  "extra_words": -2,
+  "long_gaps": [],
+  "tail": 0.28,
+  "dur": 11.88,
+  "heard": "In 2020, Six, the five biggest cloud and my companies, Microsoft, Amazon, Alphabet, Meta and Oracle are on track to spend more than $700 billion building a Maya.",
+  "flag": true
+ },
+ "c6_03": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.28,
+  "dur": 9.88,
+  "heard": "That's about 2.4 percent of America's entire economy. At the peak of the telecom boom in 2000, that kind of spending reached about 1.2 percent.",
+  "flag": false
+ },
+ "c6_04": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.3,
+  "dur": 8.32,
+  "heard": "so this is already twice as big. And forecasts compiled by the investment firm, Apollo put it at 3.3% next year.",
+  "flag": false
+ },
+ "c6_05": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.26,
+  "dur": 2.28,
+  "heard": "Here's where Barron's list comes back.",
+  "flag": false
+ },
+ "c6_06": {
+  "score": 0.958,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.62,
+  "dur": 7.36,
+  "heard": "For years, these giants paid for a YI out of their own pockets. They made so much money elsewhere that they could afford it.",
+  "flag": false
+ },
+ "c6_07": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 1.12,
+  "dur": 4.84,
+  "heard": "That's the main reason many experts said this wasn't 2000.",
+  "flag": false
+ },
+ "c6_08": {
+  "score": 0.98,
+  "extra_words": -1,
+  "long_gaps": [],
+  "tail": 0.66,
+  "dur": 9.84,
+  "heard": "but that's changing. Amazon's free cash flow over the past year swung from about $15 billion positive to $42 billion negative.",
+  "flag": false
+ },
+ "c6_09": {
+  "score": 0.936,
+  "extra_words": -1,
+  "long_gaps": [],
+  "tail": 0.52,
+  "dur": 7.88,
+  "heard": "Alphabets was negative last quarter, and analysts expect the group as a whole to burn more cash than it makes in 2027.",
+  "flag": false
+ },
+ "c6_10": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.24,
+  "dur": 4.12,
+  "heard": "so they're borrowing, and some of it never lands on their balance sheets at all.",
+  "flag": false
+ },
+ "c6_11": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.78,
+  "dur": 6.64,
+  "heard": "Data Centers are built through separate companies, funded by private lenders, leased back for years.",
+  "flag": false
+ },
+ "c6_12": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.3,
+  "dur": 5.84,
+  "heard": "In March, the Bank for International Settlements, the Central Bank for Central Banks, gave it a name.",
+  "flag": false
+ },
+ "c6_13": {
+  "score": 0.5,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.4,
+  "dur": 1.24,
+  "heard": "Shadow Barwing.",
+  "flag": true
+ },
+ "c6_14": {
+  "score": 0.945,
+  "extra_words": -3,
+  "long_gaps": [],
+  "tail": 0.58,
+  "dur": 10.88,
+  "heard": "Then, there are the customers. OpenII reached about $50 billion in annual revenue by the end of November, according to documents reported by the Wall Street Journal.",
+  "flag": false
+ },
+ "c6_15": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.32,
+  "dur": 5.0,
+  "heard": "That's a lot. It was also about 20% below its own internal plan.",
+  "flag": false
+ },
+ "c6_16": {
+  "score": 0.966,
+  "extra_words": -1,
+  "long_gaps": [],
+  "tail": 1.08,
+  "dur": 6.52,
+  "heard": "Its adjusted operating loss in the third quarter alone was close to $11 billion.",
+  "flag": false
+ },
+ "c6_17": {
+  "score": 0.974,
+  "extra_words": -1,
+  "long_gaps": [],
+  "tail": 0.54,
+  "dur": 7.84,
+  "heard": "and it has signed up for roughly $750 billion in computing power through the end of the decade.",
+  "flag": false
+ },
+ "c6_18": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.5,
+  "dur": 7.64,
+  "heard": "And in December, the Federal Reserve, now led by Kevin Warsh, raised interest rates for the second time this year.",
+  "flag": false
+ },
+ "c6_19": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.68,
+  "dur": 8.0,
+  "heard": "The 10-year Treasury yield had already touched 5.3% in October, its highest since 2002.",
+  "flag": false
+ },
+ "c6_20": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.26,
+  "dur": 8.88,
+  "heard": "cash flow turning negative, debt moving off the books, a key customer missing its targets, and a fed raising rates into it.",
+  "flag": false
+ },
+ "c6_21": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.34,
+  "dur": 7.4,
+  "heard": "If you only read that paragraph, you'd say this is 2000 and 2008 at the same time.",
+  "flag": false
+ },
+ "c7_01": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.4,
+  "dur": 8.96,
+  "heard": "but that's not the whole picture. And if this channel only told you the scary half, we'd be doing what the hype did in 1999, just in reverse.",
+  "flag": false
+ },
+ "c7_02": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.6,
+  "dur": 7.52,
+  "heard": "Start with price. In March, 2000, investors paid more than 150 times Cisco's past earnings.",
+  "flag": false
+ },
+ "c7_03": {
+  "score": 0.949,
+  "extra_words": -1,
+  "long_gaps": [],
+  "tail": 0.28,
+  "dur": 10.24,
+  "heard": "on December 10th this year, NVIDIA traded at under 9 times what analysts expected to earn next year. That's not what a bubble at its peak looks like.",
+  "flag": false
+ },
+ "c7_04": {
+  "score": 0.979,
+  "extra_words": 1,
+  "long_gaps": [],
+  "tail": 0.14,
+  "dur": 8.72,
+  "heard": "The money is real, too. Google's cloud business grew 103% in a single year. Amazon's grew 39%.",
+  "flag": false
+ },
+ "c7_05": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.58,
+  "dur": 6.32,
+  "heard": "These aren't startups with 10 months of cash. They're some of the most profitable companies that have ever existed.",
+  "flag": false
+ },
+ "c7_06": {
+  "score": 0.972,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.5,
+  "dur": 13.08,
+  "heard": "Even the famous warning signs are argued over. The Schiller-Cape Ratio, a classic measure of how expensive stocks are, stood at about 38 this month. In December 1999, it hit 44.",
+  "flag": false
+ },
+ "c7_07": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.5,
+  "dur": 10.24,
+  "heard": "But in a paper called The Cape that Cried Wolf, a Federal Reserve economist, argues the measure is distorted by how modern companies account for things like research.",
+  "flag": false
+ },
+ "c7_08": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.42,
+  "dur": 7.52,
+  "heard": "His corrected measure says the headline number makes stocks look more expensive than they really are, still expensive.",
+  "flag": false
+ },
+ "c7_09": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.22,
+  "dur": 10.24,
+  "heard": "and the market has already had a scare. After the Fed's December hike, the S&P 500 fell almost 12% below its October record before bouncing back.",
+  "flag": false
+ },
+ "c7_10": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.62,
+  "dur": 2.04,
+  "heard": "So here's my honest read.",
+  "flag": false
+ },
+ "c7_11": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.46,
+  "dur": 8.56,
+  "heard": "This doesn't look like 2008. Back then, the debt sat with millions of ordinary homeowners and the banks that lent to them.",
+  "flag": false
+ },
+ "c7_12": {
+  "score": 1.0,
+  "extra_words": -1,
+  "long_gaps": [],
+  "tail": 0.64,
+  "dur": 6.08,
+  "heard": "Today, the core of the AI boom is funded by giants with enormous profits.",
+  "flag": false
+ },
+ "c7_13": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.48,
+  "dur": 6.2,
+  "heard": "but at the edges, it is starting to look like 2,000, the companies that borrow to rent out chips.",
+  "flag": false
+ },
+ "c7_14": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.54,
+  "dur": 9.08,
+  "heard": "the private lenders financing data centers through side doors. The customers whose spending depends on raising more money next year.",
+  "flag": false
+ },
+ "c7_15": {
+  "score": 0.949,
+  "extra_words": -1,
+  "long_gaps": [],
+  "tail": 0.34,
+  "dur": 9.04,
+  "heard": "If there's a crash, it probably won't start with Microsoft or Google. It will start where Barons would have looked, with whoever runs out of cash first.",
+  "flag": false
+ },
+ "c7_16": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.6,
+  "dur": 3.6,
+  "heard": "So instead of watching prices, watch three things.",
+  "flag": false
+ },
+ "c7_17": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.3,
+  "dur": 8.16,
+  "heard": "One, free cash flow at the big five. If it really turns negative in 2027, the cushion everyone counts on is gone.",
+  "flag": false
+ },
+ "c7_18": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.58,
+  "dur": 9.56,
+  "heard": "2. Who's lending? When the money shifts from profits to bonds and from bonds to private deals off the books, that's the 2008 part arriving.",
+  "flag": false
+ },
+ "c7_19": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.42,
+  "dur": 8.52,
+  "heard": "3. The weakest big customer. When the companies buying the chips start missing their own revenue plans, ask how many months of cash they have left.",
+  "flag": false
+ },
+ "c7_20": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 1.22,
+  "dur": 9.96,
+  "heard": "In 1996, Greenspan asked how we'd know when exuberance had gone too far. Greg Kyle answered it in 2000 with a calculator.",
+  "flag": true
+ },
+ "c7_21": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.2,
+  "dur": 4.48,
+  "heard": "Not, is it expensive? But how long until the money runs out?",
+  "flag": false
+ },
+ "c7_22": {
+  "score": 1.0,
+  "extra_words": 0,
+  "long_gaps": [],
+  "tail": 0.68,
+  "dur": 4.04,
+  "heard": "History doesn't tell you the date. It tells you where to look.",
+  "flag": false
+ },
+ "c7_23": {
+  "score": 0.923,
+  "extra_words": -1,
+  "long_gaps": [],
+  "tail": 0.46,
+  "dur": 7.6,
+  "heard": "If you want to see what happens next, from the people who lived the last time, subscribe to Eramirror.",
+  "flag": false
+ }
+}

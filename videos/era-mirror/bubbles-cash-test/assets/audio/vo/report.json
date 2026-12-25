@@ -170,9 +170,9 @@
   "heard": "it was."
  },
  "c2_12": {
-  "score": 0.933,
-  "dur": 8.08,
-  "heard": "Hets.com went public in February 2000 and shut down that November, nine months later."
+  "score": 1.0,
+  "dur": 7.76,
+  "heard": "Pets.com went public in February, 2000, and shut down that November, nine months later."
  },
  "c2_13": {
   "score": 1.0,
@@ -320,14 +320,14 @@
   "heard": "Now hold that picture.  Equipment makers financing their own customers."
  },
  "c4_11": {
-  "score": 0.881,
-  "dur": 9.68,
-  "heard": "In 2025, NVIDIA, the company whose chips power almost all of modern I.I. announced it would  invest up to $100 billion in open I.I."
+  "score": 0.926,
+  "dur": 10.64,
+  "heard": "In 2025, NVIDIA, the company whose chips power almost all of modern AI, announced it would  invest up to $100 billion in open AI."
  },
  "c4_12": {
-  "score": 0.952,
-  "dur": 3.96,
-  "heard": "Open a I.I. is one of Nvidia's biggest customers."
+  "score": 1.0,
+  "dur": 4.2,
+  "heard": "OpenAI is one of NVIDIA's biggest customers."
  },
  "c4_13": {
   "score": 1.0,
@@ -410,9 +410,9 @@
   "heard": "One bubble was made of stock.  The other was made of borrowed money."
  },
  "c5_15": {
-  "score": 0.909,
+  "score": 1.0,
   "dur": 3.56,
-  "heard": "And there's one more thing the two had in common.  And the ma-"
+  "heard": "And there's one more thing the two had in common."
  },
  "c5_16": {
   "score": 1.0,
@@ -430,9 +430,9 @@
   "heard": "which brings us to now."
  },
  "c6_02": {
-  "score": 0.897,
-  "dur": 11.88,
-  "heard": "In 2020, Six, the five biggest cloud and my companies, Microsoft, Amazon, Alphabet, Meta  and Oracle are on track to spend more than $700 billion building a Maya."
+  "score": 0.982,
+  "dur": 13.88,
+  "heard": "in 2026. The five biggest cloud and AI companies, Microsoft, Amazon, Alphabet, Meta, and Oracle  are on track to spend more than $700 billion building artificial intelligence."
  },
  "c6_03": {
   "score": 1.0,
@@ -450,9 +450,9 @@
   "heard": "Here's where Barron's list comes back."
  },
  "c6_06": {
-  "score": 0.958,
-  "dur": 7.36,
-  "heard": "For years, these giants paid for a YI out of their own pockets.  They made so much money elsewhere that they could afford it."
+  "score": 1.0,
+  "dur": 8.44,
+  "heard": "For years, these giants paid for AI out of their own pockets.  They made so much money elsewhere that they could afford it."
  },
  "c6_07": {
   "score": 1.0,
@@ -485,18 +485,163 @@
   "heard": "In March, the Bank for International Settlements, the Central Bank for Central Banks, gave it a name."
  },
  "c6_13": {
-  "score": 0.5,
-  "dur": 1.24,
-  "heard": "Shadow Barwing."
+  "score": 0.667,
+  "dur": 2.6,
+  "heard": "Shadow Borrowing. Saddle Borrow."
  },
  "c6_14": {
-  "score": 0.945,
-  "dur": 10.88,
-  "heard": "Then, there are the customers.  OpenII reached about $50 billion in annual revenue  by the end of November,  according to documents reported by the Wall Street Journal."
+  "score": 1.0,
+  "dur": 11.84,
+  "heard": "Then there are the customers. OpenAI reached about 50 billion dollars in annual revenue  by the end of November, according to documents reported by the Wall Street Journal."
  },
  "c6_15": {
   "score": 1.0,
   "dur": 5.0,
   "heard": "That's a lot.  It was also about 20% below its own internal plan."
+ },
+ "c6_16": {
+  "score": 0.966,
+  "dur": 6.52,
+  "heard": "Its adjusted operating loss in the third quarter alone was close to $11 billion."
+ },
+ "c6_17": {
+  "score": 0.974,
+  "dur": 7.84,
+  "heard": "and it has signed up for roughly $750 billion in computing power through the end of the decade."
+ },
+ "c6_18": {
+  "score": 1.0,
+  "dur": 7.64,
+  "heard": "And in December, the Federal Reserve, now led by Kevin Warsh, raised interest rates for  the second time this year."
+ },
+ "c6_19": {
+  "score": 1.0,
+  "dur": 8.0,
+  "heard": "The 10-year Treasury yield had already touched 5.3% in October, its highest since 2002."
+ },
+ "c6_20": {
+  "score": 1.0,
+  "dur": 8.88,
+  "heard": "cash flow turning negative, debt moving off the books,  a key customer missing its targets,  and a fed raising rates into it."
+ },
+ "c6_21": {
+  "score": 1.0,
+  "dur": 7.4,
+  "heard": "If you only read that paragraph, you'd say this is 2000 and 2008 at the same time."
+ },
+ "c7_01": {
+  "score": 1.0,
+  "dur": 8.96,
+  "heard": "but that's not the whole picture.  And if this channel only told you the scary half,  we'd be doing what the hype did in 1999, just in reverse."
+ },
+ "c7_02": {
+  "score": 1.0,
+  "dur": 7.52,
+  "heard": "Start with price. In March, 2000, investors paid more than 150 times Cisco's past earnings."
+ },
+ "c7_03": {
+  "score": 0.949,
+  "dur": 10.24,
+  "heard": "on December 10th this year, NVIDIA traded at under 9 times what analysts expected to earn next year.  That's not what a bubble at its peak looks like."
+ },
+ "c7_04": {
+  "score": 0.979,
+  "dur": 8.72,
+  "heard": "The money is real, too.  Google's cloud business grew 103% in a single year.  Amazon's grew 39%."
+ },
+ "c7_05": {
+  "score": 1.0,
+  "dur": 6.32,
+  "heard": "These aren't startups with 10 months of cash.  They're some of the most profitable companies  that have ever existed."
+ },
+ "c7_06": {
+  "score": 0.972,
+  "dur": 13.08,
+  "heard": "Even the famous warning signs are argued over.  The Schiller-Cape Ratio, a classic measure of how expensive stocks are, stood at about  38 this month.  In December 1999, it hit 44."
+ },
+ "c7_07": {
+  "score": 1.0,
+  "dur": 10.24,
+  "heard": "But in a paper called The Cape that Cried Wolf, a Federal Reserve economist, argues the measure  is distorted by how modern companies account for things like research."
+ },
+ "c7_08": {
+  "score": 1.0,
+  "dur": 7.52,
+  "heard": "His corrected measure says the headline number makes stocks look more expensive than they  really are, still expensive."
+ },
+ "c7_09": {
+  "score": 1.0,
+  "dur": 10.24,
+  "heard": "and the market has already had a scare. After the Fed's December hike, the S&P 500 fell almost  12% below its October record before bouncing back."
+ },
+ "c7_10": {
+  "score": 1.0,
+  "dur": 2.04,
+  "heard": "So here's my honest read."
+ },
+ "c7_11": {
+  "score": 1.0,
+  "dur": 8.56,
+  "heard": "This doesn't look like 2008.  Back then, the debt sat with millions of ordinary homeowners  and the banks that lent to them."
+ },
+ "c7_12": {
+  "score": 1.0,
+  "dur": 6.08,
+  "heard": "Today, the core of the AI boom is funded by giants with enormous profits."
+ },
+ "c7_13": {
+  "score": 1.0,
+  "dur": 6.2,
+  "heard": "but at the edges, it is starting to look like 2,000,  the companies that borrow to rent out chips."
+ },
+ "c7_14": {
+  "score": 1.0,
+  "dur": 9.08,
+  "heard": "the private lenders financing data centers through side doors.  The customers whose spending depends on raising more money next year."
+ },
+ "c7_15": {
+  "score": 0.949,
+  "dur": 9.04,
+  "heard": "If there's a crash, it probably won't start with Microsoft or Google.  It will start where Barons would have looked, with whoever runs out of cash first."
+ },
+ "c7_16": {
+  "score": 1.0,
+  "dur": 3.6,
+  "heard": "So instead of watching prices, watch three things."
+ },
+ "c7_17": {
+  "score": 1.0,
+  "dur": 8.16,
+  "heard": "One, free cash flow at the big five.  If it really turns negative in 2027,  the cushion everyone counts on is gone."
+ },
+ "c7_18": {
+  "score": 1.0,
+  "dur": 9.56,
+  "heard": "2. Who's lending? When the money shifts from profits to bonds and from bonds to private  deals off the books, that's the 2008 part arriving."
+ },
+ "c7_19": {
+  "score": 1.0,
+  "dur": 8.52,
+  "heard": "3. The weakest big customer. When the companies buying the chips start missing their own revenue  plans, ask how many months of cash they have left."
+ },
+ "c7_20": {
+  "score": 1.0,
+  "dur": 9.96,
+  "heard": "In 1996, Greenspan asked how we'd know when exuberance had gone too far.  Greg Kyle answered it in 2000 with a calculator."
+ },
+ "c7_21": {
+  "score": 1.0,
+  "dur": 4.48,
+  "heard": "Not, is it expensive?  But how long until the money runs out?"
+ },
+ "c7_22": {
+  "score": 1.0,
+  "dur": 4.04,
+  "heard": "History doesn't tell you the date. It tells you where to look."
+ },
+ "c7_23": {
+  "score": 0.923,
+  "dur": 7.6,
+  "heard": "If you want to see what happens next, from the people who lived the last time, subscribe  to Eramirror."
  }
 }

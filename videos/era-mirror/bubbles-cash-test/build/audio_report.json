@@ -1,8 +1,8 @@
 {
- "total": 969.954,
- "integrated_lufs": -16.08,
- "true_peak": -1.46,
- "lra": 7.8,
+ "total": 954.7389999999999,
+ "integrated_lufs": -16.04,
+ "true_peak": -1.47,
+ "lra": 3.8,
  "beats_silence": [
   {
    "from": 27.64,
@@ -10,28 +10,28 @@
    "max_abs": 0.0
   },
   {
-   "from": 119.84,
-   "to": 122.7,
+   "from": 118.77,
+   "to": 121.63,
    "max_abs": 0.0
   },
   {
-   "from": 322.09,
-   "to": 323.15,
+   "from": 323.8,
+   "to": 324.86,
    "max_abs": 0.0
   },
   {
-   "from": 509.37,
-   "to": 510.43,
+   "from": 508.04,
+   "to": 509.1,
    "max_abs": 0.0
   },
   {
-   "from": 682.98,
-   "to": 684.04,
+   "from": 675.02,
+   "to": 676.08,
    "max_abs": 0.0
   },
   {
-   "from": 937.43,
-   "to": 938.59,
+   "from": 921.58,
+   "to": 922.74,
    "max_abs": 0.0
   }
  ],
@@ -46,56 +46,56 @@
   {
    "track": "soundza-deep-blue-ambient-piano.flac",
    "start": 74.28,
-   "end": 234.7,
+   "end": 233.31,
    "offset": 45.0,
    "level_db": -26
   },
   {
    "track": "soundza-hopeful-documentary-score-2.flac",
-   "start": 250.32,
-   "end": 343.41,
+   "start": 248.93,
+   "end": 343.86,
    "offset": 0.0,
    "level_db": -27
   },
   {
    "track": "soundza-deep-blue-ambient-piano.flac",
-   "start": 345.01,
-   "end": 439.06,
+   "start": 345.46,
+   "end": 437.0,
    "offset": 120.0,
    "level_db": -26
   },
   {
    "track": "soundza-deep-blue-ambient-piano.flac",
-   "start": 452.53,
-   "end": 512.85,
+   "start": 449.46,
+   "end": 511.52,
    "offset": 30.0,
    "level_db": -27
   },
   {
    "track": "soundza-music-box-waltz-2.flac",
-   "start": 512.25,
-   "end": 524.93,
+   "start": 510.92,
+   "end": 522.52,
    "offset": 0.0,
    "level_db": -27
   },
   {
    "track": "soundza-deep-blue-ambient-piano.flac",
-   "start": 540.17,
-   "end": 588.61,
+   "start": 537.14,
+   "end": 583.6,
    "offset": 200.0,
    "level_db": -27
   },
   {
    "track": "soundza-dark-hypnotic-electronic-pulse-1.flac",
-   "start": 590.91,
-   "end": 750.11,
+   "start": 585.9,
+   "end": 743.0,
    "offset": 0.0,
    "level_db": -26
   },
   {
    "track": "soundza-hopeful-documentary-score-2.flac",
-   "start": 752.41,
-   "end": 969.95,
+   "start": 745.3,
+   "end": 954.74,
    "offset": 20.0,
    "level_db": -26
   }
