@@ -24,7 +24,7 @@ Full text used: research/loiperdinger_2004.txt (from the PDF at komparativna.ffz
 Dropped: a CC BY-SA 4.0 photo of a Cinématographe (TECHNES), replaced by the PD poster to avoid share-alike terms on the video.
 
 ## Sound
-All generated: Chatterbox narration (channel narrator voice, synthetic), the channel's own pad (warm-reflective-pad.wav, from third-general/build/synth_pad.py), projector rattle, hits and swell synthesized in build/build_audio.py.
+All generated: Chatterbox narration (channel narrator voice, synthetic), the channel's own pad (warm-reflective-pad.wav, from third-general/build/synth_pad.py), low hits and one air swell synthesized in build/build_audio.py. (A projector rattle was removed on 27.12 at Ilia's request.)
 
 ## Fonts
 Anton, Playfair Display, IBM Plex Mono: SIL Open Font License.

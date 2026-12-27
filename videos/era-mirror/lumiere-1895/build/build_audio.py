@@ -81,7 +81,7 @@ swell(ev["drop"] + 0.3, 1.1, 0.5)
 hit(ev["subscribe"], 70, 0.6, 0.5)
 fx = gain_to(fx, B / "st_fx.wav", -24.0)
 
-mix = vo + bed + proj + fx * 0.9
+mix = vo + bed + fx * 0.9   # projector rattle removed at Ilia's request (27.12): it read as annoying background noise
 write(B / "st_mix_raw.wav", mix)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(B / "st_mix_raw.wav"), "-af",
                 "loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000", "-ar", "48000", str(B / "mix.wav")], check=True)
