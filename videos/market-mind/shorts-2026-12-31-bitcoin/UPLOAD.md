@@ -8,6 +8,8 @@
 
 **Goes live:** Thu Dec 31, 2026, 15:00 Israel. Data: BTC Dec 26 UTC close ($49,298), S&P 500 Dec 24 close. **Refresh on the day:** Bitcoin trades 24/7, so the % will drift. On Thu morning I can re-run it on the Dec 30 BTC close and the Dec 30 S&P close (about 10 minutes, with a new voice and title number).
 
+**Custom thumbnail:** still locked, so the cover is the first frame. youtube.com/verify unlocks custom thumbnails. Coverframe: in the Shorts upload screen, keep the frame at 0:00.
+
 ## Title
 Bitcoin -44% in 2026 While the S&P 500 Rose 8.6%
 
@@ -38,3 +40,18 @@ Bitcoin −44% in 2026, the S&P 500 +8.6%. Two red years in a row, or a January 
 - Fed: Sep 16 hike to 3.75%–4%, Dec 9 hike to 4%–4.25%, the first since 2023 (federalreserve.gov press releases).
 - ETF outflows and the AI encryption scare: reported by Decrypt and Bloomberg. On screen it's "money left Bitcoin funds" with no dollar figure, because sources disagree on the totals.
 - All numbers are asserts in the code. Whisper read-back: every number is right.
+
+## Brief check (measured on the delivered file)
+| Brief item | Result |
+|---|---|
+| Vertical 1080x1920, English, US audience | ✅ 1080x1920, 30 fps |
+| Hook in the first second | ✅ voice starts at 0.12 s on the cover; first data scene at 4.6 s |
+| Real charts, ticker badges, news cards | ✅ BTC 2026 daily chart, BTC vs S&P 500 % chart, Oct–Dec low chart, yearly bars 2015–2026; Fed / ETF / Bloomberg headline cards |
+| Designed E-set cover, max 3 big words | ✅ B1 "TWO RED YEARS?" (3 words) |
+| Cover file + cover as frame 1 | ✅ frame 1 vs cover PNG: mean pixel diff 2.9 of 255 (encode noise only) |
+| Subscribe ending in the last 2–2.5 s | ✅ last 2.17 s |
+| Under 10 MB | ✅ 0:43 · 6.1 MB |
+| Numbers re-verified from daily data | ✅ all asserted in code (see Checks) |
+| "As of" stamp, licensed photos credited on screen, "Not financial advice" in the close | ✅ |
+| UPLOAD.md: title, description, hashtags, sources, pinned comment | ✅ |
+| No YouTube upload | ✅ not uploaded |

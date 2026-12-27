@@ -39,3 +39,18 @@ Santa missed 3 years in a row. Will 2026 be miss number four? Yes or no 👇
 - Thu Dec 31: full stock session, bond market closes 2 p.m. ET (SIFMA). Fri Jan 1: NYSE closed.
 - Whisper read-back of the voice: every number and year is right.
 - Niche check: YouTube search returns nothing from this container, so the format follows what already worked on the channel (question cover, number in the first line, one chart per beat).
+
+## Brief check (measured on the delivered file)
+| Brief item | Result |
+|---|---|
+| Vertical 1080x1920, English, US audience | ✅ 1080x1920, 30 fps |
+| Hook in the first second | ✅ voice starts at 0.12 s on the cover; first data scene at 3.9 s |
+| Real charts, ticker badges, news cards | ✅ S&P 500 Sep–Dec chart with record line, 76-year Santa dot grid, 10Y yield chart; Treasury auction and calendar cards |
+| Designed E-set cover, max 3 big words | ✅ W1 "FOURTH MISS?" (2 words) |
+| Cover file + cover as frame 1 | ✅ frame 1 vs cover PNG: mean pixel diff 3.3 of 255 (encode noise only) |
+| Subscribe ending in the last 2–2.5 s | ✅ last 2.27 s |
+| Under 10 MB | ✅ 0:56 · 8.7 MB |
+| Numbers re-verified from daily data | ✅ all asserted in code (see Checks) |
+| "As of" stamp, licensed photos credited on screen, "Not financial advice" in the close | ✅ |
+| UPLOAD.md: title, description, hashtags, sources, pinned comment | ✅ |
+| No YouTube upload | ✅ not uploaded |
