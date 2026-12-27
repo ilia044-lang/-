@@ -1,7 +1,7 @@
 # Era Mirror Short: "The First Movie Panic Never Happened" (Lumière, 1895)
 
 Not uploaded. Ilia uploads. Publish target: Mon 28.12.2026, 18:00 Israel (131 years to the day after the screening).
-- Video: `lumiere_short.mp4` (1080x1920, 30 fps, 62.5 s, 9.41 MB, -14.3 LUFS; v2 27.12: projector noise removed)
+- Video: `lumiere_short.mp4` (1080x1920, 30 fps, 62.5 s, 9.41 MB, -14.3 LUFS; v2 27.12: projector noise removed; v3: real 1896 newspaper clipping added)
 - Cover: `cover.jpg` (1080x1920) and `coverframe.png`. The cover is also frame 1 of the video.
 
 ## Title
@@ -16,8 +16,9 @@ Institut Lumière, programme of the 28 December 1895 screening (via Wikipedia, "
 Wikipedia, "L'Arrivée d'un train en gare de La Ciotat" (first public showing January 1896; no contemporary reports of panic)
 Félix Regnault, L'Illustration no. 2779, 30 May 1896 (quoted and translated by Loiperdinger)
 Tom Gunning's research on early film audiences (via Atlas Obscura, "Did a Silent Film About a Train Really Cause Audiences to Stampede?")
+The Indianapolis Journal, 13 December 1896, p. 14 (Library of Congress, Chronicling America)
 
-Film and images: Lumière films L'Arrivée d'un train en gare de La Ciotat, La Sortie de l'usine Lumière à Lyon, Les Forgerons, L'Arroseur arrosé, La Pêche aux poissons rouges (1895 to 1897, public domain; copies from the Internet Archive). Poster "Cinématographe Lumière" by Henri Brispot (1896, public domain). The programme card and quote are set in type, not scans. Narration uses a synthetic voice. Music and sound effects: original.
+Film and images: Lumière films L'Arrivée d'un train en gare de La Ciotat, La Sortie de l'usine Lumière à Lyon, Les Forgerons, L'Arroseur arrosé, La Pêche aux poissons rouges (1895 to 1897, public domain; copies from the Internet Archive). Poster "Cinématographe Lumière" by Henri Brispot (1896, public domain). Newspaper clipping: The Indianapolis Journal, 13 Dec 1896, Library of Congress, Chronicling America (public domain). The programme card and quote are set in type, not scans. Narration uses a synthetic voice. Music and sound effects: original.
 
 #history #filmhistory #lumiere
 
@@ -37,7 +38,7 @@ Altered or synthetic content: Yes (synthetic narration). Not made for kids. Cate
 | No report of a fleeing audience | Loiperdinger pp. 94 and 96 ("Contemporary reports of panic reactions among the audience cannot be found"), Gunning via Atlas Obscura |
 | "as if it were going to crush the audience" | Regnault, L'Illustration, 30 May 1896, in Loiperdinger's translation (p. 98) |
 | Tie to today's fake videos | Line 9, without any unsourced claim about today |
-| Real Lumière films and period press | 5 real Lumière films; Brispot poster 1896; Regnault 1896 quote set in type (no PD scan of the L'Illustration page was reachable; Gallica requires a licence for commercial use, so it was not used) |
+| Real Lumière films and period press | 5 real Lumière films; Brispot poster 1896; a real 1896 newspaper scan on the "Newspapers" beat (The Indianapolis Journal, 13 Dec 1896: the Cinématographe will "amaze and delight the audience"). The Regnault quote is set in type with its source on screen (no PD scan of that L'Illustration page was reachable; Gallica needs a licence for commercial use) |
 | Mostly real material, no AI images | Yes. Real film or the poster is on screen most of the time; the two type cards (program and quote) sit on real material or dark paper |
 | J/L cuts and varied rhythm | Cuts on the words (Blacksmiths, gardener, audience, Police files ...), shot lengths from 0.9 s to 9 s, one slow-motion passage, one "retold" loop |
 | Subscribe ending 2 to 2.5 s | 2.4 s ("Subscribe for more history." + pill) |

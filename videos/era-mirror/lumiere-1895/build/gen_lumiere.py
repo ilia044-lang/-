@@ -68,6 +68,8 @@ def clipframe(src, t0, dur, speed, lt):
     return a[min(len(a) - 1, max(0, int(lt * FPS)))]
 
 POSTER = np.asarray(Image.open(IMGD / "brispot.jpg").convert("RGB")).astype(np.float32)
+# The Indianapolis Journal, 13 Dec 1896, p. 14 (Library of Congress, Chronicling America; public domain): column crop
+PRESS = Image.open(IMGD / "indianapolis_journal_1896-12-13_p14.jpg").convert("L").crop((215, 150, 1400, 850))
 
 # ------------------------------------------------------------------ grading
 def duo(g, lo=(16, 13, 10), hi=(246, 232, 205), gamma=1.0, gain=1.0):
@@ -253,6 +255,24 @@ def program_card(t, t_in, stamp_t=None, all_on=False):
         blit(fr, (np.asarray(im).astype(np.float32), 0, im.width), W / 2 - im.width / 2, 860 - im.height / 2, 0.92)
     return fr
 
+def press(t, lt, t_hi):
+    fr = np.zeros((H, W, 3), np.float32) + np.array((22, 19, 14), np.float32)
+    z = 1.0 + 0.05 * min(1, lt / 3)
+    w = int(1000 * z); hh = int(PRESS.height * w / PRESS.width)
+    img = np.asarray(PRESS.resize((w, hh), Image.BICUBIC)).astype(np.float32)
+    x0, y0 = (W - w) // 2, 690 - (hh - int(PRESS.height * 1000 / PRESS.width)) // 2
+    fr[y0 - 14:y0 + hh + 14, x0 - 14:x0 + w + 14] *= 0.4
+    fr[y0:y0 + hh, x0:x0 + w] = duo(img, lo=(28, 24, 18), hi=(238, 228, 206))
+    a = fade(t, t_hi, 0.25)
+    if a > 0:  # amber marker under "to amaze and delight the audience every"
+        sy = hh / PRESS.height
+        r0, r1 = y0 + int((470 - 150) * sy), y0 + int((540 - 150) * sy)
+        c0, c1 = x0 + int(20 * sy), x0 + int((20 + 960 * ease((t - t_hi) / 0.5)) * sy)
+        reg = fr[r0:r1, c0:c1]
+        fr[r0:r1, c0:c1] = reg * (1 - 0.55 * a) + reg * np.array(AMBER, np.float32) / 255 * 1.25 * 0.55 * a
+    label(fr, "THE INDIANAPOLIS JOURNAL · 13 DEC 1896", y0 + hh + 34, AMBER, 28)
+    return fr
+
 def checklist(fr, t, items):
     for k, (txt, t0) in enumerate(items):
         a = fade(t, t0, 0.15)
@@ -331,7 +351,8 @@ def build_edl():
     c_pol = wt(6, find(6, "Police")); c_news = wt(6, find(6, "Newspapers")); c_let = wt(6, find(6, "letters")) - 0.25
     c_not = wt(6, find(6, "Nothing")) - 0.05
     add(L(6) - 0.05, c_pol - 0.15, lambda t, lt: poster(0.66, lerp(0.86, 0.82, lt / 3), lerp(1.55, 1.68, lt / 3), 0.85), full=True)
-    add(c_pol - 0.15, c_not, lambda t, lt: poster(0.42, lerp(0.74, 0.70, lt / 3), lerp(2.05, 2.25, lt / 3), 0.55), full=True)
+    add(c_pol - 0.15, c_news - 0.12, lambda t, lt: poster(0.42, lerp(0.74, 0.72, lt / 2), lerp(2.05, 2.15, lt / 2), 0.55), full=True)
+    add(c_news - 0.12, c_not, lambda t, lt: press(t, lt, c_news + 0.35))
     add(c_not, L(7) - 0.05, lambda t, lt: poster(0.42, 0.70, 2.25, 0.30), full=True)
     # 7-8  the phrase over the locomotive, slowed; "as if" drops away while the clip is retold, harder each time
     add(L(7) - 0.05, L(8) - 0.05, lambda t, lt: train_full(8.6, 3.6, 0.42, lt, 1.0, 1.08, gain=0.62), full=True)
