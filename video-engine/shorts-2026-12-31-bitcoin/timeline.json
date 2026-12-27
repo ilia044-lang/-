@@ -1,0 +1,65 @@
+{
+ "segs": [
+  {
+   "t0": 0.12,
+   "dur": 4.330666666666667,
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/btc/build/k0.wav",
+   "scene": 0
+  },
+  {
+   "t0": 4.6306666666666665,
+   "dur": 6.293333333333333,
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/btc/build/k1.wav",
+   "scene": 1
+  },
+  {
+   "t0": 11.104,
+   "dur": 1.728,
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/btc/build/k2.wav",
+   "scene": 1
+  },
+  {
+   "t0": 13.011999999999999,
+   "dur": 3.776,
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/btc/build/k3.wav",
+   "scene": 2
+  },
+  {
+   "t0": 16.968,
+   "dur": 3.84,
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/btc/build/k4.wav",
+   "scene": 2
+  },
+  {
+   "t0": 20.988,
+   "dur": 5.376,
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/btc/build/k5.wav",
+   "scene": 3
+  },
+  {
+   "t0": 26.544,
+   "dur": 5.781333333333333,
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/btc/build/k6.wav",
+   "scene": 3
+  },
+  {
+   "t0": 32.50533333333333,
+   "dur": 3.1573333333333333,
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/btc/build/k7.wav",
+   "scene": 4
+  },
+  {
+   "t0": 35.842666666666666,
+   "dur": 5.056,
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/btc/build/k8.wav",
+   "scene": 5
+  },
+  {
+   "t0": 41.07866666666666,
+   "dur": 1.536,
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/btc/build/k9.wav",
+   "scene": 6
+  }
+ ],
+ "end": 43.06466666666667
+}
