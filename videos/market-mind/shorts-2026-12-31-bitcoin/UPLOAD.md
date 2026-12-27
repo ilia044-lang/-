@@ -2,7 +2,7 @@
 
 | File | What |
 |---|---|
-| `bitcoin_vs_sp500_2026_short.mp4` | **Upload this.** 1080x1920, 30 fps, 0:43, 6.1 MB, −14.7 LUFS. Cover B1 is frame 1. The last 2 s is the Subscribe ending |
+| `bitcoin_vs_sp500_2026_short.mp4` | **Upload this.** 1080x1920, 30 fps, 0:43, 6.0 MB, −14.7 LUFS. Cover B1 is frame 1. The last 2 s is the Subscribe ending |
 | `cover_btc_B1.png` | **Cover / coverframe (pick).** "TWO RED YEARS?" |
 | `cover_btc_B2.png`, `cover_btc_B3.png` | Alternatives: "−44% / S&P 500 +8.6%" and "Never before." |
 
@@ -50,7 +50,7 @@ Bitcoin −44% in 2026, the S&P 500 +8.6%. Two red years in a row, or a January 
 | Designed E-set cover, max 3 big words | ✅ B1 "TWO RED YEARS?" (3 words) |
 | Cover file + cover as frame 1 | ✅ frame 1 vs cover PNG: mean pixel diff 2.9 of 255 (encode noise only) |
 | Subscribe ending in the last 2–2.5 s | ✅ last 2.17 s |
-| Under 10 MB | ✅ 0:43 · 6.1 MB |
+| Under 10 MB | ✅ 0:43 · 6.0 MB |
 | Numbers re-verified from daily data | ✅ all asserted in code (see Checks) |
 | "As of" stamp, licensed photos credited on screen, "Not financial advice" in the close | ✅ |
 | UPLOAD.md: title, description, hashtags, sources, pinned comment | ✅ |

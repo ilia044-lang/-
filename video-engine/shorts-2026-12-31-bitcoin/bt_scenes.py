@@ -156,7 +156,7 @@ def sc4(t):
     ds = [r[0] for r in rows]; il = ds.index(LOW_D); x = X(il); yl = Y(LOW); d = ImageDraw.Draw(im)
     if m > il:
         d.line([(x, P[il][1]), (x, yl)], fill=XRED, width=4); d.ellipse([x - 13, yl - 13, x + 13, yl + 13], fill=WHITE, outline=XRED, width=6)
-        pop_pill(im, f"DEC 5 LOW · ${LOW:,.0f}", XRED, WHITE, (x + 22, yl + 4), t, at_word(7, "under") - 0.1, 32, "l")
+        pop_pill(im, f"{LOW_CAP.upper()} LOW · ${LOW:,.0f}", XRED, WHITE, (x + 22, yl + 4), t, at_word(7, "under") - 0.1, 32, "l")
     return im
 
 # ---------- 5: the question, over the yearly record ----------
@@ -177,15 +177,12 @@ def sc5(t):
     q = eo(prog(t, a + 0.9, 0.4)); xb = 40 + 10 * gx; dc.rounded_rectangle([xb - 4, 120, xb + 2 * gx + 4, 380], 14, outline=WHITE + (int(255 * q),), width=4)
     paste_with_shadow(im, c, (PX, PY - 60), alpha=eo(prog(t, a - 0.1, 0.3)), blur=16, off=(0, 10))
     for k, (txt, sub, col) in enumerate((("2 RED", "YEARS IN A ROW", XRED), ("BOUNCE", "IN JANUARY", GREEN))):
-        tk = a + 0.3 + k * 0.25; p = eo(prog(t, tk, 0.35)); cc = panel(470, 260, 26)
-        nm = big_num(txt, 100, col); alpha_paste(cc, nm, ((470 - nm.width) / 2, 90))
+        tk = a + 0.3 + k * 0.25; p = eo(prog(t, tk, 0.35)); cc = panel(470, 230, 26)
+        nm = big_num(txt, 100, col); alpha_paste(cc, nm, ((470 - nm.width) / 2, 80))
         s = small(sub, 30, MUTED, "black"); alpha_paste(cc, s, ((470 - s.width) / 2, 36))
-        if t >= tk - 0.05: paste_with_shadow(im, cc, (PX + k * 550, PY + 410 + (1 - p) * 60), alpha=p, blur=18, off=(0, 12))
+        if t >= tk - 0.05: paste_with_shadow(im, cc, (PX + k * 550, PY + 395 + (1 - p) * 60), alpha=p, blur=18, off=(0, 12))
     tq = at_word(8, "Tell")
-    if t >= tq: pop_pill(im, "TELL ME BELOW ↓", GOLD, INK, (VW / 2, PY + 720), t, tq, 46, "c")
-    tn = at_word(8, "Not")
-    if t >= tn:
-        s = small("NOT FINANCIAL ADVICE · EDUCATIONAL ONLY", 30, WHITE, "black"); alpha_paste(im, s, ((VW - s.width) / 2, PY + 820), min(1, (t - tn) / 0.2))
+    if t >= tq: pop_pill(im, "TELL ME BELOW ↓", GOLD, INK, (VW / 2, PY + 665), t, tq, 46, "c")
     return im
 
 SCENES = [sc0, sc1, sc2, sc3, sc4, sc5]
