@@ -12,13 +12,15 @@ BIG = [d for d in DCH if abs(d[1]) > 10]
 def close_on(sym, d): return [c for dd, c in ser(sym) if dd == d][0]
 J18, J19, J20 = close_on("MRNA", "2026-08-18"), close_on("MRNA", "2026-08-19"), close_on("MRNA", "2026-08-20")
 AUG19, AUG20 = (J19 / J18 - 1) * 100, (J20 / J19 - 1) * 100
+WK = [r for r in WK if r[0] <= NOW_D] + ([[NOW_D, NOW]] if WK[-1][0] < NOW_D else []); WK[-1] = [WK[-1][0], NOW]   # last point = latest daily close
 PK_D, PK = max(WK, key=lambda r: r[1]); OFF_PK = (NOW / PK - 1) * 100
 G = ser("^GSPC"); SPX_YTD = (G[-1][1] / [r for r in G if r[0] <= "2025-12-31"][-1][1] - 1) * 100
 TSLA20 = 743.4                                        # TSLA close 2019-12-31 27.89 -> 2020-12-31 235.22 (split-adjusted, Yahoo)
-assert B_D == "2025-12-31" and round(BASE, 2) == 29.49 and YTD > 700 and NOW_D == G[-1][0]
-assert round(AUG19) == 177 and round(AUG20) == -24 and len(BIG) == 16 and PK_D.startswith("2021-08") and round(OFF_PK) == -48
-assert round(SPX_YTD, 1) == 8.6
+assert B_D == "2025-12-31" and round(BASE, 2) == 29.49 and YTD > 300 and NOW_D == G[-1][0]
+assert round(AUG19) == 177 and round(AUG20) == -24 and len(BIG) >= 16 and PK_D.startswith("2021-08") and -60 < OFF_PK < -40   # "about half"
+assert 5 < SPX_YTD < 12
 ASOF = {"2026-12-24": "DEC 24", "2026-12-28": "DEC 28"}[NOW_D]
+N_BIG = len(BIG); OFF_PK_I = round(OFF_PK)
 ASOF_LINE = f"PRICES: {ASOF}, 2026 CLOSE"
 DISCLAIMER = "EDUCATIONAL, NOT FINANCIAL ADVICE"; CAPW = 4; CAPSIZE = 66
 
@@ -34,11 +36,13 @@ def words(n):
     if n < 100: return _T[n // 10] + ("" if n % 10 == 0 else "-" + _U[n % 10])
     if n < 1000: return _U[n // 100] + " hundred" + ("" if n % 100 == 0 else " " + words(n % 100))
     return words(n // 1000) + " thousand" + ("" if n % 1000 == 0 else " " + words(n % 1000))
+SPX_R = round(SPX_YTD, 1)
+SPX_SAY = "eight and a half" if 8.25 <= SPX_YTD < 8.75 else (words(int(SPX_R)) if round(SPX_R * 10) % 10 == 0 else f"{words(int(SPX_R))} point {words(round(SPX_R * 10) % 10)}")
 YTD_I = round(YTD); K_R = int(round(K / 100) * 100); NOW_I = round(NOW)
 CAPFIX = [(words(K_R) + " dollars", f"${K_R:,}"), (words(YTD_I) + " percent", f"{YTD_I}%"), ("twenty twenty-six", "2026"), ("twenty twenty-one", "2021"),
           ("twenty twenty", "2020"), ("S and P", "S&P"), ("under thirty dollars", "under $30"), (words(NOW_I), f"${NOW_I}"),
-          ("August nineteenth", "Aug 19"), ("one hundred seventy-seven percent", "177%"), ("Sixteen times", "16 times"), ("ten percent", "10%"),
-          ("seven hundred forty-three percent", "743%"), ("eight and a half", "8.5%"), ("A thousand dollars", "$1,000")]
+          ("August nineteenth", "Aug 19"), ("one hundred seventy-seven percent", "177%"), (words(N_BIG).capitalize() + " times", f"{N_BIG} times"), ("ten percent", "10%"),
+          ("seven hundred forty-three percent", "743%"), (SPX_SAY, "8.5%" if SPX_SAY == "eight and a half" else f"{SPX_R:g}%"), ("A thousand dollars", "$1,000")]
 
 # ================= SCRIPT =================
 LINES = [
@@ -47,9 +51,9 @@ LINES = [
  (1, f"It ended last year under thirty dollars. {('Thursday' if NOW_D == '2026-12-24' else 'Monday')} it closed at {words(NOW_I)}.", f"$29 → {{${NOW_I}}}"),
  (2, "Most of it came in one day. August nineteenth: its cancer vaccine, built with Merck, passed a late-stage melanoma trial.", "AUG 19: {CANCER VACCINE}"),
  (2, "The stock jumped one hundred seventy-seven percent. The next day, it gave back almost a quarter.", "{+177%} IN ONE DAY"),
- (3, "Sixteen times this year, it moved more than ten percent in a day.", "{16} DAYS OVER 10%"),
- (3, "And it's still about half of its twenty twenty-one peak.", "STILL {−48%} FROM 2021"),
- (4, "For scale: Tesla's whole twenty twenty run was seven hundred forty-three percent. The S and P this year? Eight and a half.", "TESLA 2020: {+743%}"),
+ (3, f"{words(N_BIG).capitalize()} times this year, it moved more than ten percent in a day.", f"{{{N_BIG}}} DAYS OVER 10%"),
+ (3, "And it's still about half of its twenty twenty-one peak.", f"STILL {{−{abs(OFF_PK_I)}%}} FROM 2021"),
+ (4, "For scale: Tesla's whole twenty twenty run was seven hundred forty-three percent. The S and P this year? " + SPX_SAY.capitalize() + ".", "TESLA 2020: {+743%}"),
  (5, "Would you buy it after a run like this? Tell me below. Not financial advice.", "WOULD YOU {BUY} NOW?"),
  (6, "Subscribe for the next one.", None),
 ]
