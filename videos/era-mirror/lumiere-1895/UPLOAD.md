@@ -1,7 +1,7 @@
 # Era Mirror Short: "The First Movie Panic Never Happened" (Lumière, 1895)
 
 Not uploaded. Ilia uploads. Publish target: Mon 28.12.2026, 18:00 Israel (131 years to the day after the screening).
-- Video: `lumiere_short.mp4` (1080x1920, 30 fps, 62.5 s, under 10 MB, -14 LUFS)
+- Video: `lumiere_short.mp4` (1080x1920, 30 fps, 62.5 s, 9.41 MB, -14.3 LUFS; v2 27.12: projector noise removed)
 - Cover: `cover.jpg` (1080x1920) and `coverframe.png`. The cover is also frame 1 of the video.
 
 ## Title
