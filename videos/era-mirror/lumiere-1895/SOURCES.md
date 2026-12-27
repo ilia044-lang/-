@@ -19,6 +19,7 @@ Full text used: research/loiperdinger_2004.txt (from the PDF at komparativna.ffz
 | video/forgerons.mp4 | Les Forgerons (1895) | Public domain mark | archive.org les-forgerons-1895 |
 | video/arroseur.mp4 | L'Arroseur arrosé (1895) | Public domain mark | archive.org larroseur_arrose_1895 |
 | video/peche.mp4 | La Pêche aux poissons rouges (1895); the item's own title card (first 5 s) is not used | Public domain (1895 film) | archive.org la-peche-aux-poissons-rouges-1895 |
+| images/indianapolis_journal_1896-12-13_p14.jpg | The Indianapolis Journal, 13 Dec 1896, p. 14, column crop ("will continue to amaze and delight the audience") | Public domain (US, 1896); LOC: newspapers in Chronicling America believed public domain | loc.gov/resource/sn82015679/1896-12-13/ed-1/?sp=14 (IIIF region of image 0432) |
 | images/brispot.jpg | Henri Brispot, "Cinématographe Lumière" poster, 1896 | Public domain (Brispot d. 1928) | archive.org cinematographe-lumiere-poster-henri-brispot |
 
 Dropped: a CC BY-SA 4.0 photo of a Cinématographe (TECHNES), replaced by the PD poster to avoid share-alike terms on the video.
