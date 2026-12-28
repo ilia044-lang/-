@@ -60,7 +60,7 @@ def cover_img(opt):
     lg = logo("MRNA", 130, 0.9); im.alpha_composite(lg, (X, 1000))
     etext(im, (X + 160, 1060), "MODERNA", BARX(64), WHITE, track=6); etext(im, (X + 160, 1112), "MRNA · NASDAQ", BAR(40), MUTED, track=5)
     if opt == "M1":
-        etext(im, (X - 10, 1470), f"{K / 1000:.1f}X", ANTON(380), GOLD)
+        _m = round(K / 1000, 1); etext(im, (X - 10, 1470), (f"{_m:.0f}X" if _m == int(_m) else f"{_m:.1f}X"), ANTON(380), GOLD)
         d.rectangle((X, 1530, X + 120, 1536), fill=XRED)
         etext(im, (X, 1620), f"$1,000 TO ${K:,.0f} IN ONE YEAR", BAR(56), WHITE, track=5)
     elif opt == "M2":
@@ -185,7 +185,7 @@ def sc4(t):
         if sym: c.alpha_composite(logo(sym, 86), (30, 26))
         else: c.alpha_composite(pill_img("SPX", (40, 56, 70), WHITE, size=34), (30, 46))
         dc.text((140, 46), name, font=font("black", 36), fill=WHITE)
-        g = eo(prog(t, tk + 0.1, 0.9)); bw = (PW - 70) * max(0.012, v / 800) * g
+        g = eo(prog(t, tk + 0.05, 0.5)); bw = (PW - 70) * max(0.012, v / 800) * g
         dc.rounded_rectangle([30, 140, 30 + bw, 196], 14, fill=col)
         nb = big_num(f"+{v * g:.0f}%" if v > 50 else f"+{v * g:.1f}%", 72, col); c.alpha_composite(nb, (PW - nb.width - 30, 30))
         paste_with_shadow(im, c, (PX + (1 - p) * 90, PY - 20 + k * 270), alpha=p, blur=14, off=(0, 8))

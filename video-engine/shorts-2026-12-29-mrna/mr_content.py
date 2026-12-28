@@ -37,7 +37,7 @@ def words(n):
     if n < 1000: return _U[n // 100] + " hundred" + ("" if n % 100 == 0 else " " + words(n % 100))
     return words(n // 1000) + " thousand" + ("" if n % 1000 == 0 else " " + words(n % 1000))
 SPX_R = round(SPX_YTD, 1)
-SPX_SAY = "eight and a half" if 8.25 <= SPX_YTD < 8.75 else (words(int(SPX_R)) if round(SPX_R * 10) % 10 == 0 else f"{words(int(SPX_R))} point {words(round(SPX_R * 10) % 10)}")
+SPX_SAY = "eight and a half" if round(SPX_YTD, 1) == 8.5 else (words(int(SPX_R)) if round(SPX_R * 10) % 10 == 0 else f"{words(int(SPX_R))} point {words(round(SPX_R * 10) % 10)}")
 YTD_I = round(YTD); K_R = int(round(K / 100) * 100); NOW_I = round(NOW)
 CAPFIX = [(words(K_R) + " dollars", f"${K_R:,}"), (words(YTD_I) + " percent", f"{YTD_I}%"), ("twenty twenty-six", "2026"), ("twenty twenty-one", "2021"),
           ("twenty twenty", "2020"), ("S and P", "S&P"), ("under thirty dollars", "under $30"), (words(NOW_I), f"${NOW_I}"),

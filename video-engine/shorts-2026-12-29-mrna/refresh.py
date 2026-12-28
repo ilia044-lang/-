@@ -8,6 +8,6 @@ for sym in ("MRNA", "^GSPC", "PFE", "BNTX"):
     d = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=30))["chart"]["result"][0]
     q = d["indicators"]["quote"][0]; adj = d["indicators"].get("adjclose", [{}])[0].get("adjclose", q["close"])
     rows = [[dt.datetime.fromtimestamp(t, ET).date().isoformat(), o, h, l, c, v, j] for t, o, h, l, c, v, j in zip(d["timestamp"], q["open"], q["high"], q["low"], q["close"], q["volume"], adj) if c]
-    if rows[-1][0] == now.date().isoformat() and (now.hour, now.minute) < (16, 30): rows = rows[:-1]   # drop an unfinished session
+    if rows[-1][0] == now.date().isoformat() and (now.hour, now.minute) < (16, 5): rows = rows[:-1]   # drop an unfinished session
     out[sym] = rows; print(sym, rows[-1][0], round(rows[-1][4], 2))
 json.dump(out, open("hist.json", "w"))
