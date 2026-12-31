@@ -32,8 +32,8 @@ Download note: the AV server rejects scripted clients (HTTP 405); with Ilia's ex
 
 The 2002 end card of I-038290 also says "free of rights for non-commercial use". The portal's current item-level licence for the same items is CC BY 4.0, which allows commercial use. We rely on the current licence; certainty about 80%. If Ilia wants zero risk, the channel can leave these Shorts unmonetised or ask the EC Audiovisual Service.
 
-## Sound
-All generated: Chatterbox narration (channel narrator voice, synthetic), the channel's pad (warm-reflective-pad.wav), low hits and air swells synthesized in build/build_audio.py. No original footage audio.
+## Sound (v2)
+Narration: Chatterbox (channel narrator voice, synthetic). Music: "At the End of Hope" (human-composed piano, Soundza Standard License, royalty-free, no attribution required). Effects: recorded Soundza library sounds, list in assets/audio/sfx/lib/SOUNDZA-LICENSE.txt. Nothing synthesized in code. No original footage audio. Description carries "Music and sound effects: soundza.com".
 
 ## Fonts
 Anton, Playfair Display, IBM Plex Mono: SIL Open Font License (assets/fonts).

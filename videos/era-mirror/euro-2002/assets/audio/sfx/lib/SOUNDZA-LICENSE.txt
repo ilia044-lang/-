@@ -1,0 +1,17 @@
+Free for commercial use, no attribution needed: https://soundza.com/license
+If this project is shared publicly, a link to soundza.com is appreciated, e.g. 'Sound effects: soundza.com'.
+Raw files are not committed (Soundza licence: no redistribution of unmodified files). Re-download by page:
+
+- music_end_of_hope.wav  "At the End of Hope" (piano, human-composed) https://soundza.com/sound/at-the-end-of-hope   [used: music bed]
+- music_bedazzled.wav    "Bedazzled" (piano)                          https://soundza.com/sound/bedazzled            [auditioned, not used]
+- whoosh_short.wav       "Short Whoosh Transition"                    https://soundza.com/sound/short-whoosh-transition
+- whoosh_cinematic.wav   "Cinematic Whoosh"                           https://soundza.com/sound/cinematic-whoosh
+- whoosh_chop.wav        "Fast Whoosh Chop"                           https://soundza.com/sound/fast-whoosh-chop
+- boom.wav               "Deep Boom Hit"                              https://soundza.com/sound/deep-boom-hit
+- riser.wav              "Reverse Whoosh"                             https://soundza.com/sound/reverse-whoosh
+- stamp.wav              "Traditional Rubber Stamp"                   https://soundza.com/sound/traditional-rubber-stamp
+- coins.wav              "Gold Coins Drop on Soft Surface"            https://soundza.com/sound/gold-coins-drop-on-soft-surface
+- clock.wav              "Mechanical Clock Ticking"                   https://soundza.com/sound/mechanical-clock-ticking
+- firework.wav           "Distant Firework Explosion"                 https://soundza.com/sound/distant-firework-explosion
+- cheer.wav              "Excited Crowd Cheering"                     https://soundza.com/sound/excited-crowd-cheering
+All picked without an AI-content flag in the Soundza catalogue.

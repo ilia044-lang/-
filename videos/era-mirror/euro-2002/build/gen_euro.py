@@ -391,8 +391,27 @@ if __name__ == "__main__":
     Image.fromarray(cov).save(OUTD / "coverframe.png")
     Image.fromarray(cov).convert("RGB").save(OUTD / "cover.jpg", quality=92)
     json.dump({"T": T, "TOTAL": TOTAL, "edl": [(round(x[0], 3), round(x[1], 3)) for x in EDL]}, open(ROOT / "build/timing.json", "w"))
-    json.dump({"hits": [0.0, at(2, "Twelve", -0.08), L(4) - 0.05, L(7) - 0.05, at(9, "On", -0.10), L(11) - 0.05],
-               "swells": [L(3) - 0.05, L(5) - 0.05, L(10) - 0.05], "subscribe": L(11) - 0.05}, open(ROOT / "build/events.json", "w"))
+    # sound cues for build_audio.py: (library file, start time, gain dB[, max length s]); times are cut points
+    # minus each file's lead-in (Soundza sync_ms), so the transient lands on the cut
+    c2 = [at(2, w, -0.08) for w in ("German", "Italian", "Spanish", "Greek")]
+    b8, b9 = at(8, "half", -0.25), at(9, "On", -0.10)
+    cues = [("firework", 0.25, -20), ("boom", 0.0, -9),
+            ("whoosh_short", at(1, "overnight", -0.10) - 0.23, -13),
+            ("whoosh_cinematic", L(2) - 0.15, -10)] + [("whoosh_chop", t, -17) for t in c2] + [
+            ("clock", at(2, "Twelve", -0.08), -13, L(3) - at(2, "Twelve", -0.08)),
+            ("boom", at(2, "Twelve", -0.08), -13),
+            ("riser", L(3) - 0.05 - 1.95, -15),
+            ("firework", L(3) - 0.05, -13), ("cheer", L(3) + 0.15, -17),
+            ("whoosh_short", L(4) - 0.28, -13), ("boom", L(4) - 0.05, -10),
+            ("whoosh_cinematic", L(5) - 0.15, -10),
+            ("whoosh_short", L(6) - 0.28, -14),
+            ("boom", L(7) - 0.05, -12),
+            ("coins", L(8) - 0.13, -9), ("whoosh_chop", b8, -17),
+            ("whoosh_chop", L(9) - 0.05, -15),
+            ("whoosh_short", b9 - 0.23, -15), ("stamp", b9 + 0.12 - 0.108, -6),
+            ("riser", L(10) - 0.05 - 1.95, -14), ("boom", L(10) - 0.05, -10),
+            ("whoosh_cinematic", L(11) - 0.15, -11)]
+    json.dump({"cues": cues, "subscribe": L(11) - 0.05}, open(ROOT / "build/events.json", "w"))
     if a.timing_only: sys.exit()
     if a.stills:
         sd = OUTD / "stills"; sd.mkdir(exist_ok=True)
