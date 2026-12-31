@@ -4,19 +4,19 @@
 |---|---|
 | `bitcoin_vs_sp500_2026_short.mp4` | **Upload this.** 1080x1920, 30 fps, 0:43, 6.0 MB, −14.7 LUFS. Cover B1 is frame 1. The last 2 s is the Subscribe ending |
 | `cover_btc_B1.png` | **Cover / coverframe (pick).** "TWO RED YEARS?" |
-| `cover_btc_B2.png`, `cover_btc_B3.png` | Alternatives: "−44% / S&P 500 +8.6%" and "Never before." |
+| `cover_btc_B2.png`, `cover_btc_B3.png` | Alternatives: "−42% / S&P 500 +7.1%" and "Never before." |
 
-**Goes live:** Thu Dec 31, 2026, 15:00 Israel. Data: BTC Dec 26 UTC close ($49,298), S&P 500 Dec 24 close. **Refresh on the day:** Bitcoin trades 24/7, so the % will drift. On Thu morning I can re-run it on the Dec 30 BTC close and the Dec 30 S&P close (about 10 minutes, with a new voice and title number).
+**Goes live:** Thu Dec 31, 2026, 19:00 Israel. Data: **BTC live price $50,386 at 10:30 a.m. ET (17:30 Israel) on Dec 31**, S&P 500 Dec 30 close. Bitcoin trades 24/7, so by 19:00 the price will have moved a little; the on-screen stamp says the exact time.
 
 **Custom thumbnail:** still locked, so the cover is the first frame. youtube.com/verify unlocks custom thumbnails. Coverframe: in the Shorts upload screen, keep the frame at 0:00.
 
 ## Title
-Bitcoin -44% in 2026 While the S&P 500 Rose 8.6%
+Bitcoin -42% in 2026 While the S&P 500 Rose 7.1%
 
-(48 chars, title.py 100/100. The plan said "+7%"; the S&P 500 is actually +8.55% YTD at the Dec 24 close, so it's 8.6%. Bitcoin −43.7% rounds to −44%, so that number holds.)
+(48 chars, title.py 100/100. Live refresh: Bitcoin −42.4% at 10:30 a.m. ET Dec 31; S&P 500 +7.10% at the Dec 30 close. Earlier drafts said −44% / +8.6% on Dec 24–26 data.)
 
 ## Description
-Bitcoin started 2026 at $87,509. On Dec 26 it closed at $49,298: down 44%. In the same year the S&P 500 is up 8.6%. Since Oct 1 alone, Bitcoin has lost 41%. 2025 was also a losing year (−6.3%), so unless Bitcoin closes Dec 31 above $87,509 it will post two losing calendar years in a row for the first time.
+Bitcoin started 2026 at $87,509. On the morning of Dec 31 it was at $50,386: down 42%. In the same year the S&P 500 is up 7.1%. Since Oct 1 alone, Bitcoin has lost 40%. 2025 was also a losing year (−6.3%), so unless Bitcoin closes Dec 31 above $87,509 it will post two losing calendar years in a row for the first time.
 
 What hit it: the Fed hiked in September and December, its first hikes since 2023. Money left spot Bitcoin ETFs. And in December, a scare that AI research could break encryption. The low came on Dec 5, at $40,864.
 
@@ -30,12 +30,12 @@ Photos: Wall Street, Ajay Suresh (CC BY 4.0) · NYSE, Jeffrey Zeldman (CC BY 2.0
 #bitcoin #BTC #crypto #sp500 #stockmarket #investing #shorts
 
 ## Pinned comment
-Bitcoin −44% in 2026, the S&P 500 +8.6%. Two red years in a row, or a January bounce? 👇
+Bitcoin −42% in 2026, the S&P 500 +7.1%. Two red years in a row, or a January bounce? 👇
 
 ## Checks
-- BTC: Dec 31, 2025 close $87,509 (Yahoo BTC-USD, UTC) → Dec 26, 2026 close $49,298 = −43.7%. ("Almost 88K" in the plan: correct, $87.5K.)
-- S&P 500: 6,845.50 → 7,430.93 (Dec 24) = +8.55%, not +7%.
-- Since Sep 30 close $83,554: −41.0%. 2026 low $40,864 intraday on Dec 5 (Yahoo; Bitcoin.com reported $40,782 on Bitstamp).
+- BTC: Dec 31, 2025 close $87,509 (Yahoo BTC-USD, UTC) → live $50,386 at 10:30 a.m. ET, Dec 31, 2026 (Yahoo regularMarketPrice) = −42.4%. ("Almost 88K" in the plan: correct, $87.5K.)
+- S&P 500: 6,845.50 → 7,331.44 (Dec 30 close) = +7.10%. The Dec 31 session is still open at publish time.
+- Since Sep 30 close $83,554: −39.7% (spoken "forty"). 2026 low $40,864 intraday on Dec 5 (Yahoo; Bitcoin.com reported $40,782 on Bitstamp).
 - 2025: $93,429 → $87,509 = −6.3%. Calendar years since 2014: never two losing years in a row (2014 −58%, then 2015 +35%; 2018 −74%, then 2019 +92%; 2022 −64%, then 2023 +155%). Decrypt and Crypto Briefing say the same.
 - Fed: Sep 16 hike to 3.75%–4%, Dec 9 hike to 4%–4.25%, the first since 2023 (federalreserve.gov press releases).
 - ETF outflows and the AI encryption scare: reported by Decrypt and Bloomberg. On screen it's "money left Bitcoin funds" with no dollar figure, because sources disagree on the totals.
