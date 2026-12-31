@@ -1,0 +1,59 @@
+{
+ "segs": [
+  {
+   "t0": 0.12,
+   "dur": 4.330666666666667,
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/monday/build/k0.wav",
+   "scene": 0
+  },
+  {
+   "t0": 4.6306666666666665,
+   "dur": 6.357333333333333,
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/monday/build/k1.wav",
+   "scene": 1
+  },
+  {
+   "t0": 11.168,
+   "dur": 5.589333333333333,
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/monday/build/k2.wav",
+   "scene": 2
+  },
+  {
+   "t0": 16.93733333333333,
+   "dur": 5.12,
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/monday/build/k3.wav",
+   "scene": 3
+  },
+  {
+   "t0": 22.237333333333332,
+   "dur": 5.226666666666667,
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/monday/build/k4.wav",
+   "scene": 4
+  },
+  {
+   "t0": 27.644,
+   "dur": 5.546666666666667,
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/monday/build/k5.wav",
+   "scene": 5
+  },
+  {
+   "t0": 33.370666666666665,
+   "dur": 6.485333333333333,
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/monday/build/k6.wav",
+   "scene": 5
+  },
+  {
+   "t0": 40.036,
+   "dur": 8.576,
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/monday/build/k7.wav",
+   "scene": 6
+  },
+  {
+   "t0": 48.792,
+   "dur": 1.536,
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/monday/build/k8.wav",
+   "scene": 7
+  }
+ ],
+ "end": 50.778000000000006
+}
