@@ -9,7 +9,7 @@ M = YD.MISS_HIGH
 out = f"""# 2026 Year in Review (long, 16:9) · publish Fri Jan 1, 2027, 18:00 IL
 
 **File:** year_in_review_2026.mp4 · cover = first 1.8 s · last 20 s = end-screen area (add Subscribe + "Market Week" video).
-**Custom thumbnail:** cover_Y1_1080.png / thumbnail_Y1.png (needs youtube.com/verify for custom thumbnails).
+**Custom thumbnail:** cover_Y6_1080.png / thumbnail_Y6.png (same as cover_1080.png) (needs youtube.com/verify for custom thumbnails).
 
 ## Title (chosen)
 2026 Stock Market Recap: Every Big Prediction, Scored
