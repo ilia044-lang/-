@@ -1,0 +1,598 @@
+{
+ "lines": [
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/yir/build/vo/l_660c243d50.wav",
+   "dur": 11.797333333333333,
+   "text": "Before you trust a single twenty twenty-seven forecast, look at what the same banks said about twenty twenty-six. Seventeen of eighteen missed. And the one that didn't was the biggest bear.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 7.090950354609928,
+     "cap": "2026 | {FORECASTS}"
+    },
+    {
+     "a": 7.090950354609928,
+     "b": 11.797333333333333,
+     "cap": "{17 OF 18} MISSED"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/yir/build/vo/l_79b591fd71.wav",
+   "dur": 9.877333333333333,
+   "text": "They promised rate cuts. The Fed hiked twice. Cheap oil. Oil jumped forty percent. Bitcoin at a hundred and fifty thousand dollars. It's under fifty.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 3.023673469387755,
+     "cap": "CUTS \u2192 {2 HIKES}"
+    },
+    {
+     "a": 3.023673469387755,
+     "b": 5.442612244897958,
+     "cap": "OIL {+40%}"
+    },
+    {
+     "a": 5.442612244897958,
+     "b": 9.877333333333333,
+     "cap": "BTC {$150K \u2192 <$50K}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/yir/build/vo/l_8f261d5e44.wav",
+   "dur": 10.581333333333333,
+   "text": "So here's twenty twenty-six: what Wall Street called, the five shocks that broke those calls, the full scorecard, and what to watch in twenty twenty-seven, with dates.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 10.581333333333333,
+     "cap": "THE CALLS \u00b7 5 SHOCKS \u00b7 {SCORECARD} \u00b7 2027"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/yir/build/vo/l_c89b5c6643.wav",
+   "dur": 13.717333333333332,
+   "text": "December twenty-fourth, twenty twenty-five. Reuters published the year-end targets of eighteen brokerages for the S and P five hundred. The index had just closed the year near six thousand, eight hundred and fifty.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 8.367573333333333,
+     "cap": "{REUTERS} FACTBOX \u00b7 DEC 24, 2025"
+    },
+    {
+     "a": 8.367573333333333,
+     "b": 13.717333333333332,
+     "cap": "S&P {6,845}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/yir/build/vo/l_5a128ac055.wav",
+   "dur": 18.517333333333333,
+   "text": "The lowest target was seven thousand one hundred. The highest, eight thousand one hundred. That's a gain of four to eighteen percent. Goldman Sachs said seven thousand six hundred. Morgan Stanley, seven thousand eight hundred. Deutsche Bank, eight thousand. Not one of them expected stocks to fall.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 8.292273849607183,
+     "cap": "{7,100 \u2192 8,100}"
+    },
+    {
+     "a": 8.292273849607183,
+     "b": 18.517333333333333,
+     "cap": "{0} CALLED A DROP"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/yir/build/vo/l_34c47e0b6b.wav",
+   "dur": 12.629333333333333,
+   "text": "The Fed's own projections pointed to one more rate cut in twenty twenty-six. Oil forecasts for Brent sat around fifty-five to sixty-five dollars. The ten-year yield, around four percent.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 5.188266666666667,
+     "cap": "FED: {1 MORE CUT}"
+    },
+    {
+     "a": 5.188266666666667,
+     "b": 12.629333333333333,
+     "cap": "BRENT {$55\u201365} \u00b7 10Y {~4%}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/yir/build/vo/l_d34c1a18df.wav",
+   "dur": 13.888,
+   "text": "JPMorgan saw gold above five thousand dollars. Standard Chartered saw Bitcoin at a hundred and fifty thousand. The story was simple. Cheaper money, an AI boom, and a calm year. Then came February.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 7.83425641025641,
+     "cap": "GOLD {$5,055} \u00b7 BTC {$150K}"
+    },
+    {
+     "a": 7.83425641025641,
+     "b": 13.888,
+     "cap": "THEN CAME {FEBRUARY}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/yir/build/vo/l_3aec71c903.wav",
+   "dur": 11.989333333333333,
+   "text": "Shock number one. On February twenty-eighth, the U S and Israel struck Iran. Tanker traffic through the Strait of Hormuz, where about a fifth of the world's oil passes, nearly stopped.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 4.979176684881603,
+     "cap": "FEB 28 \u00b7 {STRIKES ON IRAN}"
+    },
+    {
+     "a": 4.979176684881603,
+     "b": 11.989333333333333,
+     "cap": "HORMUZ {CLOSED}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/yir/build/vo/l_24eb03a398.wav",
+   "dur": 26.154666666666667,
+   "text": "In one month, U S oil jumped fifty-three and a half percent, from sixty-seven dollars to a hundred and three. The S and P five hundred fell almost eight percent. Energy stocks rose about eleven percent that month. Tech fell eight. And defense stocks, the obvious war trade, fell too. And yet, on April fifteenth, the S and P closed at a record. Two days later, Iran reopened the strait, and oil fell eleven percent in a day.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 9.557754732510288,
+     "cap": "OIL {+53.5%} \u00b7 S&P {\u22127.8%}"
+    },
+    {
+     "a": 9.557754732510288,
+     "b": 17.37186502057613,
+     "cap": "ENERGY {+11%} \u00b7 DEFENSE {\u221213%}"
+    },
+    {
+     "a": 17.37186502057613,
+     "b": 26.154666666666667,
+     "cap": "APR 15 {RECORD}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/yir/build/vo/l_b29bcc91fb.wav",
+   "dur": 5.525333333333333,
+   "text": "Remember that one. The worst headline of the year, and stocks made a new high six weeks later.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 5.525333333333333,
+     "cap": "WORST HEADLINE \u00b7 {NEW HIGH}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/yir/build/vo/l_565f80e5c7.wav",
+   "dur": 15.701333333333332,
+   "text": "Shock number two: the Fed. In May, Kevin Warsh replaced Jerome Powell as Fed chair. Oil had pushed inflation back up. So in September, the Fed raised rates for the first time since twenty twenty-three. In December, it raised them again.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 5.545577304964539,
+     "cap": "MAY 22 \u00b7 {WARSH}"
+    },
+    {
+     "a": 5.545577304964539,
+     "b": 15.701333333333332,
+     "cap": "SEP {HIKE} \u00b7 DEC {HIKE}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/yir/build/vo/l_c489e4c164.wav",
+   "dur": 7.8293333333333335,
+   "text": "A year that was supposed to bring a rate cut brought two hikes. The Fed's key rate now sits at four to four and a quarter percent.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 7.8293333333333335,
+     "cap": "{4.00\u20134.25%}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/yir/build/vo/l_76616d8580.wav",
+   "dur": 14.272,
+   "text": "Shock number three: the bond market. The ten-year Treasury yield started the year at four point one six percent. In October it touched five point three one percent. It ends the year at five point two zero percent.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 7.539924528301887,
+     "cap": "10Y START {4.16%}"
+    },
+    {
+     "a": 7.539924528301887,
+     "b": 14.272,
+     "cap": "10Y END {5.20%}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/yir/build/vo/l_7c7a120d42.wav",
+   "dur": 9.813333333333333,
+   "text": "Higher yields make every future dollar of profit worth less today. That matters most for the stocks priced on the future. Which brings us to shock number four.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 9.813333333333333,
+     "cap": "HIGHER YIELDS = {LOWER P/E}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/yir/build/vo/l_63aa7edb0a.wav",
+   "dur": 13.632,
+   "text": "On October sixth, the S and P five hundred hit a record, seven thousand, eight hundred and nineteen. At that moment, sixteen of the eighteen targets were already beaten. The bulls were right, in October.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 11.251809523809523,
+     "cap": "OCT 6 \u00b7 {7,819} RECORD"
+    },
+    {
+     "a": 11.251809523809523,
+     "b": 13.632,
+     "cap": "RIGHT, {IN OCTOBER}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/yir/build/vo/l_975e9a3b3d.wav",
+   "dur": 17.28,
+   "text": "Then the AI trade cracked. November fifth was the worst day since April twenty twenty-five, down four point four percent, led by chip stocks. On November twentieth, the S and P fell three point seven percent more, and the Nasdaq turned negative for the year.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 9.630355731225297,
+     "cap": "NOV 5 {\u22124.4%}"
+    },
+    {
+     "a": 9.630355731225297,
+     "b": 17.28,
+     "cap": "NOV 20 {\u22123.7%}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/yir/build/vo/l_1bdee2d0d5.wav",
+   "dur": 12.906666666666666,
+   "text": "In between, Nvidia's C E O, Jensen Huang, resigned. Eleven days later, he was back in the job. The day he returned, the S and P had its best day of the year, up almost five percent.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 6.893333333333333,
+     "cap": "RESIGNED {NOV 12} \u00b7 BACK {NOV 23}"
+    },
+    {
+     "a": 6.893333333333333,
+     "b": 12.906666666666666,
+     "cap": "S&P {+4.7%}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/yir/build/vo/l_88d65c4b13.wav",
+   "dur": 9.088,
+   "text": "By December fifteenth, the S and P was eleven point eight percent below its October high. Nvidia had lost half its value from the peak.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 9.088,
+     "cap": "S&P {-11.8%} \u00b7 NVDA {-50%}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/yir/build/vo/l_96bf0177e7.wav",
+   "dur": 16.469333333333335,
+   "text": "Shock number five: the safe havens. Gold hit a record in January, then lost a third. Bitcoin fell forty-four percent for the year. In a war year, neither one worked as a hedge. What did work? The dollar, up nine percent. And the barrel of oil.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 5.740348547717843,
+     "cap": "GOLD {\u221233%} FROM RECORD"
+    },
+    {
+     "a": 5.740348547717843,
+     "b": 11.959059474412172,
+     "cap": "BTC {\u221244%}"
+    },
+    {
+     "a": 11.959059474412172,
+     "b": 16.469333333333335,
+     "cap": "DOLLAR {+9%}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/yir/build/vo/l_203143a8c3.wav",
+   "dur": 9.834666666666667,
+   "text": "So, the scorecard. The S and P five hundred ends twenty twenty-six at seven thousand, two hundred sixty-six. That's up six point one percent.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 1.3938897637795276,
+     "cap": ""
+    },
+    {
+     "a": 1.3938897637795276,
+     "b": 9.834666666666667,
+     "cap": "S&P {7,266} \u00b7 {+6.1%}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/yir/build/vo/l_ccfbdca38e.wav",
+   "dur": 16.896,
+   "text": "Seventeen of the eighteen targets were too high. Only one was below it: Bank of America, at seven thousand one hundred. Its strategist, Savita Subramanian, said twenty twenty-six would be a year of significant multiple compression. Ask Nvidia.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 8.308363636363637,
+     "cap": "ONLY {BofA 7,100}"
+    },
+    {
+     "a": 8.308363636363637,
+     "b": 16.896,
+     "cap": "\"MULTIPLE {COMPRESSION}\""
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/yir/build/vo/l_a5ebbcdcbe.wav",
+   "dur": 3.52,
+   "text": "Rate cuts. Projected: one. Delivered: two hikes. Miss.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 3.52,
+     "cap": "RATES {\u2717}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/yir/build/vo/l_f5db18527c.wav",
+   "dur": 6.506666666666667,
+   "text": "Oil. The forecasts said fifty-five to sixty-five dollars for Brent. It ends near ninety. Miss.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 6.506666666666667,
+     "cap": "OIL {\u2717} \u00b7 BRENT {$90}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/yir/build/vo/l_523786fec6.wav",
+   "dur": 8.554666666666666,
+   "text": "The ten-year. Forecasts from about three and three quarter to four point three five percent. It ends at five point two percent. Miss.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 8.554666666666666,
+     "cap": "10-YEAR {\u2717}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/yir/build/vo/l_26d02db183.wav",
+   "dur": 16.533333333333335,
+   "text": "Gold. JPMorgan said five thousand and fifty-five dollars by the fourth quarter, and raised it to sixty-three hundred in February. Gold did pass five thousand. In January. It ends near three thousand, six hundred. Right too early is still a miss.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 8.740983606557377,
+     "cap": "JPM {$5,055 \u2192 $6,300}"
+    },
+    {
+     "a": 8.740983606557377,
+     "b": 16.533333333333335,
+     "cap": "GOLD {$3,585} \u00b7 {\u2717}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/yir/build/vo/l_0a642bd8b4.wav",
+   "dur": 13.141333333333334,
+   "text": "Bitcoin. Standard Chartered cut its target three times. A hundred and fifty thousand, then a hundred thousand, then sixty. Bitcoin ends near forty-nine thousand. Miss, even after three cuts.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 8.482765432098764,
+     "cap": "$150K \u2192 $100K \u2192 {$60K}"
+    },
+    {
+     "a": 8.482765432098764,
+     "b": 13.141333333333334,
+     "cap": "BTC {$49K} \u00b7 {\u2717}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/yir/build/vo/l_1af02107aa.wav",
+   "dur": 8.106666666666667,
+   "text": "Recession. JPMorgan put the odds at thirty-five percent. There was no recession. That one, the economists got right.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 8.106666666666667,
+     "cap": "RECESSION {\u2713} NONE"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/yir/build/vo/l_4c3f7b076a.wav",
+   "dur": 18.346666666666668,
+   "text": "So what's the lesson? Forecasters read the economy fairly well. What no one can forecast is a war, a new Fed chair, or a C E O who quits and comes back. A single year-end number hides all of that. Keep that in mind in about two minutes, when we get to twenty twenty-seven.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 10.290381303813037,
+     "cap": "NO ONE FORECASTS {A WAR}"
+    },
+    {
+     "a": 10.290381303813037,
+     "b": 18.346666666666668,
+     "cap": ""
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/yir/build/vo/l_f2c777fff7.wav",
+   "dur": 16.597333333333335,
+   "text": "Now, who won twenty twenty-six. Energy, up forty percent. Health care, sixteen percent. Tech and consumer staples, about thirteen each. The war trade and the defensive sectors led. Communication stocks, home of Google and Meta, finished last.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 9.297261410788384,
+     "cap": "ENERGY {+40%}"
+    },
+    {
+     "a": 9.297261410788384,
+     "b": 16.597333333333335,
+     "cap": "{DEFENSIVES} LED"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/yir/build/vo/l_ef3b41b161.wav",
+   "dur": 19.989333333333335,
+   "text": "The best stock in the S and P five hundred was Moderna, up more than seven hundred fifty percent. Lockheed Martin, up thirty percent. Apple, twenty-four percent. The losers were the AI darlings. Oracle, down forty-three percent. Nvidia, down twenty-eight percent for the year. CoreWeave, twenty-eight percent.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 10.028546892655367,
+     "cap": "MRNA {+765%}"
+    },
+    {
+     "a": 10.028546892655367,
+     "b": 19.989333333333335,
+     "cap": "ORCL {\u221243%} \u00b7 NVDA {\u221228%}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/yir/build/vo/l_a5223b91cc.wav",
+   "dur": 13.290666666666667,
+   "text": "For the whole year, the Nasdaq rose five point four percent, the Dow three percent, and small caps five point six percent. A positive year, on paper. But anyone who bought the October high is still down.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 8.027036303630362,
+     "cap": "NASDAQ {+5.4%} \u00b7 DOW {+3.0%}"
+    },
+    {
+     "a": 8.027036303630362,
+     "b": 13.290666666666667,
+     "cap": "OCT HIGH BUYERS: {DOWN}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/yir/build/vo/l_6182c45072.wav",
+   "dur": 16.576,
+   "text": "Now, twenty twenty-seven. The new targets run from seven thousand seven hundred at JPMorgan to nine thousand at Yardeni Research. Goldman Sachs and Morgan Stanley, both at eight thousand seven hundred. Not one says down. Sound familiar?",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 9.09916595744681,
+     "cap": "{7,700 \u2192 9,000}"
+    },
+    {
+     "a": 9.09916595744681,
+     "b": 16.576,
+     "cap": "NOT ONE SAYS {DOWN}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/yir/build/vo/l_9bc19c288d.wav",
+   "dur": 12.949333333333334,
+   "text": "Here are the dates. Friday, January eighth: the December jobs report. Wednesday, January thirteenth: the December inflation report. Mid-January, the big banks open the earnings season.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 4.882535519125683,
+     "cap": "JAN 8 \u00b7 {JOBS}"
+    },
+    {
+     "a": 4.882535519125683,
+     "b": 12.949333333333334,
+     "cap": "JAN 13 \u00b7 {CPI}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/yir/build/vo/l_3c58fd3cc5.wav",
+   "dur": 11.221333333333334,
+   "text": "And January twenty-sixth and twenty-seventh: Warsh's first Fed meeting of the year. In December, the Fed's own projections pointed to two more hikes in twenty twenty-seven.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 11.221333333333334,
+     "cap": "JAN 26\u201327 \u00b7 {FED}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/yir/build/vo/l_4d8289106b.wav",
+   "dur": 16.810666666666666,
+   "text": "Three risks are still open. One: Iran. On New Year's Eve, reports said Trump is weighing new strikes. Nothing has been confirmed. Two: the ten-year above five percent. Three: whether AI spending holds up after Nvidia lost half its value.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 9.188881355932203,
+     "cap": "RISK 1 \u00b7 {IRAN}"
+    },
+    {
+     "a": 9.188881355932203,
+     "b": 16.810666666666666,
+     "cap": "RISK 2 \u00b7 {10Y > 5%} \u00b7 RISK 3 \u00b7 {AI}"
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/yir/build/vo/l_96c712b99e.wav",
+   "dur": 13.098666666666666,
+   "text": "So here's how I'd use the twenty twenty-seven targets. Not as a number. As a list of what has to go right for that number. If oil, rates or AI break, so does the target. You saw that happen this year.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 8.03033835845896,
+     "cap": "A LIST, {NOT A NUMBER}"
+    },
+    {
+     "a": 8.03033835845896,
+     "b": 13.098666666666666,
+     "cap": ""
+    }
+   ]
+  },
+  {
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/yir/build/vo/l_b9c9d51f1b.wav",
+   "dur": 14.421333333333333,
+   "text": "Which twenty twenty-six call surprised you most? Tell me in the comments. This is educational, not financial advice. If you want twenty twenty-seven tracked week by week, subscribe. Market Week is every Saturday.",
+   "caps": [
+    {
+     "a": 0.0,
+     "b": 7.928315955766193,
+     "cap": "WHICH CALL {SURPRISED YOU}?"
+    },
+    {
+     "a": 7.928315955766193,
+     "b": 14.421333333333333,
+     "cap": ""
+    }
+   ]
+  }
+ ]
+}
