@@ -1,0 +1,6 @@
+out/*.mp4
+out/stills/
+build/mix.wav
+assets/video/*.mp4
+build/render.log
+build/tts.log
