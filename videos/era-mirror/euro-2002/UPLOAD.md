@@ -1,7 +1,7 @@
 # Era Mirror Short: "308 Million People Changed Their Money Overnight" (euro cash, 1 Jan 2002)
 
 Not uploaded. Ilia / the manager uploads. Publish target: Fri 1.1.2027, 18:00 Israel (25 years to the day).
-- Video: `euro_short.mp4` (1080x1920, 30 fps, 59.1 s, 9.0 MB, -14.4 LUFS, peak -1.1 dBFS)
+- Video: `euro_short.mp4` (1080x1920, 30 fps, 59.1 s, 9.0 MB, -14.1 LUFS, peak -0.8 dBFS, stereo)
 - Cover: `cover.jpg` (1080x1920) and `coverframe.png`. The cover is also frame 1 of the video.
 
 ## Title
@@ -16,7 +16,7 @@ European Central Bank, press release, 4 January 2002, "Euro changeover progressi
 European Central Bank, press release, 28 February 2002, "The euro becomes the sole legal tender in all euro area countries"
 European Central Bank, "Joining the euro area" (country list)
 
-Footage: European Commission Audiovisual Service, items I-038290, I-038629, I-038635, I-038837. © European Union, 2002, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: cropped to vertical, colour-graded, zoomed, captions and graphics added, original sound removed. Narration uses a synthetic voice. Music and sound effects: original.
+Footage: European Commission Audiovisual Service, items I-038290, I-038629, I-038635, I-038837. © European Union, 2002, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: cropped to vertical, colour-graded, zoomed, captions and graphics added, original sound removed. Narration uses a synthetic voice. Music and sound effects: soundza.com
 
 #history #euro #europe
 
@@ -37,11 +37,11 @@ Altered or synthetic content: Yes (synthetic narration). Not made for kids. Cate
 | No AI images | Yes |
 | Cover: real image, max 3 big words, one strong colour | Real frame, "308 MILLION OVERNIGHT." (3 words), gold |
 | Subscribe ending 2 to 2.5 s | 2.45 s ("Subscribe for more history." + pill) |
-| Under 10 MB | Yes, 8,995,210 bytes |
+| Under 10 MB | Yes, 8,992,324 bytes |
 | No long dashes | Yes |
 | Voice | Chatterbox, the channel's synthetic narrator voice; final mix transcribed by Whisper and matches the script |
 | Frame 1 = cover | Yes (mean pixel difference 3.1, compression only) |
-| Sound | Voice, warm pad, low hits only (no projector or noise bed, lesson 20); original footage sound removed |
+| Sound (v2, 31.12) | Rebuilt at Ilia's request: no code-made sounds. Human-composed piano bed ("At the End of Hope", Soundza) ducked under the voice; recorded library effects on the cuts (whooshes, boom, mechanical clock on the Athens clock, distant firework and crowd on Frankfurt midnight, coins on the café, rubber stamp on "1 March 2002"). Original footage sound removed |
 | Licences | CC BY 4.0, credited on screen (first and last seconds) and in the description; restricted segment and broadcaster-logo shots excluded |
 
 Niche check: anniversary Shorts with archival footage are common in history Shorts; this one rides the exact 25th anniversary. View data could not be pulled (TubeAlfred blocked, vidIQ not signed in), so this is a judgement, not a measurement.
