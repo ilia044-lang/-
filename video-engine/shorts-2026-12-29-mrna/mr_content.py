@@ -19,7 +19,8 @@ TSLA20 = 743.4                                        # TSLA close 2019-12-31 27
 assert B_D == "2025-12-31" and round(BASE, 2) == 29.49 and YTD > 300 and NOW_D == G[-1][0]
 assert round(AUG19) == 177 and round(AUG20) == -24 and len(BIG) >= 16 and PK_D.startswith("2021-08") and -60 < OFF_PK < -40   # "about half"
 assert 5 < SPX_YTD < 12
-ASOF = {"2026-12-24": "DEC 24", "2026-12-28": "DEC 28"}[NOW_D]
+import datetime as _dt
+_ND = _dt.date.fromisoformat(NOW_D); ASOF = _ND.strftime("%b %d").upper().replace(" 0", " "); DAYNAME = _ND.strftime("%A")
 N_BIG = len(BIG); OFF_PK_I = round(OFF_PK)
 ASOF_LINE = f"PRICES: {ASOF}, 2026 CLOSE"
 DISCLAIMER = "EDUCATIONAL, NOT FINANCIAL ADVICE"; CAPW = 4; CAPSIZE = 66
@@ -48,7 +49,7 @@ CAPFIX = [(words(K_R) + " dollars", f"${K_R:,}"), (words(YTD_I) + " percent", f"
 LINES = [
  (0, f"A thousand dollars in this stock on January first is now worth about {words(K_R)} dollars.", None),
  (1, f"Moderna is up {words(YTD_I)} percent in twenty twenty-six. The best stock in the S and P 500 this year.", f"MRNA {{+{YTD_I}%}}"),
- (1, f"It ended last year under thirty dollars. {('Thursday' if NOW_D == '2026-12-24' else 'Monday')} it closed at {words(NOW_I)}.", f"$29 → {{${NOW_I}}}"),
+ (1, f"It ended last year under thirty dollars. {DAYNAME} it closed at {words(NOW_I)}.", f"$29 → {{${NOW_I}}}"),
  (2, "Most of it came in one day. August nineteenth: its cancer vaccine, built with Merck, passed a late-stage melanoma trial.", "AUG 19: {CANCER VACCINE}"),
  (2, "The stock jumped one hundred seventy-seven percent. The next day, it gave back almost a quarter.", "{+177%} IN ONE DAY"),
  (3, f"{words(N_BIG).capitalize()} times this year, it moved more than ten percent in a day.", f"{{{N_BIG}}} DAYS OVER 10%"),

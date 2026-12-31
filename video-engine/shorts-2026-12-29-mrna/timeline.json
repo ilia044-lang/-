@@ -2,64 +2,64 @@
  "segs": [
   {
    "t0": 0.12,
-   "dur": 5.077333333333334,
+   "dur": 5.696,
    "wav": "/tmp/claude-0/s/007244205771/scratchpad/mrna/build/k0.wav",
    "scene": 0
   },
   {
-   "t0": 5.3773333333333335,
-   "dur": 6.890666666666666,
+   "t0": 5.9959999999999996,
+   "dur": 6.976,
    "wav": "/tmp/claude-0/s/007244205771/scratchpad/mrna/build/k1.wav",
    "scene": 1
   },
   {
-   "t0": 12.448,
-   "dur": 4.650666666666667,
+   "t0": 13.152,
+   "dur": 4.544,
    "wav": "/tmp/claude-0/s/007244205771/scratchpad/mrna/build/k2.wav",
    "scene": 1
   },
   {
-   "t0": 17.278666666666666,
+   "t0": 17.875999999999998,
    "dur": 7.061333333333334,
    "wav": "/tmp/claude-0/s/007244205771/scratchpad/mrna/build/k3.wav",
    "scene": 2
   },
   {
-   "t0": 24.52,
+   "t0": 25.11733333333333,
    "dur": 5.397333333333333,
    "wav": "/tmp/claude-0/s/007244205771/scratchpad/mrna/build/k4.wav",
    "scene": 2
   },
   {
-   "t0": 30.09733333333333,
+   "t0": 30.694666666666663,
    "dur": 3.52,
    "wav": "/tmp/claude-0/s/007244205771/scratchpad/mrna/build/k5.wav",
    "scene": 3
   },
   {
-   "t0": 33.797333333333334,
+   "t0": 34.394666666666666,
    "dur": 2.56,
    "wav": "/tmp/claude-0/s/007244205771/scratchpad/mrna/build/k6.wav",
    "scene": 3
   },
   {
-   "t0": 36.537333333333336,
-   "dur": 6.826666666666667,
+   "t0": 37.13466666666667,
+   "dur": 6.997333333333334,
    "wav": "/tmp/claude-0/s/007244205771/scratchpad/mrna/build/k7.wav",
    "scene": 4
   },
   {
-   "t0": 43.544000000000004,
+   "t0": 44.312,
    "dur": 4.288,
    "wav": "/tmp/claude-0/s/007244205771/scratchpad/mrna/build/k8.wav",
    "scene": 5
   },
   {
-   "t0": 48.012,
+   "t0": 48.78,
    "dur": 1.536,
    "wav": "/tmp/claude-0/s/007244205771/scratchpad/mrna/build/k9.wav",
    "scene": 6
   }
  ],
- "end": 49.998000000000005
+ "end": 50.766000000000005
 }
