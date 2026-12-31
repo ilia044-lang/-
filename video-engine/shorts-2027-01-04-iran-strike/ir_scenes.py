@@ -79,7 +79,7 @@ def cover_img(opt):
         etext(im, (X0, 1800), "IRAN · OIL · STOCKS · 4 WARS", BAR(54), WHITE, track=5)
     elif opt == "I2":
         etext(im, (X0, 1150), "THE LAST IRAN WAR", BAR(56), MUTED, track=6)
-        etext(im, (X0 - 8, 1440), f"OIL +{OIL_M:.0f}%", ANTON(250), OIL)
+        etext(im, (X0 - 8, 1440), f"OIL +{OIL_M:.1f}%", ANTON(215), OIL)
         d.rectangle((X0, 1500, X0 + 120, 1506), fill=GOLD)
         etext(im, (X0, 1600), "THEN STOCKS HIT A RECORD", BARX(78), WHITE, track=3)
     else:

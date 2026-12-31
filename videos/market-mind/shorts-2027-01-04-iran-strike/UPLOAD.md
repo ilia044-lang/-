@@ -5,7 +5,7 @@
 | `stocks_if_us_strikes_iran_short.mp4` | **Upload this (hook A, no new strike).** 1080x1920, 30 fps, 1:04, 8.2 MB, −14.8 LUFS. Cover I1 is frame 1. The last 2.2 s is the Subscribe ending |
 | `stocks_us_strikes_iran_again_short.mp4` | **Swap-in (hook B), only if the US strikes Iran before it goes live.** Same video, first line: "The US just struck Iran again. Before you sell, know this: last time, stocks fell eight percent, then hit a record by mid-April." 1:04, 8.2 MB |
 | `cover_iran_I1.png` | **Cover / coverframe (pick).** "BEFORE YOU SELL" over the real 2026 oil and S&P 500 lines |
-| `cover_iran_I2.png`, `cover_iran_I3.png` | Alternatives: "OIL +54%" and "Sell the war?" |
+| `cover_iran_I2.png`, `cover_iran_I3.png` | Alternatives: "OIL +53.5%" and "Sell the war?" |
 | `SOURCES.md` | Every number, with where it comes from |
 
 **Goes live:** Mon Jan 4, 2027, 15:00 Israel. Data to the Dec 30, 2026 close. Works whether or not a strike happens. If one happens, upload the hook-B file and use the hook-B title below. If you want the "today" card (10-year, oil, dollar) on the Jan 2 close, tell me and I'll re-render it Sunday (10 minutes).
