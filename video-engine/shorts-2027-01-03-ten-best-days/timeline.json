@@ -1,0 +1,71 @@
+{
+ "segs": [
+  {
+   "t0": 0.12,
+   "dur": 3.6266666666666665,
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/tenbest/build/k0.wav",
+   "scene": 0
+  },
+  {
+   "t0": 3.9266666666666667,
+   "dur": 9.536,
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/tenbest/build/k1.wav",
+   "scene": 1
+  },
+  {
+   "t0": 13.642666666666667,
+   "dur": 4.394666666666667,
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/tenbest/build/k2.wav",
+   "scene": 1
+  },
+  {
+   "t0": 18.217333333333332,
+   "dur": 3.562666666666667,
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/tenbest/build/k3.wav",
+   "scene": 1
+  },
+  {
+   "t0": 21.96,
+   "dur": 3.84,
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/tenbest/build/k4.wav",
+   "scene": 2
+  },
+  {
+   "t0": 25.98,
+   "dur": 5.354666666666667,
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/tenbest/build/k5.wav",
+   "scene": 2
+  },
+  {
+   "t0": 31.514666666666667,
+   "dur": 7.402666666666667,
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/tenbest/build/k6.wav",
+   "scene": 3
+  },
+  {
+   "t0": 39.09733333333333,
+   "dur": 3.264,
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/tenbest/build/k7.wav",
+   "scene": 4
+  },
+  {
+   "t0": 42.541333333333334,
+   "dur": 2.752,
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/tenbest/build/k8.wav",
+   "scene": 4
+  },
+  {
+   "t0": 45.473333333333336,
+   "dur": 5.290666666666667,
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/tenbest/build/k9.wav",
+   "scene": 5
+  },
+  {
+   "t0": 50.944,
+   "dur": 1.536,
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/tenbest/build/k10.wav",
+   "scene": 6
+  }
+ ],
+ "end": 52.93000000000001
+}
