@@ -1,0 +1,77 @@
+{
+ "segs": [
+  {
+   "t0": 0.12,
+   "dur": 7.381333333333333,
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/iran/build/k0.wav",
+   "scene": 0
+  },
+  {
+   "t0": 7.681333333333333,
+   "dur": 7.573333333333333,
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/iran/build/k1.wav",
+   "scene": 1
+  },
+  {
+   "t0": 15.434666666666665,
+   "dur": 4.288,
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/iran/build/k2.wav",
+   "scene": 1
+  },
+  {
+   "t0": 19.902666666666665,
+   "dur": 6.570666666666667,
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/iran/build/k3.wav",
+   "scene": 2
+  },
+  {
+   "t0": 26.653333333333332,
+   "dur": 3.989333333333333,
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/iran/build/k4.wav",
+   "scene": 3
+  },
+  {
+   "t0": 30.822666666666667,
+   "dur": 3.264,
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/iran/build/k5.wav",
+   "scene": 3
+  },
+  {
+   "t0": 34.266666666666666,
+   "dur": 5.248,
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/iran/build/k6.wav",
+   "scene": 4
+  },
+  {
+   "t0": 39.69466666666666,
+   "dur": 5.76,
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/iran/build/k7.wav",
+   "scene": 5
+  },
+  {
+   "t0": 45.63466666666666,
+   "dur": 6.08,
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/iran/build/k8.wav",
+   "scene": 5
+  },
+  {
+   "t0": 51.89466666666666,
+   "dur": 3.264,
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/iran/build/k9.wav",
+   "scene": 5
+  },
+  {
+   "t0": 55.33866666666666,
+   "dur": 6.762666666666667,
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/iran/build/k10.wav",
+   "scene": 6
+  },
+  {
+   "t0": 62.28133333333333,
+   "dur": 1.536,
+   "wav": "/tmp/claude-0/s/007244205771/scratchpad/iran/build/k11.wav",
+   "scene": 7
+  }
+ ],
+ "end": 64.26733333333333
+}
